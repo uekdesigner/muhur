@@ -6,6 +6,7 @@
      Play Store uygulaması yaptığı için gerekmez ve burada kaldırılır. -->
 <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
 <uses-feature android:name="android.hardware.camera" android:required="false"/>
+<uses-feature android:name="android.hardware.screen.portrait" android:required="false"/>
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"

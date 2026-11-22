@@ -432,5 +432,6 @@
   "proBannerTrial": "Keep going after your trial",
   "proBannerFree": "Every feature, unlimited",
   "proBannerPrice": "{yearly} a year · about {month} a month",
-  "@proBannerPrice": { "placeholders": { "yearly": { "type": "String" }, "month": { "type": "String" } } }
+  "@proBannerPrice": { "placeholders": { "yearly": { "type": "String" }, "month": { "type": "String" } } },
+  "aboutPolicyLink": "Privacy policy (web page)"
 }

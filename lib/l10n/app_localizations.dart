@@ -2433,6 +2433,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{yearly} a year · about {month} a month'**
   String proBannerPrice(String yearly, String month);
+
+  /// No description provided for @aboutPolicyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy (web page)'**
+  String get aboutPolicyLink;
 }
 
 class _AppLocalizationsDelegate

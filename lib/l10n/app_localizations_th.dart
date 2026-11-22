@@ -1316,4 +1316,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String proBannerPrice(String yearly, String month) {
     return '$yearly ต่อปี · ประมาณ $month ต่อเดือน';
   }
+
+  @override
+  String get aboutPolicyLink => 'นโยบายความเป็นส่วนตัว (หน้าเว็บ)';
 }

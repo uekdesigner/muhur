@@ -46,7 +46,7 @@ class ProScreen extends StatefulWidget {
 }
 
 class _ProScreenState extends State<ProScreen> {
-  static const _packageId = 'com.muhur.app';
+  static const _packageId = 'com.uekdesigner.muhur';
 
   ProPlan _plan = ProPlan.yearly;
 

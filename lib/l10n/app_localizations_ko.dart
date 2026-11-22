@@ -1287,4 +1287,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String proBannerPrice(String yearly, String month) {
     return '연 $yearly · 월 약 $month';
   }
+
+  @override
+  String get aboutPolicyLink => '개인정보처리방침(웹 페이지)';
 }

@@ -1326,4 +1326,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String proBannerPrice(String yearly, String month) {
     return '$yearly mỗi năm · khoảng $month mỗi tháng';
   }
+
+  @override
+  String get aboutPolicyLink => 'Chính sách quyền riêng tư (trang web)';
 }

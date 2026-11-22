@@ -1337,4 +1337,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String proBannerPrice(String yearly, String month) {
     return '$yearly सालाना · लगभग $month महीना';
   }
+
+  @override
+  String get aboutPolicyLink => 'गोपनीयता नीति (वेब पेज)';
 }

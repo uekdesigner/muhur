@@ -1360,4 +1360,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String proBannerPrice(String yearly, String month) {
     return '$yearly в год · около $month в месяц';
   }
+
+  @override
+  String get aboutPolicyLink => 'Политика конфиденциальности (веб-страница)';
 }

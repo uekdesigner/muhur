@@ -1354,4 +1354,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String proBannerPrice(String yearly, String month) {
     return '$yearly سنويًا · نحو $month شهريًا';
   }
+
+  @override
+  String get aboutPolicyLink => 'سياسة الخصوصية (صفحة ويب)';
 }

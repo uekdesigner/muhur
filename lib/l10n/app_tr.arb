@@ -383,5 +383,6 @@
   "totpRemoveBody": "Sitede iki adımlı doğrulamayı kapatmadıysanız, bu anahtar olmadan o hesaba giremeyebilirsiniz. Önce sitede kapatın ya da yedek kodlarınızın kayıtlı olduğundan emin olun.",
   "proBannerTrial": "Deneme bitince de devam edin",
   "proBannerFree": "Tüm özellikler sınırsız",
-  "proBannerPrice": "Yıllık {yearly} · aylık ~{month}"
+  "proBannerPrice": "Yıllık {yearly} · aylık ~{month}",
+  "aboutPolicyLink": "Gizlilik politikası (web sayfası)"
 }

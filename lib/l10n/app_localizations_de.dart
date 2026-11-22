@@ -1348,4 +1348,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String proBannerPrice(String yearly, String month) {
     return '$yearly pro Jahr · ca. $month im Monat';
   }
+
+  @override
+  String get aboutPolicyLink => 'Datenschutzerklärung (Webseite)';
 }

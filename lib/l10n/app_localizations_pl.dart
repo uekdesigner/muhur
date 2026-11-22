@@ -1356,4 +1356,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String proBannerPrice(String yearly, String month) {
     return '$yearly rocznie · ok. $month miesięcznie';
   }
+
+  @override
+  String get aboutPolicyLink => 'Polityka prywatności (strona internetowa)';
 }

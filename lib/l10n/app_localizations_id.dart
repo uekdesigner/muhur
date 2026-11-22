@@ -1329,4 +1329,7 @@ class AppLocalizationsId extends AppLocalizations {
   String proBannerPrice(String yearly, String month) {
     return '$yearly per tahun · sekitar $month per bulan';
   }
+
+  @override
+  String get aboutPolicyLink => 'Kebijakan privasi (halaman web)';
 }

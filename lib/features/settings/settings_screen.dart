@@ -1016,6 +1016,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ]),
         ),
+        _aboutLink(
+          Icons.open_in_new,
+          t.aboutPolicyLink,
+          () => launchUrl(
+            Uri.parse('https://uekdesigner.github.io/legal/muhur/'),
+            mode: LaunchMode.externalApplication,
+          ).ignore(),
+        ),
       ]),
       _sectionTitle(Icons.support_outlined, t.aboutSupportSection),
       _panel([
@@ -1146,7 +1154,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   /// Play Store uygulamasında Mühür'ün sayfasını açar (internet izni gerekmez).
   Future<void> _rateApp() async {
-    const id = 'com.muhur.app';
+    const id = 'com.uekdesigner.muhur';
     try {
       final ok = await launchUrl(
         Uri.parse('market://details?id=$id'),

@@ -1342,4 +1342,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String proBannerPrice(String yearly, String month) {
     return '$yearly per år · cirka $month i månaden';
   }
+
+  @override
+  String get aboutPolicyLink => 'Integritetspolicy (webbsida)';
 }

@@ -1282,4 +1282,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String proBannerPrice(String yearly, String month) {
     return '年額$yearly・月あたり約$month';
   }
+
+  @override
+  String get aboutPolicyLink => 'プライバシーポリシー（ウェブページ）';
 }
