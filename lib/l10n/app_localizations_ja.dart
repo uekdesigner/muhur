@@ -1280,7 +1280,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String proBannerPrice(String yearly, String month) {
-    return '年額$yearly・月あたり約$month';
+    return '年額$yearly・月額$month';
   }
 
   @override

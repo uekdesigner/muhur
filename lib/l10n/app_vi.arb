@@ -383,6 +383,6 @@
   "totpRemoveBody": "Nếu xác minh hai bước vẫn đang bật trên trang web, bạn có thể không đăng nhập được vào tài khoản đó khi thiếu khóa này. Hãy tắt nó trên trang web trước, hoặc chắc chắn rằng mã dự phòng của bạn đã được lưu.",
   "proBannerTrial": "Tiếp tục sau thời gian dùng thử",
   "proBannerFree": "Mọi tính năng, không giới hạn",
-  "proBannerPrice": "{yearly} mỗi năm · khoảng {month} mỗi tháng",
+  "proBannerPrice": "{yearly} mỗi năm · {month} mỗi tháng",
   "aboutPolicyLink": "Chính sách quyền riêng tư (trang web)"
 }

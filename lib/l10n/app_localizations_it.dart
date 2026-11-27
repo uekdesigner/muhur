@@ -1346,7 +1346,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String proBannerPrice(String yearly, String month) {
-    return '$yearly all\'anno · circa $month al mese';
+    return '$yearly all\'anno · $month al mese';
   }
 
   @override

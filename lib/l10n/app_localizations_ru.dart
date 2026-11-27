@@ -1358,7 +1358,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String proBannerPrice(String yearly, String month) {
-    return '$yearly в год · около $month в месяц';
+    return '$yearly в год · $month в месяц';
   }
 
   @override

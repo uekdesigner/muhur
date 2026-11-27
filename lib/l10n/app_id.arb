@@ -383,6 +383,6 @@
   "totpRemoveBody": "Jika verifikasi dua langkah masih aktif di situs, Anda mungkin tidak bisa masuk ke akun itu tanpa kunci ini. Matikan dulu di situs, atau pastikan kode cadangan Anda sudah tersimpan.",
   "proBannerTrial": "Lanjutkan setelah uji coba",
   "proBannerFree": "Semua fitur tanpa batas",
-  "proBannerPrice": "{yearly} per tahun · sekitar {month} per bulan",
+  "proBannerPrice": "{yearly} per tahun · {month} per bulan",
   "aboutPolicyLink": "Kebijakan privasi (halaman web)"
 }

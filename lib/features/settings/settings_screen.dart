@@ -986,6 +986,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             AboutBlock(title: 'uekdesigner', brief: t.devBody),
           ]),
         ),
+        _aboutLink(Icons.workspace_premium, '${t.brandName} Pro', () async {
+          await ProScreen.open(context);
+          if (mounted) setState(() {});
+        }, subtitle: proStatusText(t)),
       ]),
       _sectionTitle(Icons.privacy_tip_outlined, t.aboutPrivacySection),
       _panel([

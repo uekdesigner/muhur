@@ -1352,7 +1352,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String proBannerPrice(String yearly, String month) {
-    return '$yearly سنويًا · نحو $month شهريًا';
+    return '$yearly سنويًا · $month شهريًا';
   }
 
   @override

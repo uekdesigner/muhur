@@ -1285,7 +1285,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String proBannerPrice(String yearly, String month) {
-    return '연 $yearly · 월 약 $month';
+    return '연 $yearly · 월 $month';
   }
 
   @override

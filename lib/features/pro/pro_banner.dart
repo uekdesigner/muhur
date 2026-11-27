@@ -73,7 +73,7 @@ class _ProBannerState extends State<ProBanner> {
         }
         final locale = t.localeName;
         final yearly = ProPrices.instance.yearly(locale);
-        final month = ProPrices.instance.yearlyPerMonth(locale);
+        final month = ProPrices.instance.monthly(locale);
         final subtitle = yearly != null && month != null
             ? t.proBannerPrice(yearly, month)
             : t.proSeePlans;

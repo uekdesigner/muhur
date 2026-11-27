@@ -1324,7 +1324,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String proBannerPrice(String yearly, String month) {
-    return '$yearly mỗi năm · khoảng $month mỗi tháng';
+    return '$yearly mỗi năm · $month mỗi tháng';
   }
 
   @override

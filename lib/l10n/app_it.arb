@@ -383,6 +383,6 @@
   "totpRemoveBody": "Se la verifica in due passaggi è ancora attiva sul sito, senza questa chiave potresti non riuscire ad accedere a quell'account. Disattivala prima sul sito o assicurati di aver salvato i codici di backup.",
   "proBannerTrial": "Continua dopo la prova",
   "proBannerFree": "Tutte le funzioni, senza limiti",
-  "proBannerPrice": "{yearly} all'anno · circa {month} al mese",
+  "proBannerPrice": "{yearly} all'anno · {month} al mese",
   "aboutPolicyLink": "Informativa sulla privacy (pagina web)"
 }

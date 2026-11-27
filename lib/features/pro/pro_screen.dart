@@ -166,8 +166,18 @@ class _ProScreenState extends State<ProScreen> {
                   ),
                   const SizedBox(height: 16),
                   FilledButton(onPressed: _buy, child: Text(t.proSubscribe)),
-                  TextButton(onPressed: _restore, child: Text(t.proRestore)),
-                  TextButton(onPressed: _redeem, child: Text(t.proRedeem)),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: _restore,
+                    icon: const Icon(Icons.restore, size: 20),
+                    label: Text(t.proRestore),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: _redeem,
+                    icon: const Icon(Icons.card_giftcard, size: 20),
+                    label: Text(t.proRedeem),
+                  ),
                 ] else if (BillingService.instance.subscribed)
                   OutlinedButton(onPressed: _manage, child: Text(t.proManage)),
                 const SizedBox(height: 10),

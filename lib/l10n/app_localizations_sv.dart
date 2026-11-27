@@ -1340,7 +1340,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String proBannerPrice(String yearly, String month) {
-    return '$yearly per år · cirka $month i månaden';
+    return '$yearly per år · $month i månaden';
   }
 
   @override
