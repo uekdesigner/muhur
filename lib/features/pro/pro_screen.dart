@@ -110,15 +110,7 @@ class _ProScreenState extends State<ProScreen> {
   }
 
   /// Play Store'un "Kodu kullan" ekranı; hediye kodu kartsız kullanılır.
-  Future<void> _redeem() async {
-    BillingService.instance.expectChange();
-    try {
-      await launchUrl(
-        Uri.parse('https://play.google.com/redeem'),
-        mode: LaunchMode.externalApplication,
-      );
-    } catch (_) {}
-  }
+  Future<void> _redeem() => BillingService.instance.openRedeem();
 
   Future<void> _manage() async {
     BillingService.instance.expectChange();

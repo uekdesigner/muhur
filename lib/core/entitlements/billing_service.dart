@@ -39,7 +39,8 @@ class BillingService extends ChangeNotifier with WidgetsBindingObserver {
   /// Play Console > Gelir elde etme kurulumu > Lisanslama bölümündeki
   /// Base64 genel anahtar. Genel (public) bir anahtardır, gizli değildir.
   // TODO(play): Play Console'dan alınan anahtar buraya yapıştırılacak.
-  static const _publicKey = '';
+  static const _publicKey =
+      'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsDgZz+wZEkbuA9RGAdnUBrOnNAaSsodI5fvhpsV+L8yQWXIJ1ej7EATOmFRhae7WyERH3GFmeB58o97HMhQpSkuhzANui4V9X5m7X0UEBMMf1xFnRLYaTITldmO6WA4uQs76Mmj3AlnBz0Kt7amu3Lio0Ew+qUlk1e9BONPnlztD1bz687sak++UnreIWNWO0Z8Fu8bWAvo29p7/ij+E2zIWXjv2C4Nur7KA9SJA7Go5bXjf8Hp4ThsWKnhf2iYTfnOdERH3HkFlFoozzwuXsBgmrNoh2T1P0QMfHXLEhOTu4zTPIg98wgEBwux8SJOYObPIg+6XMgP3ELZZLR4vRQIDAQAB';
 
   static const _channel = MethodChannel('com.muhur.app/billing');
 
@@ -68,7 +69,16 @@ class BillingService extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Kullanıcı Play Store'a gidip (kod kullanma, abonelik yönetimi) geri
   /// dönünce durum beklemeden yeniden okunsun.
+
   void expectChange() => _lastRefresh = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// Play Store'un "Kodu kullan" ekranını açar (Play yoksa tarayıcıda).
+  Future<void> openRedeem() async {
+    expectChange();
+    try {
+      await _channel.invokeMethod<bool>('redeem');
+    } catch (_) {}
+  }
 
   /// main() içinde bir kez; açılışı bekletmez.
   Future<void> init() async {
