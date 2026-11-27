@@ -38,7 +38,6 @@ class BillingService extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Play Console > Gelir elde etme kurulumu > Lisanslama bölümündeki
   /// Base64 genel anahtar. Genel (public) bir anahtardır, gizli değildir.
-  // TODO(play): Play Console'dan alınan anahtar buraya yapıştırılacak.
   static const _publicKey =
       'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsDgZz+wZEkbuA9RGAdnUBrOnNAaSsodI5fvhpsV+L8yQWXIJ1ej7EATOmFRhae7WyERH3GFmeB58o97HMhQpSkuhzANui4V9X5m7X0UEBMMf1xFnRLYaTITldmO6WA4uQs76Mmj3AlnBz0Kt7amu3Lio0Ew+qUlk1e9BONPnlztD1bz687sak++UnreIWNWO0Z8Fu8bWAvo29p7/ij+E2zIWXjv2C4Nur7KA9SJA7Go5bXjf8Hp4ThsWKnhf2iYTfnOdERH3HkFlFoozzwuXsBgmrNoh2T1P0QMfHXLEhOTu4zTPIg98wgEBwux8SJOYObPIg+6XMgP3ELZZLR4vRQIDAQAB';
 
@@ -69,7 +68,6 @@ class BillingService extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Kullanıcı Play Store'a gidip (kod kullanma, abonelik yönetimi) geri
   /// dönünce durum beklemeden yeniden okunsun.
-
   void expectChange() => _lastRefresh = DateTime.fromMillisecondsSinceEpoch(0);
 
   /// Play Store'un "Kodu kullan" ekranını açar (Play yoksa tarayıcıda).
@@ -84,12 +82,7 @@ class BillingService extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> init() async {
     WidgetsBinding.instance.addObserver(this);
     _sub ??= _iap.purchaseStream.listen(_onPurchases, onError: (_) {});
-    try {
-      _available = await _iap.isAvailable();
-      if (!_available) return;
-      await _loadProducts();
-      await refresh();
-    } catch (_) {}
+    await refresh();
   }
 
   @override
@@ -117,10 +110,20 @@ class BillingService extends ChangeNotifier with WidgetsBindingObserver {
     );
   }
 
+  /// Play hazır değilse ya da ürünler gelmediyse (ör. açılışta internet
+  /// yoktu) yeniden dener; böylece uygulamayı yeniden başlatmak gerekmez.
+  Future<bool> _ensureReady() async {
+    try {
+      if (!_available) _available = await _iap.isAvailable();
+      if (_available && _products.isEmpty) await _loadProducts();
+    } catch (_) {}
+    return _available;
+  }
+
   /// Play'deki sahiplikleri okur ve Pro durumunu günceller.
   /// true: sorgu başarılı oldu.
   Future<bool> refresh() async {
-    if (!_available) return false;
+    if (!await _ensureReady()) return false;
     _lastRefresh = DateTime.now();
     try {
       final add = _iap
@@ -186,8 +189,9 @@ class BillingService extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Satın alma penceresini açar. false: ürün bulunamadı ya da açılamadı.
   Future<bool> buy(String productId) async {
+    if (!await _ensureReady()) return false;
     final p = _products[productId];
-    if (!_available || p == null) return false;
+    if (p == null) return false;
     try {
       return await _iap.buyNonConsumable(
         purchaseParam: PurchaseParam(productDetails: p),
