@@ -30,10 +30,10 @@ class BillingService extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Hediye ürünleri ve ay cinsinden süreleri; null = süresiz.
   static const gifts = <String, int?>{
-    'muhur_pro_gift_3m': 3,
-    'muhur_pro_gift_6m': 6,
-    'muhur_pro_gift_1y': 12,
-    'muhur_pro_gift_life': null,
+    'muhur_gift_3m': 3,
+    'muhur_gift_6m': 6,
+    'muhur_gift_1y': 12,
+    'muhur_gift_life': null,
   };
 
   /// Play Console > Gelir elde etme kurulumu > Lisanslama bölümündeki
