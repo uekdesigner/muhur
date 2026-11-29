@@ -28,6 +28,7 @@ import '../../core/widgets/panel_style.dart';
 import '../../core/widgets/pro_badge.dart';
 import '../../core/constants/backgrounds.dart';
 import '../../core/entitlements/entitlements.dart';
+import '../../core/entitlements/billing_service.dart';
 import '../vault/pro_dialog.dart';
 import '../pro/pro_screen.dart';
 
@@ -1167,22 +1168,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   );
 
   /// Play Store uygulamasında Mühür'ün sayfasını açar (internet izni gerekmez).
-  Future<void> _rateApp() async {
-    const id = 'com.uekdesigner.muhur';
-    try {
-      final ok = await launchUrl(
-        Uri.parse('market://details?id=$id'),
-        mode: LaunchMode.externalApplication,
-      );
-      if (ok) return;
-    } catch (_) {}
-    try {
-      await launchUrl(
-        Uri.parse('https://play.google.com/store/apps/details?id=$id'),
-        mode: LaunchMode.externalApplication,
-      );
-    } catch (_) {}
-  }
+  Future<void> _rateApp() => BillingService.instance.openPlay(
+    'https://play.google.com/store/apps/details?id=com.uekdesigner.muhur',
+  );
 
   List<Widget> _sectionItems(AppLocalizations t) {
     switch (_section) {

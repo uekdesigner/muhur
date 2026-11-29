@@ -114,12 +114,9 @@ class _ProScreenState extends State<ProScreen> {
 
   Future<void> _manage() async {
     BillingService.instance.expectChange();
-    final uri = Uri.parse(
+    await BillingService.instance.openPlay(
       'https://play.google.com/store/account/subscriptions?package=$_packageId',
     );
-    try {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (_) {}
   }
 
   @override

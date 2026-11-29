@@ -103,8 +103,10 @@ class MainActivity : FlutterFragmentActivity() {
                             call.argument<String>("signature") ?: ""
                         )
                     )
-                    "redeem" -> {
-                        val uri = android.net.Uri.parse("https://play.google.com/redeem")
+                    "redeem", "openPlay" -> {
+                        val uri = android.net.Uri.parse(
+                            call.argument<String>("url") ?: "https://play.google.com/redeem"
+                        )
                         val view = android.content.Intent(android.content.Intent.ACTION_VIEW, uri)
                         result.success(
                             try {

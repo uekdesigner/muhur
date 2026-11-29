@@ -78,6 +78,15 @@ class BillingService extends ChangeNotifier with WidgetsBindingObserver {
     } catch (_) {}
   }
 
+  /// Play Store'da bir sayfa açar (Play yoksa tarayıcıda). Bazı telefonlarda
+  /// (ör. Huawei) market:// bağlantıları başka bir mağazaya gidiyor; bu yüzden
+  /// doğrudan Play Store uygulaması hedeflenir.
+  Future<void> openPlay(String url) async {
+    try {
+      await _channel.invokeMethod<bool>('openPlay', {'url': url});
+    } catch (_) {}
+  }
+
   /// main() içinde bir kez; açılışı bekletmez.
   Future<void> init() async {
     WidgetsBinding.instance.addObserver(this);
