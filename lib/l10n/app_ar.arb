@@ -316,7 +316,7 @@
   "proFeatEntries": "عناصر غير محدودة",
   "proFeatEntriesDesc": "مجانًا: 3 لكل فئة",
   "proFeatScan": "مسح غير محدود بالكاميرا",
-  "proFeatScanDesc": "مجانًا: 3 عمليات مسح",
+  "proFeatScanDesc": "البطاقات وIBAN وQR والملاحظات والمزيد · الخطة المجانية: 3 عمليات مسح",
   "proFeatFields": "حقول إضافية ومخصصة",
   "proFeatFieldsDesc": "أضف إلى العنصر أي حقل تحتاجه",
   "proFeatBio": "الفتح بالبصمة",
@@ -384,5 +384,9 @@
   "proBannerTrial": "تابع بعد انتهاء التجربة",
   "proBannerFree": "كل الميزات بلا حدود",
   "proBannerPrice": "{yearly} سنويًا · {month} شهريًا",
-  "aboutPolicyLink": "سياسة الخصوصية (صفحة ويب)"
+  "aboutPolicyLink": "سياسة الخصوصية (صفحة ويب)",
+  "aboutTermsLink": "شروط الاستخدام (صفحة ويب)",
+  "scanNoteTitle": "مسح النص ضوئيًا",
+  "scanNoteHint": "حرّك الكاميرا ببطء فوق النص من الأعلى إلى الأسفل. تتجمع الأسطر المقروءة هنا؛ أكّد عند الانتهاء.",
+  "scanNoteCount": "الأسطر المقروءة: {count}"
 }

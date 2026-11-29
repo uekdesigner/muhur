@@ -11,14 +11,19 @@ import '../../core/utils/haptics.dart';
 import '../../core/utils/motion.dart';
 import '../../core/widgets/dialog_parts.dart';
 import 'iban_validator.dart';
+import 'scan_kinds.dart';
 
 enum ScanMode { iban, text }
 
 /// Seçilen/onaylanan değeri String olarak geri döndürür (iptalde null).
 /// Canlı kamera akışı taranır; hiçbir fotoğraf dosyası oluşturulmaz.
 class ScannerScreen extends StatefulWidget {
-  const ScannerScreen({super.key, this.initialMode = ScanMode.text});
+  const ScannerScreen({super.key, this.initialMode = ScanMode.text, this.kind});
   final ScanMode initialMode;
+
+  /// Belirli bir alan için tarama: 'card', 'expiry', 'cvv', 'phone',
+  /// 'swift', 'number' (bkz. scan_kinds.dart). null: serbest metin.
+  final String? kind;
 
   @override
   State<ScannerScreen> createState() => _ScannerScreenState();
@@ -202,8 +207,12 @@ class _ScannerScreenState extends State<ScannerScreen>
         }
         for (final l in lines) {
           final tx = l.text.trim();
-          if (tx.length >= 3 && !_rejected.contains(_key(tx))) {
-            value = tx;
+          // Alan türü verildiyse yalnızca o biçime uyan değer önerilir.
+          final v = widget.kind == null
+              ? (tx.length >= 3 ? tx : null)
+              : scanExtract(widget.kind!, tx);
+          if (v != null && !_rejected.contains(_key(v))) {
+            value = v;
             break;
           }
         }
@@ -555,12 +564,13 @@ class _ScannerScreenState extends State<ScannerScreen>
                   ),
                 ),
               ),
-              Positioned(
-                top: 10,
-                left: 0,
-                right: 0,
-                child: Center(child: _modeSwitch(t)),
-              ),
+              if (widget.kind == null)
+                Positioned(
+                  top: 10,
+                  left: 0,
+                  right: 0,
+                  child: Center(child: _modeSwitch(t)),
+                ),
               Positioned(left: 0, right: 0, bottom: 0, child: _bottomPanel(t)),
             ],
           );

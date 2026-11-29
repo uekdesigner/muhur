@@ -316,7 +316,7 @@
   "proFeatEntries": "Nieograniczona liczba wpisów",
   "proFeatEntriesDesc": "Za darmo: 3 na kategorię",
   "proFeatScan": "Nieograniczone skanowanie aparatem",
-  "proFeatScanDesc": "Za darmo: 3 skany",
+  "proFeatScanDesc": "Karty, IBAN, QR, notatki i więcej · plan darmowy: 3 skany",
   "proFeatFields": "Dodatkowe i własne pola",
   "proFeatFieldsDesc": "Dodaj do wpisu każde potrzebne pole",
   "proFeatBio": "Odblokowanie odciskiem palca",
@@ -384,5 +384,9 @@
   "proBannerTrial": "Kontynuuj po okresie próbnym",
   "proBannerFree": "Wszystkie funkcje bez limitów",
   "proBannerPrice": "{yearly} rocznie · {month} miesięcznie",
-  "aboutPolicyLink": "Polityka prywatności (strona internetowa)"
+  "aboutPolicyLink": "Polityka prywatności (strona internetowa)",
+  "aboutTermsLink": "Warunki korzystania (strona internetowa)",
+  "scanNoteTitle": "Skanuj tekst",
+  "scanNoteHint": "Przesuwaj aparat powoli nad tekstem z góry na dół. Odczytane wiersze zbierają się tutaj; zatwierdź, gdy skończysz.",
+  "scanNoteCount": "Odczytane wiersze: {count}"
 }

@@ -1127,7 +1127,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proFeatScan => 'مسح غير محدود بالكاميرا';
 
   @override
-  String get proFeatScanDesc => 'مجانًا: 3 عمليات مسح';
+  String get proFeatScanDesc =>
+      'البطاقات وIBAN وQR والملاحظات والمزيد · الخطة المجانية: 3 عمليات مسح';
 
   @override
   String get proFeatFields => 'حقول إضافية ومخصصة';
@@ -1357,4 +1358,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'سياسة الخصوصية (صفحة ويب)';
+
+  @override
+  String get aboutTermsLink => 'شروط الاستخدام (صفحة ويب)';
+
+  @override
+  String get scanNoteTitle => 'مسح النص ضوئيًا';
+
+  @override
+  String get scanNoteHint =>
+      'حرّك الكاميرا ببطء فوق النص من الأعلى إلى الأسفل. تتجمع الأسطر المقروءة هنا؛ أكّد عند الانتهاء.';
+
+  @override
+  String scanNoteCount(int count) {
+    return 'الأسطر المقروءة: $count';
+  }
 }

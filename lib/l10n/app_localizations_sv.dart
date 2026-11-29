@@ -1109,7 +1109,8 @@ class AppLocalizationsSv extends AppLocalizations {
   String get proFeatScan => 'Obegränsad skanning med kameran';
 
   @override
-  String get proFeatScanDesc => 'Gratis: 3 skanningar';
+  String get proFeatScanDesc =>
+      'Kort, IBAN, QR, anteckningar med mera · gratis: 3 skanningar';
 
   @override
   String get proFeatFields => 'Extra och egna fält';
@@ -1345,4 +1346,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'Integritetspolicy (webbsida)';
+
+  @override
+  String get aboutTermsLink => 'Användarvillkor (webbsida)';
+
+  @override
+  String get scanNoteTitle => 'Skanna text';
+
+  @override
+  String get scanNoteHint =>
+      'För kameran långsamt över texten uppifrån och ned. Lästa rader samlas här; bekräfta när du är klar.';
+
+  @override
+  String scanNoteCount(int count) {
+    return 'Lästa rader: $count';
+  }
 }

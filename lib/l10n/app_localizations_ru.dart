@@ -1126,7 +1126,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get proFeatScan => 'Неограниченное сканирование камерой';
 
   @override
-  String get proFeatScanDesc => 'Бесплатно: 3 сканирования';
+  String get proFeatScanDesc =>
+      'Карты, IBAN, QR, заметки и другое · бесплатно: 3 скана';
 
   @override
   String get proFeatFields => 'Дополнительные и свои поля';
@@ -1363,4 +1364,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'Политика конфиденциальности (веб-страница)';
+
+  @override
+  String get aboutTermsLink => 'Условия использования (веб-страница)';
+
+  @override
+  String get scanNoteTitle => 'Сканировать текст';
+
+  @override
+  String get scanNoteHint =>
+      'Медленно ведите камеру по тексту сверху вниз. Распознанные строки собираются здесь; подтвердите, когда закончите.';
+
+  @override
+  String scanNoteCount(int count) {
+    return 'Распознано строк: $count';
+  }
 }

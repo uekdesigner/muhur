@@ -66,7 +66,7 @@ class _FieldDraft {
     type: s.type,
     sensitive: s.sensitive,
     generatable: s.generatable,
-    scan: s.scan,
+    scan: s.scanKind,
     keyboard: s.keyboard ?? (s.type == 'url' ? TextInputType.url : null),
     removable: !s.isDefault, // Sabit alanlarda X yok
     group: s.group,
@@ -740,11 +740,27 @@ class _EntryEditScreenState extends State<EntryEditScreen> {
     final v = await openScanner(context, screen);
     if (v == null || !mounted) return;
     setState(() {
-      d.value.text = v;
+      // Not alanında yeni metin mevcut notun altına eklenir.
+      final old = d.value.text.trimRight();
+      d.value.text = d.scan == 'notes' && old.isNotEmpty ? '$old\n$v' : v;
       // 2FA anahtarı gizli kalır; diğer taranan değerler görünür olur.
       d.reveal = d.type != 'totp';
     });
   }
+
+  /// Kayıt adı ve etiket için serbest metin tarama düğmesi.
+  Widget _scanButton(AppLocalizations t, void Function(String) apply) =>
+      IconButton(
+        icon: const Icon(Icons.document_scanner),
+        iconSize: 18,
+        tooltip: t.scan,
+        visualDensity: VisualDensity.compact,
+        onPressed: () async {
+          final v = await openScanner(context, const ScannerScreen());
+          if (v == null || !mounted) return;
+          setState(() => apply(v.trim()));
+        },
+      );
 
   Widget _fieldCard(AppLocalizations t, _FieldDraft d) {
     final masked = d.sensitive && !d.reveal;
@@ -760,12 +776,13 @@ class _EntryEditScreenState extends State<EntryEditScreen> {
           visualDensity: VisualDensity.compact,
           onPressed: () => _scanInto(
             d,
-            d.scan == 'codes'
-                ? const CodesScanScreen()
+            d.scan == 'codes' || d.scan == 'notes'
+                ? CodesScanScreen(lines: d.scan == 'notes')
                 : ScannerScreen(
                     initialMode: d.scan == 'iban'
                         ? ScanMode.iban
                         : ScanMode.text,
+                    kind: d.scan == 'iban' || d.scan == 'text' ? null : d.scan,
                   ),
           ),
         ),
@@ -962,6 +979,7 @@ class _EntryEditScreenState extends State<EntryEditScreen> {
                         controller: _title,
                         hints: _titleHints,
                         label: _titleLabel(t),
+                        suffix: _scanButton(t, (v) => _title.text = v),
                         validator: (v) => (v == null || v.trim().isEmpty)
                             ? t.titleRequired
                             : null,
@@ -975,6 +993,12 @@ class _EntryEditScreenState extends State<EntryEditScreen> {
                   hints: _tagHints,
                   label: t.tags,
                   commaList: true,
+                  suffix: _scanButton(t, (v) {
+                    final c = _tags.text.trim();
+                    _tags.text = c.isEmpty
+                        ? v
+                        : '${c.endsWith(',') ? c : '$c,'} $v';
+                  }),
                 ),
                 // "Alanlar" başlığı yok: tüm text field'lar aynı listede.
                 const SizedBox(height: 8),
@@ -1010,12 +1034,14 @@ class _HintField extends StatefulWidget {
     required this.label,
     this.validator,
     this.commaList = false,
+    this.suffix,
   });
   final TextEditingController controller;
   final List<String> hints;
   final String label;
   final String? Function(String?)? validator;
   final bool commaList;
+  final Widget? suffix;
 
   @override
   State<_HintField> createState() => _HintFieldState();
@@ -1060,7 +1086,10 @@ class _HintFieldState extends State<_HintField> {
             focusNode: focusNode,
             textCapitalization: TextCapitalization.words,
             validator: widget.validator,
-            decoration: InputDecoration(labelText: widget.label),
+            decoration: InputDecoration(
+              labelText: widget.label,
+              suffixIcon: widget.suffix,
+            ),
           ),
       optionsViewBuilder: (context, onSelected, options) => Align(
         alignment: Alignment.topLeft,

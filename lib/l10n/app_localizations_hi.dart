@@ -1106,7 +1106,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get proFeatScan => 'कैमरे से असीमित स्कैन';
 
   @override
-  String get proFeatScanDesc => 'मुफ़्त: 3 स्कैन';
+  String get proFeatScanDesc =>
+      'कार्ड, IBAN, QR, नोट्स और बहुत कुछ · मुफ़्त प्लान: 3 स्कैन';
 
   @override
   String get proFeatFields => 'अतिरिक्त और कस्टम फ़ील्ड';
@@ -1340,4 +1341,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'गोपनीयता नीति (वेब पेज)';
+
+  @override
+  String get aboutTermsLink => 'उपयोग की शर्तें (वेब पेज)';
+
+  @override
+  String get scanNoteTitle => 'टेक्स्ट स्कैन करें';
+
+  @override
+  String get scanNoteHint =>
+      'कैमरे को टेक्स्ट पर ऊपर से नीचे धीरे-धीरे घुमाएँ। पढ़ी गई पंक्तियाँ यहाँ जमा होती हैं; पूरा होने पर पुष्टि करें।';
+
+  @override
+  String scanNoteCount(int count) {
+    return 'पढ़ी गई पंक्तियाँ: $count';
+  }
 }

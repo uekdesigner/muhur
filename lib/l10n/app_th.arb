@@ -316,7 +316,7 @@
   "proFeatEntries": "รายการไม่จำกัด",
   "proFeatEntriesDesc": "ฟรี: หมวดหมู่ละ 3 รายการ",
   "proFeatScan": "สแกนด้วยกล้องไม่จำกัด",
-  "proFeatScanDesc": "ฟรี: 3 ครั้ง",
+  "proFeatScanDesc": "บัตร, IBAN, QR, โน้ต และอื่น ๆ · แผนฟรี: 3 ครั้ง",
   "proFeatFields": "ช่องเพิ่มเติมและช่องที่กำหนดเอง",
   "proFeatFieldsDesc": "เพิ่มช่องที่ต้องการลงในรายการได้",
   "proFeatBio": "ปลดล็อกด้วยลายนิ้วมือ",
@@ -384,5 +384,9 @@
   "proBannerTrial": "ใช้งานต่อหลังช่วงทดลอง",
   "proBannerFree": "ทุกฟีเจอร์ ไม่จำกัด",
   "proBannerPrice": "{yearly} ต่อปี · {month} ต่อเดือน",
-  "aboutPolicyLink": "นโยบายความเป็นส่วนตัว (หน้าเว็บ)"
+  "aboutPolicyLink": "นโยบายความเป็นส่วนตัว (หน้าเว็บ)",
+  "aboutTermsLink": "ข้อกำหนดการใช้งาน (หน้าเว็บ)",
+  "scanNoteTitle": "สแกนข้อความ",
+  "scanNoteHint": "ค่อย ๆ เลื่อนกล้องผ่านข้อความจากบนลงล่าง บรรทัดที่อ่านได้จะรวมอยู่ที่นี่ เมื่อเสร็จแล้วให้ยืนยัน",
+  "scanNoteCount": "บรรทัดที่อ่านได้: {count}"
 }

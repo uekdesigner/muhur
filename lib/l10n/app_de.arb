@@ -316,7 +316,7 @@
   "proFeatEntries": "Unbegrenzte Einträge",
   "proFeatEntriesDesc": "Gratis: 3 pro Kategorie",
   "proFeatScan": "Unbegrenztes Scannen mit der Kamera",
-  "proFeatScanDesc": "Gratis: 3 Scans",
+  "proFeatScanDesc": "Karten, IBAN, QR, Notizen und mehr · kostenlos: 3 Scans",
   "proFeatFields": "Zusätzliche und eigene Felder",
   "proFeatFieldsDesc": "Füge einem Eintrag jedes Feld hinzu, das du brauchst",
   "proFeatBio": "Entsperren per Fingerabdruck",
@@ -384,5 +384,9 @@
   "proBannerTrial": "Nach dem Test einfach weitermachen",
   "proBannerFree": "Alle Funktionen ohne Limit",
   "proBannerPrice": "{yearly} pro Jahr · {month} pro Monat",
-  "aboutPolicyLink": "Datenschutzerklärung (Webseite)"
+  "aboutPolicyLink": "Datenschutzerklärung (Webseite)",
+  "aboutTermsLink": "Nutzungsbedingungen (Webseite)",
+  "scanNoteTitle": "Text scannen",
+  "scanNoteHint": "Bewegen Sie die Kamera langsam von oben nach unten über den Text. Gelesene Zeilen sammeln sich hier; bestätigen Sie, wenn Sie fertig sind.",
+  "scanNoteCount": "Gelesene Zeilen: {count}"
 }

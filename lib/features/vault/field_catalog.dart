@@ -42,6 +42,17 @@ class FieldSpec {
   /// Kamera ile tarama ikonu: 'iban' veya 'text'. null ise ikon yok.
   final String? scan;
 
+  /// Taramada kullanılacak tür. Açıkça verilmediyse alanın türünden
+  /// çıkarılır: not → çok satırlı metin, web adresi, e-posta, telefon.
+  String? get scanKind =>
+      scan ??
+      switch (type) {
+        'notes' => 'notes',
+        'url' => 'url',
+        _ when keyboard == TextInputType.emailAddress => 'email',
+        _ when keyboard == TextInputType.phone => 'phone',
+        _ => null,
+      };
   final TextInputType? keyboard;
 
   /// Aynı grup adına sahip alanlar tek satırda yan yana gösterilir.
@@ -108,13 +119,14 @@ class FieldCatalog {
       'cardNumber',
       (t) => t.fcCardNumber,
       isDefault: true,
-      scan: 'text',
+      scan: 'card',
       keyboard: TextInputType.number,
     ),
     FieldSpec(
       'expiryDate',
       (t) => t.fcExpiryDate,
       isDefault: true,
+      scan: 'expiry',
       group: 'expRow',
       keyboard: TextInputType.number,
     ),
@@ -123,6 +135,7 @@ class FieldCatalog {
       (t) => t.fcCvv,
       sensitive: true,
       isDefault: true,
+      scan: 'cvv',
       group: 'expRow',
       keyboard: TextInputType.number,
     ),
@@ -130,10 +143,11 @@ class FieldCatalog {
       'customerServiceNo',
       (t) => t.fcCustomerServiceNo,
       isDefault: true,
+      scan: 'phone',
       keyboard: TextInputType.phone,
     ),
     // Opsiyonel
-    FieldSpec('customerNoTc', (t) => t.fcCustomerNoTc),
+    FieldSpec('customerNoTc', (t) => t.fcCustomerNoTc, scan: 'number'),
     FieldSpec('accountType', (t) => t.fcAccountType),
     FieldSpec(
       'phoneBankingPassword',
@@ -142,7 +156,7 @@ class FieldCatalog {
       sensitive: true,
       generatable: true,
     ),
-    FieldSpec('swiftBic', (t) => t.fcSwiftBic),
+    FieldSpec('swiftBic', (t) => t.fcSwiftBic, scan: 'swift'),
     FieldSpec('cardStatementDate', (t) => t.fcCardStatementDate),
     FieldSpec('note', (t) => t.fieldNote, type: 'notes'),
   ];
@@ -206,6 +220,7 @@ class FieldCatalog {
       'usernameProfileId',
       (t) => t.fcUsernameProfileId,
       isDefault: true,
+      scan: 'text',
     ),
     FieldSpec(
       'registeredEmail',
@@ -261,7 +276,12 @@ class FieldCatalog {
       type: 'url',
       isDefault: true,
     ),
-    FieldSpec('usernameEmail', (t) => t.fcUsernameEmail, isDefault: true),
+    FieldSpec(
+      'usernameEmail',
+      (t) => t.fcUsernameEmail,
+      isDefault: true,
+      scan: 'text',
+    ),
     FieldSpec(
       'password',
       (t) => t.fieldPassword,
@@ -296,8 +316,18 @@ class FieldCatalog {
   // --- 5. Kurumsal ---
   static final List<FieldSpec> business = [
     // Sabit
-    FieldSpec('companyName', (t) => t.fcCompanyName, isDefault: true),
-    FieldSpec('corporateUserId', (t) => t.fcCorporateUserId, isDefault: true),
+    FieldSpec(
+      'companyName',
+      (t) => t.fcCompanyName,
+      isDefault: true,
+      scan: 'text',
+    ),
+    FieldSpec(
+      'corporateUserId',
+      (t) => t.fcCorporateUserId,
+      isDefault: true,
+      scan: 'text',
+    ),
     FieldSpec(
       'emailAddress',
       (t) => t.fcEmailAddress,
@@ -315,8 +345,8 @@ class FieldCatalog {
     FieldSpec('panelUrl', (t) => t.fcPanelUrl, type: 'url', isDefault: true),
     // Opsiyonel
     FieldSpec('departmentPosition', (t) => t.fcDepartmentPosition),
-    FieldSpec('licenseCode', (t) => t.fcLicenseCode),
-    FieldSpec('supportContact', (t) => t.fcSupportContact),
+    FieldSpec('licenseCode', (t) => t.fcLicenseCode, scan: 'text'),
+    FieldSpec('supportContact', (t) => t.fcSupportContact, scan: 'text'),
     FieldSpec(
       '2faSecretKey',
       (t) => t.fc2faSecretKey,
@@ -341,7 +371,12 @@ class FieldCatalog {
 
   static List<FieldSpec> _buildOther() {
     final out = <FieldSpec>[
-      FieldSpec('username', (t) => t.fieldUsername, preAdded: true),
+      FieldSpec(
+        'username',
+        (t) => t.fieldUsername,
+        preAdded: true,
+        scan: 'text',
+      ),
       FieldSpec(
         'password',
         (t) => t.fieldPassword,

@@ -1090,7 +1090,8 @@ class AppLocalizationsTh extends AppLocalizations {
   String get proFeatScan => 'สแกนด้วยกล้องไม่จำกัด';
 
   @override
-  String get proFeatScanDesc => 'ฟรี: 3 ครั้ง';
+  String get proFeatScanDesc =>
+      'บัตร, IBAN, QR, โน้ต และอื่น ๆ · แผนฟรี: 3 ครั้ง';
 
   @override
   String get proFeatFields => 'ช่องเพิ่มเติมและช่องที่กำหนดเอง';
@@ -1319,4 +1320,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'นโยบายความเป็นส่วนตัว (หน้าเว็บ)';
+
+  @override
+  String get aboutTermsLink => 'ข้อกำหนดการใช้งาน (หน้าเว็บ)';
+
+  @override
+  String get scanNoteTitle => 'สแกนข้อความ';
+
+  @override
+  String get scanNoteHint =>
+      'ค่อย ๆ เลื่อนกล้องผ่านข้อความจากบนลงล่าง บรรทัดที่อ่านได้จะรวมอยู่ที่นี่ เมื่อเสร็จแล้วให้ยืนยัน';
+
+  @override
+  String scanNoteCount(int count) {
+    return 'บรรทัดที่อ่านได้: $count';
+  }
 }

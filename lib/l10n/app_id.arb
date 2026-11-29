@@ -316,7 +316,7 @@
   "proFeatEntries": "Entri tanpa batas",
   "proFeatEntriesDesc": "Gratis: 3 per kategori",
   "proFeatScan": "Pindai kamera tanpa batas",
-  "proFeatScanDesc": "Gratis: 3 kali pindai",
+  "proFeatScanDesc": "Kartu, IBAN, QR, catatan, dan lainnya · paket gratis: 3 pindaian",
   "proFeatFields": "Kolom tambahan dan kustom",
   "proFeatFieldsDesc": "Tambahkan kolom apa pun yang Anda perlukan",
   "proFeatBio": "Buka kunci dengan sidik jari",
@@ -384,5 +384,9 @@
   "proBannerTrial": "Lanjutkan setelah uji coba",
   "proBannerFree": "Semua fitur tanpa batas",
   "proBannerPrice": "{yearly} per tahun · {month} per bulan",
-  "aboutPolicyLink": "Kebijakan privasi (halaman web)"
+  "aboutPolicyLink": "Kebijakan privasi (halaman web)",
+  "aboutTermsLink": "Ketentuan penggunaan (halaman web)",
+  "scanNoteTitle": "Pindai teks",
+  "scanNoteHint": "Gerakkan kamera perlahan di atas teks dari atas ke bawah. Baris yang terbaca terkumpul di sini; konfirmasi setelah selesai.",
+  "scanNoteCount": "Baris terbaca: {count}"
 }

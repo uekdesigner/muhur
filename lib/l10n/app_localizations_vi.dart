@@ -1094,7 +1094,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get proFeatScan => 'Quét bằng máy ảnh không giới hạn';
 
   @override
-  String get proFeatScanDesc => 'Miễn phí: 3 lần quét';
+  String get proFeatScanDesc =>
+      'Thẻ, IBAN, QR, ghi chú và hơn thế · gói miễn phí: 3 lần quét';
 
   @override
   String get proFeatFields => 'Trường bổ sung và tùy chỉnh';
@@ -1329,4 +1330,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'Chính sách quyền riêng tư (trang web)';
+
+  @override
+  String get aboutTermsLink => 'Điều khoản sử dụng (trang web)';
+
+  @override
+  String get scanNoteTitle => 'Quét văn bản';
+
+  @override
+  String get scanNoteHint =>
+      'Di chuyển camera chậm rãi trên văn bản từ trên xuống dưới. Các dòng đọc được sẽ gom lại ở đây; xác nhận khi xong.';
+
+  @override
+  String scanNoteCount(int count) {
+    return 'Số dòng đã đọc: $count';
+  }
 }

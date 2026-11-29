@@ -316,7 +316,7 @@
   "proFeatEntries": "Onbeperkt items",
   "proFeatEntriesDesc": "Gratis: 3 per categorie",
   "proFeatScan": "Onbeperkt scannen met de camera",
-  "proFeatScanDesc": "Gratis: 3 scans",
+  "proFeatScanDesc": "Kaarten, IBAN, QR, notities en meer · gratis: 3 scans",
   "proFeatFields": "Extra en eigen velden",
   "proFeatFieldsDesc": "Voeg elk veld toe dat je nodig hebt",
   "proFeatBio": "Ontgrendelen met vingerafdruk",
@@ -384,5 +384,9 @@
   "proBannerTrial": "Ga door na je proefperiode",
   "proBannerFree": "Alle functies, onbeperkt",
   "proBannerPrice": "{yearly} per jaar · {month} per maand",
-  "aboutPolicyLink": "Privacybeleid (webpagina)"
+  "aboutPolicyLink": "Privacybeleid (webpagina)",
+  "aboutTermsLink": "Gebruiksvoorwaarden (webpagina)",
+  "scanNoteTitle": "Tekst scannen",
+  "scanNoteHint": "Beweeg de camera langzaam van boven naar beneden over de tekst. Gelezen regels verzamelen zich hier; bevestig als je klaar bent.",
+  "scanNoteCount": "Gelezen regels: {count}"
 }

@@ -1096,7 +1096,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get proFeatScan => 'Pindai kamera tanpa batas';
 
   @override
-  String get proFeatScanDesc => 'Gratis: 3 kali pindai';
+  String get proFeatScanDesc =>
+      'Kartu, IBAN, QR, catatan, dan lainnya · paket gratis: 3 pindaian';
 
   @override
   String get proFeatFields => 'Kolom tambahan dan kustom';
@@ -1332,4 +1333,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'Kebijakan privasi (halaman web)';
+
+  @override
+  String get aboutTermsLink => 'Ketentuan penggunaan (halaman web)';
+
+  @override
+  String get scanNoteTitle => 'Pindai teks';
+
+  @override
+  String get scanNoteHint =>
+      'Gerakkan kamera perlahan di atas teks dari atas ke bawah. Baris yang terbaca terkumpul di sini; konfirmasi setelah selesai.';
+
+  @override
+  String scanNoteCount(int count) {
+    return 'Baris terbaca: $count';
+  }
 }

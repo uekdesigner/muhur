@@ -362,7 +362,7 @@
   "proFeatEntries": "Unlimited entries",
   "proFeatEntriesDesc": "Free plan: 3 per category",
   "proFeatScan": "Unlimited camera scanning",
-  "proFeatScanDesc": "Free plan: 3 scans",
+  "proFeatScanDesc": "Cards, IBAN, QR, notes and more · free plan: 3 scans",
   "proFeatFields": "Extra and custom fields",
   "proFeatFieldsDesc": "Add any field you need to an entry",
   "proFeatBio": "Fingerprint unlock",
@@ -433,5 +433,10 @@
   "proBannerFree": "Every feature, unlimited",
   "proBannerPrice": "{yearly} a year · {month} a month",
   "@proBannerPrice": { "placeholders": { "yearly": { "type": "String" }, "month": { "type": "String" } } },
-  "aboutPolicyLink": "Privacy policy (web page)"
+  "aboutPolicyLink": "Privacy policy (web page)",
+  "aboutTermsLink": "Terms of use (web page)",
+  "scanNoteTitle": "Scan text",
+  "scanNoteHint": "Move the camera slowly down over the text. Lines collect here as they are read; confirm when you're done.",
+  "scanNoteCount": "Lines read: {count}",
+  "@scanNoteCount": { "placeholders": { "count": { "type": "int" } } }
 }

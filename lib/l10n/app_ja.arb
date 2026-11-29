@@ -316,7 +316,7 @@
   "proFeatEntries": "項目数無制限",
   "proFeatEntriesDesc": "無料プラン：各カテゴリ3件まで",
   "proFeatScan": "カメラスキャン無制限",
-  "proFeatScanDesc": "無料プラン：3回まで",
+  "proFeatScanDesc": "カード、IBAN、QR、メモなど · 無料プラン: 3回",
   "proFeatFields": "追加フィールドとカスタムフィールド",
   "proFeatFieldsDesc": "必要なフィールドを自由に追加できます",
   "proFeatBio": "指紋でロック解除",
@@ -384,5 +384,9 @@
   "proBannerTrial": "体験終了後も続けて使う",
   "proBannerFree": "すべての機能を無制限に",
   "proBannerPrice": "年額{yearly}・月額{month}",
-  "aboutPolicyLink": "プライバシーポリシー（ウェブページ）"
+  "aboutPolicyLink": "プライバシーポリシー（ウェブページ）",
+  "aboutTermsLink": "利用規約（ウェブページ）",
+  "scanNoteTitle": "テキストをスキャン",
+  "scanNoteHint": "カメラを文字の上で上から下へゆっくり動かしてください。読み取った行はここにたまります。終わったら確定してください。",
+  "scanNoteCount": "読み取った行: {count}"
 }

@@ -316,7 +316,7 @@
   "proFeatEntries": "Không giới hạn mục",
   "proFeatEntriesDesc": "Miễn phí: 3 mục mỗi danh mục",
   "proFeatScan": "Quét bằng máy ảnh không giới hạn",
-  "proFeatScanDesc": "Miễn phí: 3 lần quét",
+  "proFeatScanDesc": "Thẻ, IBAN, QR, ghi chú và hơn thế · gói miễn phí: 3 lần quét",
   "proFeatFields": "Trường bổ sung và tùy chỉnh",
   "proFeatFieldsDesc": "Thêm bất kỳ trường nào bạn cần vào mục",
   "proFeatBio": "Mở khóa bằng vân tay",
@@ -384,5 +384,9 @@
   "proBannerTrial": "Tiếp tục sau thời gian dùng thử",
   "proBannerFree": "Mọi tính năng, không giới hạn",
   "proBannerPrice": "{yearly} mỗi năm · {month} mỗi tháng",
-  "aboutPolicyLink": "Chính sách quyền riêng tư (trang web)"
+  "aboutPolicyLink": "Chính sách quyền riêng tư (trang web)",
+  "aboutTermsLink": "Điều khoản sử dụng (trang web)",
+  "scanNoteTitle": "Quét văn bản",
+  "scanNoteHint": "Di chuyển camera chậm rãi trên văn bản từ trên xuống dưới. Các dòng đọc được sẽ gom lại ở đây; xác nhận khi xong.",
+  "scanNoteCount": "Số dòng đã đọc: {count}"
 }

@@ -1028,6 +1028,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
             mode: LaunchMode.externalApplication,
           ).ignore(),
         ),
+        _aboutLink(
+          Icons.gavel_outlined,
+          t.aboutTermsLink,
+          () => launchUrl(
+            Uri.parse('https://uekdesigner.github.io/legal/muhur/terms/'),
+            mode: LaunchMode.externalApplication,
+          ).ignore(),
+        ),
       ]),
       _sectionTitle(Icons.support_outlined, t.aboutSupportSection),
       _panel([

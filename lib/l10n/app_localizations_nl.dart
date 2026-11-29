@@ -1112,7 +1112,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get proFeatScan => 'Onbeperkt scannen met de camera';
 
   @override
-  String get proFeatScanDesc => 'Gratis: 3 scans';
+  String get proFeatScanDesc =>
+      'Kaarten, IBAN, QR, notities en meer · gratis: 3 scans';
 
   @override
   String get proFeatFields => 'Extra en eigen velden';
@@ -1348,4 +1349,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'Privacybeleid (webpagina)';
+
+  @override
+  String get aboutTermsLink => 'Gebruiksvoorwaarden (webpagina)';
+
+  @override
+  String get scanNoteTitle => 'Tekst scannen';
+
+  @override
+  String get scanNoteHint =>
+      'Beweeg de camera langzaam van boven naar beneden over de tekst. Gelezen regels verzamelen zich hier; bevestig als je klaar bent.';
+
+  @override
+  String scanNoteCount(int count) {
+    return 'Gelezen regels: $count';
+  }
 }

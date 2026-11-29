@@ -316,7 +316,7 @@
   "proFeatEntries": "Sınırsız kayıt",
   "proFeatEntriesDesc": "Ücretsizde her kategoride 3",
   "proFeatScan": "Sınırsız kamerayla tarama",
-  "proFeatScanDesc": "Ücretsizde 3 deneme",
+  "proFeatScanDesc": "Kart, IBAN, QR, not ve daha fazlası · ücretsizde 3 deneme",
   "proFeatFields": "Ek ve özel alanlar",
   "proFeatFieldsDesc": "Kayda ihtiyacınız olan her alanı ekleyin",
   "proFeatBio": "Parmak iziyle açma",
@@ -384,5 +384,9 @@
   "proBannerTrial": "Deneme bitince de devam edin",
   "proBannerFree": "Tüm özellikler sınırsız",
   "proBannerPrice": "Yıllık {yearly} · Aylık {month}",
-  "aboutPolicyLink": "Gizlilik politikası (web sayfası)"
+  "aboutPolicyLink": "Gizlilik politikası (web sayfası)",
+  "aboutTermsLink": "Kullanım koşulları (web sayfası)",
+  "scanNoteTitle": "Metin tara",
+  "scanNoteHint": "Kamerayı metnin üzerinde yukarıdan aşağıya yavaşça gezdirin. Okunan satırlar burada birikir; bitince onaylayın.",
+  "scanNoteCount": "Okunan satır: {count}"
 }

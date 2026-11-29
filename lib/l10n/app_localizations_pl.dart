@@ -1123,7 +1123,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get proFeatScan => 'Nieograniczone skanowanie aparatem';
 
   @override
-  String get proFeatScanDesc => 'Za darmo: 3 skany';
+  String get proFeatScanDesc =>
+      'Karty, IBAN, QR, notatki i więcej · plan darmowy: 3 skany';
 
   @override
   String get proFeatFields => 'Dodatkowe i własne pola';
@@ -1359,4 +1360,19 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'Polityka prywatności (strona internetowa)';
+
+  @override
+  String get aboutTermsLink => 'Warunki korzystania (strona internetowa)';
+
+  @override
+  String get scanNoteTitle => 'Skanuj tekst';
+
+  @override
+  String get scanNoteHint =>
+      'Przesuwaj aparat powoli nad tekstem z góry na dół. Odczytane wiersze zbierają się tutaj; zatwierdź, gdy skończysz.';
+
+  @override
+  String scanNoteCount(int count) {
+    return 'Odczytane wiersze: $count';
+  }
 }

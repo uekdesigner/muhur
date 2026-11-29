@@ -48,12 +48,21 @@ bool _isCode(String s) {
 
 String _codeKey(String code) => code.replaceAll(_sep, '').toUpperCase();
 
+/// Not taraması: satırın kendisi (en az 2 karakter).
+List<String> _lineOf(String raw) {
+  final s = raw.trim();
+  return s.length >= 2 ? [s] : const [];
+}
+
 /// 2FA yedek kod listesini kamerayla okur. Kodlar kareler boyunca birikir;
 /// bir kod en az iki karede aynı okunursa listeye girer (tek karelik okuma
 /// hataları elenir). Onaylanınca kodlar alt alta tek metin olarak döner.
 /// Görüntü cihazda işlenir; fotoğraf kaydedilmez, internet kullanılmaz.
 class CodesScanScreen extends StatefulWidget {
-  const CodesScanScreen({super.key});
+  const CodesScanScreen({super.key, this.lines = false});
+
+  /// true: yedek kod yerine her satırı okur (not alanı için çok satırlı metin).
+  final bool lines;
 
   @override
   State<CodesScanScreen> createState() => _CodesScanScreenState();
@@ -168,7 +177,8 @@ class _CodesScanScreenState extends State<CodesScanScreen> {
       final thisFrame = <String>{};
       final added = <String>[];
       for (final l in lines) {
-        for (final code in backupCodesIn(l.text)) {
+        final found = widget.lines ? _lineOf(l.text) : backupCodesIn(l.text);
+        for (final code in found) {
           final k = _codeKey(code);
           if (!thisFrame.add(k)) continue;
           final n = (_seen[k] ?? 0) + 1;
@@ -212,6 +222,11 @@ class _CodesScanScreenState extends State<CodesScanScreen> {
     );
   }
 
+  Widget _linesText() => Text(
+    _codes.join('\n'),
+    style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.35),
+  );
+
   Widget _panel(AppLocalizations t) {
     final maxH = MediaQuery.sizeOf(context).height * 0.3;
     return Container(
@@ -228,7 +243,11 @@ class _CodesScanScreenState extends State<CodesScanScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            _codes.isEmpty ? t.scanCodesHint : t.scanCodesCount(_codes.length),
+            _codes.isEmpty
+                ? (widget.lines ? t.scanNoteHint : t.scanCodesHint)
+                : (widget.lines
+                      ? t.scanNoteCount(_codes.length)
+                      : t.scanCodesCount(_codes.length)),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: _codes.isEmpty ? Colors.white : MuhurColors.bronzeLight,
@@ -241,32 +260,34 @@ class _CodesScanScreenState extends State<CodesScanScreen> {
             ConstrainedBox(
               constraints: BoxConstraints(maxHeight: maxH),
               child: SingleChildScrollView(
-                child: Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    for (final c in _codes)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 3,
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: MuhurColors.bronze),
-                        ),
-                        child: Text(
-                          c,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontFamily: 'monospace',
-                            fontSize: 13,
-                          ),
-                        ),
+                child: widget.lines
+                    ? _linesText()
+                    : Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        alignment: WrapAlignment.center,
+                        children: [
+                          for (final c in _codes)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: MuhurColors.bronze),
+                              ),
+                              child: Text(
+                                c,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontFamily: 'monospace',
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
-                  ],
-                ),
               ),
             ),
             const SizedBox(height: 10),
@@ -323,7 +344,9 @@ class _CodesScanScreenState extends State<CodesScanScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.scanCodesTitle)),
+      appBar: AppBar(
+        title: Text(widget.lines ? t.scanNoteTitle : t.scanCodesTitle),
+      ),
       body: body,
     );
   }

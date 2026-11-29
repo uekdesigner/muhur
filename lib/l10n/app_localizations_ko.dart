@@ -1067,7 +1067,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proFeatScan => '카메라 스캔 무제한';
 
   @override
-  String get proFeatScanDesc => '무료: 3회';
+  String get proFeatScanDesc => '카드, IBAN, QR, 메모 등 · 무료 플랜: 3회';
 
   @override
   String get proFeatFields => '추가 필드 및 사용자 지정 필드';
@@ -1290,4 +1290,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => '개인정보처리방침(웹 페이지)';
+
+  @override
+  String get aboutTermsLink => '이용약관(웹 페이지)';
+
+  @override
+  String get scanNoteTitle => '텍스트 스캔';
+
+  @override
+  String get scanNoteHint =>
+      '카메라를 텍스트 위로 위에서 아래로 천천히 움직이세요. 읽은 줄이 여기에 모이며, 다 되면 확인하세요.';
+
+  @override
+  String scanNoteCount(int count) {
+    return '읽은 줄: $count';
+  }
 }

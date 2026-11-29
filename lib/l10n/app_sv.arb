@@ -316,7 +316,7 @@
   "proFeatEntries": "Obegränsat antal poster",
   "proFeatEntriesDesc": "Gratis: 3 per kategori",
   "proFeatScan": "Obegränsad skanning med kameran",
-  "proFeatScanDesc": "Gratis: 3 skanningar",
+  "proFeatScanDesc": "Kort, IBAN, QR, anteckningar med mera · gratis: 3 skanningar",
   "proFeatFields": "Extra och egna fält",
   "proFeatFieldsDesc": "Lägg till alla fält du behöver i en post",
   "proFeatBio": "Upplåsning med fingeravtryck",
@@ -384,5 +384,9 @@
   "proBannerTrial": "Fortsätt efter provperioden",
   "proBannerFree": "Alla funktioner utan gränser",
   "proBannerPrice": "{yearly} per år · {month} i månaden",
-  "aboutPolicyLink": "Integritetspolicy (webbsida)"
+  "aboutPolicyLink": "Integritetspolicy (webbsida)",
+  "aboutTermsLink": "Användarvillkor (webbsida)",
+  "scanNoteTitle": "Skanna text",
+  "scanNoteHint": "För kameran långsamt över texten uppifrån och ned. Lästa rader samlas här; bekräfta när du är klar.",
+  "scanNoteCount": "Lästa rader: {count}"
 }

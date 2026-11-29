@@ -316,7 +316,7 @@
   "proFeatEntries": "Itens ilimitados",
   "proFeatEntriesDesc": "Grátis: 3 por categoria",
   "proFeatScan": "Leitura ilimitada com a câmera",
-  "proFeatScanDesc": "Grátis: 3 leituras",
+  "proFeatScanDesc": "Cartões, IBAN, QR, notas e mais · plano grátis: 3 digitalizações",
   "proFeatFields": "Campos extras e personalizados",
   "proFeatFieldsDesc": "Adicione a um item todos os campos de que precisar",
   "proFeatBio": "Desbloqueio com digital",
@@ -384,5 +384,9 @@
   "proBannerTrial": "Continue depois do teste",
   "proBannerFree": "Todos os recursos, sem limites",
   "proBannerPrice": "{yearly} por ano · {month} por mês",
-  "aboutPolicyLink": "Política de privacidade (página da web)"
+  "aboutPolicyLink": "Política de privacidade (página da web)",
+  "aboutTermsLink": "Termos de uso (página da web)",
+  "scanNoteTitle": "Digitalizar texto",
+  "scanNoteHint": "Mova a câmera devagar sobre o texto, de cima para baixo. As linhas lidas se acumulam aqui; confirme quando terminar.",
+  "scanNoteCount": "Linhas lidas: {count}"
 }

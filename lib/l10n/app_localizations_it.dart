@@ -1112,7 +1112,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get proFeatScan => 'Scansioni illimitate con la fotocamera';
 
   @override
-  String get proFeatScanDesc => 'Gratis: 3 scansioni';
+  String get proFeatScanDesc =>
+      'Carte, IBAN, QR, note e altro · piano gratuito: 3 scansioni';
 
   @override
   String get proFeatFields => 'Campi extra e personalizzati';
@@ -1351,4 +1352,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'Informativa sulla privacy (pagina web)';
+
+  @override
+  String get aboutTermsLink => 'Termini di utilizzo (pagina web)';
+
+  @override
+  String get scanNoteTitle => 'Scansiona testo';
+
+  @override
+  String get scanNoteHint =>
+      'Muovi lentamente la fotocamera sul testo, dall\'alto verso il basso. Le righe lette si raccolgono qui; conferma quando hai finito.';
+
+  @override
+  String scanNoteCount(int count) {
+    return 'Righe lette: $count';
+  }
 }

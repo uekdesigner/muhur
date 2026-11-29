@@ -316,7 +316,7 @@
   "proFeatEntries": "Entradas ilimitadas",
   "proFeatEntriesDesc": "Gratis: 3 por categoría",
   "proFeatScan": "Escaneo ilimitado con la cámara",
-  "proFeatScanDesc": "Gratis: 3 escaneos",
+  "proFeatScanDesc": "Tarjetas, IBAN, QR, notas y más · plan gratis: 3 escaneos",
   "proFeatFields": "Campos extra y personalizados",
   "proFeatFieldsDesc": "Añade a una entrada todos los campos que necesites",
   "proFeatBio": "Desbloqueo con huella",
@@ -384,5 +384,9 @@
   "proBannerTrial": "Sigue después de la prueba",
   "proBannerFree": "Todas las funciones, sin límites",
   "proBannerPrice": "{yearly} al año · {month} al mes",
-  "aboutPolicyLink": "Política de privacidad (página web)"
+  "aboutPolicyLink": "Política de privacidad (página web)",
+  "aboutTermsLink": "Condiciones de uso (página web)",
+  "scanNoteTitle": "Escanear texto",
+  "scanNoteHint": "Mueve la cámara despacio sobre el texto, de arriba abajo. Las líneas leídas se acumulan aquí; confirma cuando termines.",
+  "scanNoteCount": "Líneas leídas: {count}"
 }

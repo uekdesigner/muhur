@@ -1096,7 +1096,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get proFeatScan => 'Sınırsız kamerayla tarama';
 
   @override
-  String get proFeatScanDesc => 'Ücretsizde 3 deneme';
+  String get proFeatScanDesc =>
+      'Kart, IBAN, QR, not ve daha fazlası · ücretsizde 3 deneme';
 
   @override
   String get proFeatFields => 'Ek ve özel alanlar';
@@ -1331,4 +1332,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'Gizlilik politikası (web sayfası)';
+
+  @override
+  String get aboutTermsLink => 'Kullanım koşulları (web sayfası)';
+
+  @override
+  String get scanNoteTitle => 'Metin tara';
+
+  @override
+  String get scanNoteHint =>
+      'Kamerayı metnin üzerinde yukarıdan aşağıya yavaşça gezdirin. Okunan satırlar burada birikir; bitince onaylayın.';
+
+  @override
+  String scanNoteCount(int count) {
+    return 'Okunan satır: $count';
+  }
 }

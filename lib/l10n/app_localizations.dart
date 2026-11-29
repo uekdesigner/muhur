@@ -2029,7 +2029,7 @@ abstract class AppLocalizations {
   /// No description provided for @proFeatScanDesc.
   ///
   /// In en, this message translates to:
-  /// **'Free plan: 3 scans'**
+  /// **'Cards, IBAN, QR, notes and more · free plan: 3 scans'**
   String get proFeatScanDesc;
 
   /// No description provided for @proFeatFields.
@@ -2439,6 +2439,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy policy (web page)'**
   String get aboutPolicyLink;
+
+  /// No description provided for @aboutTermsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use (web page)'**
+  String get aboutTermsLink;
+
+  /// No description provided for @scanNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan text'**
+  String get scanNoteTitle;
+
+  /// No description provided for @scanNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the camera slowly down over the text. Lines collect here as they are read; confirm when you\'re done.'**
+  String get scanNoteHint;
+
+  /// No description provided for @scanNoteCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines read: {count}'**
+  String scanNoteCount(int count);
 }
 
 class _AppLocalizationsDelegate

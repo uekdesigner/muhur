@@ -316,7 +316,7 @@
   "proFeatEntries": "असीमित एंट्री",
   "proFeatEntriesDesc": "मुफ़्त: हर श्रेणी में 3",
   "proFeatScan": "कैमरे से असीमित स्कैन",
-  "proFeatScanDesc": "मुफ़्त: 3 स्कैन",
+  "proFeatScanDesc": "कार्ड, IBAN, QR, नोट्स और बहुत कुछ · मुफ़्त प्लान: 3 स्कैन",
   "proFeatFields": "अतिरिक्त और कस्टम फ़ील्ड",
   "proFeatFieldsDesc": "एंट्री में ज़रूरत का हर फ़ील्ड जोड़ें",
   "proFeatBio": "फ़िंगरप्रिंट से अनलॉक",
@@ -384,5 +384,9 @@
   "proBannerTrial": "ट्रायल के बाद भी जारी रखें",
   "proBannerFree": "सभी सुविधाएँ, बिना सीमा",
   "proBannerPrice": "{yearly} सालाना · {month} मासिक",
-  "aboutPolicyLink": "गोपनीयता नीति (वेब पेज)"
+  "aboutPolicyLink": "गोपनीयता नीति (वेब पेज)",
+  "aboutTermsLink": "उपयोग की शर्तें (वेब पेज)",
+  "scanNoteTitle": "टेक्स्ट स्कैन करें",
+  "scanNoteHint": "कैमरे को टेक्स्ट पर ऊपर से नीचे धीरे-धीरे घुमाएँ। पढ़ी गई पंक्तियाँ यहाँ जमा होती हैं; पूरा होने पर पुष्टि करें।",
+  "scanNoteCount": "पढ़ी गई पंक्तियाँ: {count}"
 }

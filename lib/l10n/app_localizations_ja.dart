@@ -1063,7 +1063,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proFeatScan => 'カメラスキャン無制限';
 
   @override
-  String get proFeatScanDesc => '無料プラン：3回まで';
+  String get proFeatScanDesc => 'カード、IBAN、QR、メモなど · 無料プラン: 3回';
 
   @override
   String get proFeatFields => '追加フィールドとカスタムフィールド';
@@ -1285,4 +1285,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aboutPolicyLink => 'プライバシーポリシー（ウェブページ）';
+
+  @override
+  String get aboutTermsLink => '利用規約（ウェブページ）';
+
+  @override
+  String get scanNoteTitle => 'テキストをスキャン';
+
+  @override
+  String get scanNoteHint =>
+      'カメラを文字の上で上から下へゆっくり動かしてください。読み取った行はここにたまります。終わったら確定してください。';
+
+  @override
+  String scanNoteCount(int count) {
+    return '読み取った行: $count';
+  }
 }
