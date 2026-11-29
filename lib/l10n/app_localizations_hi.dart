@@ -1356,4 +1356,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String scanNoteCount(int count) {
     return 'पढ़ी गई पंक्तियाँ: $count';
   }
+
+  @override
+  String whatsNewTitle(String version) {
+    return 'नया क्या है · $version';
+  }
+
+  @override
+  String get rn101 =>
+      '• स्मार्ट स्कैन: कार्ड नंबर, समाप्ति तिथि, CVV, फ़ोन, ईमेल, वेब पता, SWIFT और ग्राहक नंबर अब कैमरे से सही पढ़े जाते हैं।\n• नोट्स में लंबा टेक्स्ट स्कैन करें; एंट्री के नाम और टैग भी स्कैन किए जा सकते हैं।\n• गिफ़्ट कोड सीधे Google Play में खुलते हैं।\n• नई Pro स्क्रीन, साफ़ कीमतों के साथ।\n• परिचय अनुभाग में उपयोग की शर्तें जोड़ी गईं।\n• बग सुधार और बेहतरियाँ।';
 }

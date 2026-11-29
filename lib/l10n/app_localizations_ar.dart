@@ -1373,4 +1373,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String scanNoteCount(int count) {
     return 'الأسطر المقروءة: $count';
   }
+
+  @override
+  String whatsNewTitle(String version) {
+    return 'ما الجديد · $version';
+  }
+
+  @override
+  String get rn101 =>
+      '• مسح ذكي: تُقرأ الآن بالكاميرا بدقة أرقام البطاقات وتاريخ الانتهاء وCVV والهاتف والبريد الإلكتروني وعنوان الويب وSWIFT ورقم العميل.\n• امسح نصوصًا طويلة إلى الملاحظات؛ ويمكن أيضًا مسح أسماء السجلات والوسوم.\n• تُفتح رموز الهدايا مباشرة في Google Play.\n• شاشة Pro مجددة بأسعار أوضح.\n• أُضيفت شروط الاستخدام إلى قسم «حول».\n• إصلاحات للأخطاء وتحسينات.';
 }

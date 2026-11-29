@@ -438,5 +438,8 @@
   "scanNoteTitle": "Scan text",
   "scanNoteHint": "Move the camera slowly down over the text. Lines collect here as they are read; confirm when you're done.",
   "scanNoteCount": "Lines read: {count}",
-  "@scanNoteCount": { "placeholders": { "count": { "type": "int" } } }
+  "@scanNoteCount": { "placeholders": { "count": { "type": "int" } } },
+  "whatsNewTitle": "What's new · {version}",
+  "@whatsNewTitle": { "placeholders": { "version": { "type": "String" } } },
+  "rn101": "• Smart scanning: card number, expiry date, CVV, phone, email, web address, SWIFT and customer number are now read correctly with the camera.\n• Scan long text into notes; entry names and tags can be scanned too.\n• Gift codes open directly in Google Play.\n• Refreshed Pro screen with clearer prices.\n• Terms of use added to the About section.\n• Bug fixes and improvements."
 }

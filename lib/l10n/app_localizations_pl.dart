@@ -1375,4 +1375,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String scanNoteCount(int count) {
     return 'Odczytane wiersze: $count';
   }
+
+  @override
+  String whatsNewTitle(String version) {
+    return 'Nowości · $version';
+  }
+
+  @override
+  String get rn101 =>
+      '• Inteligentne skanowanie: numer karty, data ważności, CVV, telefon, e-mail, adres strony, SWIFT i numer klienta są teraz poprawnie odczytywane aparatem.\n• Skanuj długie teksty do notatek; można też skanować nazwy wpisów i tagi.\n• Kody prezentowe otwierają się bezpośrednio w Google Play.\n• Odświeżony ekran Pro z czytelniejszymi cenami.\n• W sekcji Informacje dodano warunki korzystania.\n• Poprawki błędów i ulepszenia.';
 }

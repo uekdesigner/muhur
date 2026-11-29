@@ -388,5 +388,7 @@
   "aboutTermsLink": "Conditions d'utilisation (page web)",
   "scanNoteTitle": "Scanner du texte",
   "scanNoteHint": "Déplacez lentement l'appareil photo sur le texte, de haut en bas. Les lignes lues s'ajoutent ici ; validez quand vous avez terminé.",
-  "scanNoteCount": "Lignes lues : {count}"
+  "scanNoteCount": "Lignes lues : {count}",
+  "whatsNewTitle": "Nouveautés · {version}",
+  "rn101": "• Scan intelligent : numéro de carte, date d'expiration, CVV, téléphone, e-mail, adresse web, SWIFT et numéro client sont lus correctement avec l'appareil photo.\n• Scannez de longs textes dans les notes ; les noms d'entrées et les étiquettes peuvent aussi être scannés.\n• Les codes cadeaux s'ouvrent directement dans Google Play.\n• Écran Pro repensé, avec des prix plus clairs.\n• Conditions d'utilisation ajoutées dans la section À propos.\n• Corrections de bugs et améliorations."
 }

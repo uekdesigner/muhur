@@ -1367,4 +1367,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String scanNoteCount(int count) {
     return 'Gelesene Zeilen: $count';
   }
+
+  @override
+  String whatsNewTitle(String version) {
+    return 'Neu in $version';
+  }
+
+  @override
+  String get rn101 =>
+      '• Intelligentes Scannen: Kartennummer, Ablaufdatum, CVV, Telefon, E-Mail, Webadresse, SWIFT und Kundennummer werden mit der Kamera korrekt erkannt.\n• Scannen Sie lange Texte in Notizen; auch Eintragsnamen und Tags lassen sich scannen.\n• Geschenkcodes öffnen sich direkt in Google Play.\n• Überarbeiteter Pro-Bildschirm mit klareren Preisen.\n• Nutzungsbedingungen im Bereich „Über“ ergänzt.\n• Fehlerbehebungen und Verbesserungen.';
 }

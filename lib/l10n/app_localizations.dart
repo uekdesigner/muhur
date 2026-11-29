@@ -2463,6 +2463,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lines read: {count}'**
   String scanNoteCount(int count);
+
+  /// No description provided for @whatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new · {version}'**
+  String whatsNewTitle(String version);
+
+  /// No description provided for @rn101.
+  ///
+  /// In en, this message translates to:
+  /// **'• Smart scanning: card number, expiry date, CVV, phone, email, web address, SWIFT and customer number are now read correctly with the camera.\n• Scan long text into notes; entry names and tags can be scanned too.\n• Gift codes open directly in Google Play.\n• Refreshed Pro screen with clearer prices.\n• Terms of use added to the About section.\n• Bug fixes and improvements.'**
+  String get rn101;
 }
 
 class _AppLocalizationsDelegate

@@ -1345,4 +1345,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String scanNoteCount(int count) {
     return 'Số dòng đã đọc: $count';
   }
+
+  @override
+  String whatsNewTitle(String version) {
+    return 'Có gì mới · $version';
+  }
+
+  @override
+  String get rn101 =>
+      '• Quét thông minh: số thẻ, ngày hết hạn, CVV, điện thoại, email, địa chỉ web, SWIFT và mã khách hàng giờ được đọc chính xác bằng camera.\n• Quét văn bản dài vào ghi chú; tên mục và thẻ cũng có thể quét.\n• Mã quà tặng mở trực tiếp trong Google Play.\n• Màn hình Pro mới với giá rõ ràng hơn.\n• Đã thêm điều khoản sử dụng vào phần Giới thiệu.\n• Sửa lỗi và cải tiến.';
 }

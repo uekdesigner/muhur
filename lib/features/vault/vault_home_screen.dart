@@ -22,6 +22,7 @@ import 'vault_repository.dart';
 import '../../core/storage/app_settings.dart';
 import '../../core/widgets/guide_tip.dart';
 import '../../core/widgets/panel_style.dart';
+import '../whats_new/whats_new.dart';
 
 class VaultHomeScreen extends StatefulWidget {
   const VaultHomeScreen({super.key, required this.auth, required this.onLock});
@@ -46,6 +47,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> {
   bool _bioEnabled = false;
   final Set<int> _selected = {};
   bool _searching = false;
+  bool _whatsNewChecked = false;
 
   @override
   void initState() {
@@ -90,6 +92,12 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> {
     } catch (_) {
       // istatistik hesaplanamazsa panel boş kalır
     }
+        // Güncellemeden sonraki ilk açılışta "Yenilikler" (bir kez).
+    if (_whatsNewChecked || !mounted) return;
+    _whatsNewChecked = true;
+    final hasEntries = (await _repo.entries()).isNotEmpty;
+    if (!mounted) return;
+    WhatsNew.maybeShow(context, hasEntries: hasEntries).ignore();
   }
 
   void _reload() {

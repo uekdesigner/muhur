@@ -1364,4 +1364,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String scanNoteCount(int count) {
     return 'Gelezen regels: $count';
   }
+
+  @override
+  String whatsNewTitle(String version) {
+    return 'Nieuw in $version';
+  }
+
+  @override
+  String get rn101 =>
+      '• Slim scannen: kaartnummer, vervaldatum, CVV, telefoon, e-mail, webadres, SWIFT en klantnummer worden nu correct met de camera gelezen.\n• Scan lange teksten naar notities; ook namen van items en labels kun je scannen.\n• Cadeaucodes openen direct in Google Play.\n• Vernieuwd Pro-scherm met duidelijkere prijzen.\n• Gebruiksvoorwaarden toegevoegd aan het onderdeel Over.\n• Bugfixes en verbeteringen.';
 }

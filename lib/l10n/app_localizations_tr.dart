@@ -1347,4 +1347,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String scanNoteCount(int count) {
     return 'Okunan satır: $count';
   }
+
+  @override
+  String whatsNewTitle(String version) {
+    return 'Yenilikler · $version';
+  }
+
+  @override
+  String get rn101 =>
+      '• Akıllı tarama: kart numarası, son kullanma tarihi, CVV, telefon, e-posta, web adresi, SWIFT ve müşteri numarası kamerayla doğru biçimde okunur.\n• Not alanına uzun metin tarayabilirsiniz; kayıt adı ve etiketler de taranabilir.\n• Hediye kodları doğrudan Google Play\'de açılır.\n• Pro ekranı yenilendi; fiyatlar daha net.\n• Hakkında bölümüne kullanım koşulları eklendi.\n• Hata düzeltmeleri ve iyileştirmeler.';
 }

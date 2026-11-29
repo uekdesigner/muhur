@@ -1335,4 +1335,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String scanNoteCount(int count) {
     return 'บรรทัดที่อ่านได้: $count';
   }
+
+  @override
+  String whatsNewTitle(String version) {
+    return 'มีอะไรใหม่ · $version';
+  }
+
+  @override
+  String get rn101 =>
+      '• สแกนอัจฉริยะ: อ่านหมายเลขบัตร วันหมดอายุ CVV โทรศัพท์ อีเมล ที่อยู่เว็บ SWIFT และหมายเลขลูกค้าได้อย่างถูกต้องด้วยกล้อง\n• สแกนข้อความยาวลงในโน้ตได้ และสแกนชื่อรายการและแท็กได้ด้วย\n• รหัสของขวัญเปิดใน Google Play ได้โดยตรง\n• หน้าจอ Pro ใหม่ ราคาชัดเจนขึ้น\n• เพิ่มข้อกำหนดการใช้งานในส่วนเกี่ยวกับ\n• แก้ไขข้อบกพร่องและปรับปรุง';
 }
