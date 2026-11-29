@@ -1357,4 +1357,8 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get rn101 =>
       '• Pemindaian pintar: nomor kartu, tanggal kedaluwarsa, CVV, telepon, email, alamat web, SWIFT, dan nomor pelanggan kini terbaca dengan benar lewat kamera.\n• Pindai teks panjang ke catatan; nama entri dan tag juga bisa dipindai.\n• Kode hadiah langsung terbuka di Google Play.\n• Layar Pro baru dengan harga yang lebih jelas.\n• Ketentuan penggunaan ditambahkan di bagian Tentang.\n• Perbaikan bug dan peningkatan.';
+
+  @override
+  String get rn102 =>
+      '• Dukungan tablet dan layar lipat: di layar besar aplikasi ditampilkan di tengah dengan lebar ponsel.';
 }

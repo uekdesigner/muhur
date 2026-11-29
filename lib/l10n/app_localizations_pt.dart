@@ -1375,4 +1375,8 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get rn101 =>
       '• Digitalização inteligente: número do cartão, validade, CVV, telefone, e-mail, endereço web, SWIFT e número de cliente agora são lidos corretamente com a câmera.\n• Digitalize textos longos nas notas; nomes de registros e etiquetas também podem ser digitalizados.\n• Os códigos de presente abrem diretamente no Google Play.\n• Tela Pro renovada, com preços mais claros.\n• Termos de uso adicionados à seção Sobre.\n• Correções de bugs e melhorias.';
+
+  @override
+  String get rn102 =>
+      '• Suporte a tablets e dobráveis: em telas grandes o app aparece centralizado, na largura de um celular.';
 }

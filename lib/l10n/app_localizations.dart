@@ -2475,6 +2475,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'• Smart scanning: card number, expiry date, CVV, phone, email, web address, SWIFT and customer number are now read correctly with the camera.\n• Scan long text into notes; entry names and tags can be scanned too.\n• Gift codes open directly in Google Play.\n• Refreshed Pro screen with clearer prices.\n• Terms of use added to the About section.\n• Bug fixes and improvements.'**
   String get rn101;
+
+  /// No description provided for @rn102.
+  ///
+  /// In en, this message translates to:
+  /// **'• Tablet and foldable support: on large screens the app is shown centered, at phone width.'**
+  String get rn102;
 }
 
 class _AppLocalizationsDelegate

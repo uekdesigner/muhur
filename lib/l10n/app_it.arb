@@ -390,5 +390,6 @@
   "scanNoteHint": "Muovi lentamente la fotocamera sul testo, dall'alto verso il basso. Le righe lette si raccolgono qui; conferma quando hai finito.",
   "scanNoteCount": "Righe lette: {count}",
   "whatsNewTitle": "Novità · {version}",
-  "rn101": "• Scansione intelligente: numero di carta, data di scadenza, CVV, telefono, e-mail, indirizzo web, SWIFT e numero cliente vengono letti correttamente con la fotocamera.\n• Scansiona testi lunghi nelle note; puoi scansionare anche nomi delle voci ed etichette.\n• I codici regalo si aprono direttamente in Google Play.\n• Schermata Pro rinnovata con prezzi più chiari.\n• Termini di utilizzo aggiunti nella sezione Informazioni.\n• Correzioni di bug e miglioramenti."
+  "rn101": "• Scansione intelligente: numero di carta, data di scadenza, CVV, telefono, e-mail, indirizzo web, SWIFT e numero cliente vengono letti correttamente con la fotocamera.\n• Scansiona testi lunghi nelle note; puoi scansionare anche nomi delle voci ed etichette.\n• I codici regalo si aprono direttamente in Google Play.\n• Schermata Pro rinnovata con prezzi più chiari.\n• Termini di utilizzo aggiunti nella sezione Informazioni.\n• Correzioni di bug e miglioramenti.",
+  "rn102": "• Supporto per tablet e pieghevoli: sugli schermi grandi l'app viene mostrata al centro, con larghezza da telefono."
 }

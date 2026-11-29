@@ -1384,4 +1384,8 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get rn101 =>
       '• Inteligentne skanowanie: numer karty, data ważności, CVV, telefon, e-mail, adres strony, SWIFT i numer klienta są teraz poprawnie odczytywane aparatem.\n• Skanuj długie teksty do notatek; można też skanować nazwy wpisów i tagi.\n• Kody prezentowe otwierają się bezpośrednio w Google Play.\n• Odświeżony ekran Pro z czytelniejszymi cenami.\n• W sekcji Informacje dodano warunki korzystania.\n• Poprawki błędów i ulepszenia.';
+
+  @override
+  String get rn102 =>
+      '• Obsługa tabletów i składanych telefonów: na dużych ekranach aplikacja jest wyśrodkowana, w szerokości telefonu.';
 }

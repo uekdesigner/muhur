@@ -390,5 +390,6 @@
   "scanNoteHint": "För kameran långsamt över texten uppifrån och ned. Lästa rader samlas här; bekräfta när du är klar.",
   "scanNoteCount": "Lästa rader: {count}",
   "whatsNewTitle": "Nyheter · {version}",
-  "rn101": "• Smart skanning: kortnummer, utgångsdatum, CVV, telefon, e-post, webbadress, SWIFT och kundnummer läses nu korrekt med kameran.\n• Skanna långa texter till anteckningar; även postnamn och etiketter kan skannas.\n• Presentkoder öppnas direkt i Google Play.\n• Förnyad Pro-skärm med tydligare priser.\n• Användarvillkor tillagda under Om.\n• Buggfixar och förbättringar."
+  "rn101": "• Smart skanning: kortnummer, utgångsdatum, CVV, telefon, e-post, webbadress, SWIFT och kundnummer läses nu korrekt med kameran.\n• Skanna långa texter till anteckningar; även postnamn och etiketter kan skannas.\n• Presentkoder öppnas direkt i Google Play.\n• Förnyad Pro-skärm med tydligare priser.\n• Användarvillkor tillagda under Om.\n• Buggfixar och förbättringar.",
+  "rn102": "• Stöd för surfplattor och vikbara telefoner: på stora skärmar visas appen centrerad i telefonbredd."
 }

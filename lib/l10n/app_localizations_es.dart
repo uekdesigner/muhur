@@ -1376,4 +1376,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rn101 =>
       '• Escaneo inteligente: número de tarjeta, fecha de caducidad, CVV, teléfono, correo, dirección web, SWIFT y número de cliente se leen correctamente con la cámara.\n• Escanea textos largos en las notas; también puedes escanear nombres de entradas y etiquetas.\n• Los códigos de regalo se abren directamente en Google Play.\n• Pantalla Pro renovada con precios más claros.\n• Condiciones de uso añadidas en la sección Acerca de.\n• Corrección de errores y mejoras.';
+
+  @override
+  String get rn102 =>
+      '• Compatibilidad con tabletas y plegables: en pantallas grandes la app se muestra centrada, con ancho de teléfono.';
 }

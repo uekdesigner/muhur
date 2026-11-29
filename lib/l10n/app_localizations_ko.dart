@@ -1314,4 +1314,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get rn101 =>
       '• 스마트 스캔: 카드 번호, 유효기간, CVV, 전화번호, 이메일, 웹 주소, SWIFT, 고객 번호를 카메라로 정확하게 읽습니다.\n• 메모에 긴 텍스트를 스캔할 수 있으며, 항목 이름과 태그도 스캔할 수 있습니다.\n• 선물 코드가 Google Play에서 바로 열립니다.\n• 가격이 더 명확해진 새 Pro 화면.\n• 정보 섹션에 이용약관이 추가되었습니다.\n• 버그 수정 및 개선.';
+
+  @override
+  String get rn102 => '• 태블릿 및 폴더블 지원: 큰 화면에서는 앱이 휴대폰 너비로 가운데에 표시됩니다.';
 }

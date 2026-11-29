@@ -1370,4 +1370,8 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get rn101 =>
       '• Smart skanning: kortnummer, utgångsdatum, CVV, telefon, e-post, webbadress, SWIFT och kundnummer läses nu korrekt med kameran.\n• Skanna långa texter till anteckningar; även postnamn och etiketter kan skannas.\n• Presentkoder öppnas direkt i Google Play.\n• Förnyad Pro-skärm med tydligare priser.\n• Användarvillkor tillagda under Om.\n• Buggfixar och förbättringar.';
+
+  @override
+  String get rn102 =>
+      '• Stöd för surfplattor och vikbara telefoner: på stora skärmar visas appen centrerad i telefonbredd.';
 }

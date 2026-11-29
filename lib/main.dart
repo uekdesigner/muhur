@@ -15,6 +15,7 @@ import 'core/utils/mono_clock.dart';
 import 'core/utils/privacy_cover.dart';
 import 'core/utils/screen_capture_service.dart';
 import 'core/widgets/panel_style.dart';
+import 'core/widgets/tablet_frame.dart';
 import 'features/auth/auth_screens.dart';
 import 'features/auth/auth_service.dart';
 import 'features/password_gen/generator_settings.dart';
@@ -66,7 +67,8 @@ class MuhurApp extends StatelessWidget {
           },
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          builder: (c, child) => PanelScope(child: privacyBuilder(c, child)),
+          builder: (c, child) =>
+              PanelScope(child: privacyBuilder(c, TabletFrame(child: child))),
           theme: buildMuhurTheme(),
           home: const AppRoot(),
         ),

@@ -1356,4 +1356,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get rn101 =>
       '• Akıllı tarama: kart numarası, son kullanma tarihi, CVV, telefon, e-posta, web adresi, SWIFT ve müşteri numarası kamerayla doğru biçimde okunur.\n• Not alanına uzun metin tarayabilirsiniz; kayıt adı ve etiketler de taranabilir.\n• Hediye kodları doğrudan Google Play\'de açılır.\n• Pro ekranı yenilendi; fiyatlar daha net.\n• Hakkında bölümüne kullanım koşulları eklendi.\n• Hata düzeltmeleri ve iyileştirmeler.';
+
+  @override
+  String get rn102 =>
+      '• Tablet ve katlanabilir ekran desteği: geniş ekranlarda uygulama ortada, telefon genişliğinde gösterilir.';
 }

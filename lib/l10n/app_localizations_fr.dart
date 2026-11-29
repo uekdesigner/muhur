@@ -1376,4 +1376,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rn101 =>
       '• Scan intelligent : numéro de carte, date d\'expiration, CVV, téléphone, e-mail, adresse web, SWIFT et numéro client sont lus correctement avec l\'appareil photo.\n• Scannez de longs textes dans les notes ; les noms d\'entrées et les étiquettes peuvent aussi être scannés.\n• Les codes cadeaux s\'ouvrent directement dans Google Play.\n• Écran Pro repensé, avec des prix plus clairs.\n• Conditions d\'utilisation ajoutées dans la section À propos.\n• Corrections de bugs et améliorations.';
+
+  @override
+  String get rn102 =>
+      '• Prise en charge des tablettes et pliables : sur grand écran, l\'application s\'affiche au centre, à la largeur d\'un téléphone.';
 }

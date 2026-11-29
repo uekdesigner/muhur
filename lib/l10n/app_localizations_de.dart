@@ -1376,4 +1376,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get rn101 =>
       '• Intelligentes Scannen: Kartennummer, Ablaufdatum, CVV, Telefon, E-Mail, Webadresse, SWIFT und Kundennummer werden mit der Kamera korrekt erkannt.\n• Scannen Sie lange Texte in Notizen; auch Eintragsnamen und Tags lassen sich scannen.\n• Geschenkcodes öffnen sich direkt in Google Play.\n• Überarbeiteter Pro-Bildschirm mit klareren Preisen.\n• Nutzungsbedingungen im Bereich „Über“ ergänzt.\n• Fehlerbehebungen und Verbesserungen.';
+
+  @override
+  String get rn102 =>
+      '• Unterstützung für Tablets und Foldables: Auf großen Bildschirmen wird die App mittig in Telefonbreite angezeigt.';
 }

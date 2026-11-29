@@ -1309,4 +1309,7 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get rn101 =>
       '• スマートスキャン：カード番号、有効期限、CVV、電話番号、メール、ウェブアドレス、SWIFT、顧客番号をカメラで正しく読み取ります。\n• メモに長い文章をスキャンできます。項目名やタグもスキャンできます。\n• ギフトコードが Google Play で直接開きます。\n• 料金がわかりやすくなった新しい Pro 画面。\n• 「情報」に利用規約を追加しました。\n• バグ修正と改善。';
+
+  @override
+  String get rn102 => '• タブレットと折りたたみ端末に対応：大きな画面ではアプリがスマホ幅で中央に表示されます。';
 }
