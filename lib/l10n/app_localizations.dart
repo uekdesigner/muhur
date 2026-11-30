@@ -2625,6 +2625,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'2FA code copied to clipboard'**
   String get afTotpCopied;
+
+  /// No description provided for @rn110.
+  ///
+  /// In en, this message translates to:
+  /// **'• Autofill (Pro): fill your sign-in details in apps and the browser with one tap. To turn it on: Settings → Security → Autofill.\n• When you sign in to an account that isn\'t in MÜHÜR, you\'re asked “Save to MÜHÜR?”; if the password changed, the entry is updated with one tap.\n• If the entry has a 2FA key, the code is copied to the clipboard while filling.\n• Simpler gift code window.'**
+  String get rn110;
 }
 
 class _AppLocalizationsDelegate

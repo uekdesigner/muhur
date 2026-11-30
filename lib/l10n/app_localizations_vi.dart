@@ -1439,4 +1439,8 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get afTotpCopied => 'Đã sao chép mã 2FA vào bảng nhớ tạm';
+
+  @override
+  String get rn110 =>
+      '• Tự động điền (Pro): điền thông tin đăng nhập trong ứng dụng và trình duyệt chỉ với một chạm. Để bật: Cài đặt → Bảo mật → Tự động điền.\n• Khi đăng nhập vào tài khoản chưa có trong MÜHÜR, bạn sẽ được hỏi “Lưu vào MÜHÜR?”; nếu mật khẩu đã đổi, mục được cập nhật chỉ với một chạm.\n• Nếu mục có khóa 2FA, mã sẽ được sao chép vào bảng nhớ tạm khi điền.\n• Cửa sổ mã quà tặng gọn hơn.';
 }

@@ -1469,4 +1469,8 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get afTotpCopied => 'Kod 2FA skopiowany do schowka';
+
+  @override
+  String get rn110 =>
+      '• Autouzupełnianie (Pro): wypełniaj dane logowania w aplikacjach i przeglądarce jednym dotknięciem. Włączanie: Ustawienia → Bezpieczeństwo → Autouzupełnianie.\n• Gdy logujesz się na konto, którego nie ma w MÜHÜR, pojawia się pytanie „Zapisać w MÜHÜR?”; jeśli hasło się zmieniło, wpis zaktualizujesz jednym dotknięciem.\n• Jeśli wpis ma klucz 2FA, kod jest kopiowany do schowka podczas wypełniania.\n• Prostsze okno kodów prezentowych.';
 }

@@ -1396,4 +1396,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get afTotpCopied => '2FA 코드가 클립보드에 복사되었습니다';
+
+  @override
+  String get rn110 =>
+      '• 자동 완성(Pro): 앱과 브라우저에서 로그인 정보를 한 번에 채웁니다. 켜는 방법: 설정 → 보안 → 자동 완성.\n• MÜHÜR에 없는 계정으로 로그인하면 “MÜHÜR에 저장할까요?”라고 묻고, 비밀번호가 바뀌었다면 한 번에 항목을 업데이트합니다.\n• 항목에 2FA 키가 있으면 채울 때 코드가 클립보드에 복사됩니다.\n• 선물 코드 창이 더 간단해졌습니다.';
 }

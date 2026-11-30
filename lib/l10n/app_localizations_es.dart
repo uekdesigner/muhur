@@ -1461,4 +1461,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get afTotpCopied => 'Código 2FA copiado al portapapeles';
+
+  @override
+  String get rn110 =>
+      '• Autocompletar (Pro): rellena tus datos de acceso en apps y en el navegador con un toque. Para activarlo: Ajustes → Seguridad → Autocompletar.\n• Al iniciar sesión en una cuenta que no está en MÜHÜR, se pregunta «¿Guardar en MÜHÜR?»; si la contraseña cambió, la entrada se actualiza con un toque.\n• Si la entrada tiene una clave 2FA, el código se copia al portapapeles al rellenar.\n• Ventana de códigos de regalo más sencilla.';
 }

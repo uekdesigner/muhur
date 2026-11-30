@@ -1459,4 +1459,8 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get afTotpCopied => 'Código 2FA copiado para a área de transferência';
+
+  @override
+  String get rn110 =>
+      '• Preenchimento automático (Pro): preencha seus dados de login em apps e no navegador com um toque. Para ativar: Configurações → Segurança → Preenchimento automático.\n• Ao entrar em uma conta que não está no MÜHÜR, aparece “Salvar no MÜHÜR?”; se a senha mudou, o registro é atualizado com um toque.\n• Se o registro tiver uma chave 2FA, o código é copiado para a área de transferência ao preencher.\n• Janela de códigos de presente mais simples.';
 }

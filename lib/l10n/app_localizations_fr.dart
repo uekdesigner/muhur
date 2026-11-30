@@ -1461,4 +1461,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get afTotpCopied => 'Code 2FA copié dans le presse-papiers';
+
+  @override
+  String get rn110 =>
+      '• Remplissage automatique (Pro) : remplissez vos identifiants dans les applis et le navigateur en un geste. Pour l\'activer : Réglages → Sécurité → Remplissage automatique.\n• Quand vous vous connectez à un compte absent de MÜHÜR, on vous demande « Enregistrer dans MÜHÜR ? » ; si le mot de passe a changé, l\'entrée est mise à jour en un geste.\n• Si l\'entrée contient une clé 2FA, le code est copié dans le presse-papiers lors du remplissage.\n• Fenêtre des codes cadeaux simplifiée.';
 }

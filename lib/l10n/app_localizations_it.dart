@@ -1461,4 +1461,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get afTotpCopied => 'Codice 2FA copiato negli appunti';
+
+  @override
+  String get rn110 =>
+      '• Compilazione automatica (Pro): compila i dati di accesso nelle app e nel browser con un tocco. Per attivarla: Impostazioni → Sicurezza → Compilazione automatica.\n• Quando accedi a un account non presente in MÜHÜR ti viene chiesto «Salvare in MÜHÜR?»; se la password è cambiata, la voce si aggiorna con un tocco.\n• Se la voce ha una chiave 2FA, il codice viene copiato negli appunti durante la compilazione.\n• Finestra dei codici regalo più semplice.';
 }

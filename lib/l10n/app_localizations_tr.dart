@@ -1441,4 +1441,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get afTotpCopied => '2FA kodu panoya kopyalandı';
+
+  @override
+  String get rn110 =>
+      '• Otomatik doldurma (Pro): uygulamalarda ve tarayıcıda giriş bilgileriniz tek dokunuşla dolar. Açmak için: Ayarlar → Güvenlik → Otomatik doldurma.\n• MÜHÜR\'de olmayan bir hesaba elle girdiğinizde “MÜHÜR\'e kaydedilsin mi?” diye sorulur; şifre değiştiyse kayıt tek dokunuşla güncellenir.\n• Kayıtta 2FA anahtarı varsa kod, doldurma sırasında panoya kopyalanır.\n• Hediye kodu penceresi sadeleşti.';
 }

@@ -1464,4 +1464,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get afTotpCopied => '2FA-Code in die Zwischenablage kopiert';
+
+  @override
+  String get rn110 =>
+      '• Autofill (Pro): Anmeldedaten in Apps und im Browser mit einem Tipp ausfüllen. Aktivieren: Einstellungen → Sicherheit → Autofill.\n• Bei der Anmeldung in einem Konto, das nicht in MÜHÜR ist, werden Sie gefragt „In MÜHÜR speichern?“; hat sich das Passwort geändert, wird der Eintrag mit einem Tipp aktualisiert.\n• Hat der Eintrag einen 2FA-Schlüssel, wird der Code beim Ausfüllen in die Zwischenablage kopiert.\n• Einfacheres Fenster für Geschenkcodes.';
 }

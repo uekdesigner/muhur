@@ -1457,4 +1457,8 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get afTotpCopied => '2FA-code gekopieerd naar klembord';
+
+  @override
+  String get rn110 =>
+      '• Automatisch invullen (Pro): vul inloggegevens in apps en de browser in met één tik. Aanzetten: Instellingen → Beveiliging → Automatisch invullen.\n• Log je in op een account dat niet in MÜHÜR staat, dan wordt gevraagd ‘Opslaan in MÜHÜR?’; is het wachtwoord gewijzigd, dan werk je het item met één tik bij.\n• Heeft het item een 2FA-sleutel, dan wordt de code bij het invullen naar het klembord gekopieerd.\n• Eenvoudiger venster voor cadeaucodes.';
 }

@@ -1455,4 +1455,8 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get afTotpCopied => '2FA-kod kopierad till urklipp';
+
+  @override
+  String get rn110 =>
+      '• Autofyll (Pro): fyll i inloggningsuppgifter i appar och webbläsaren med ett tryck. Slå på: Inställningar → Säkerhet → Autofyll.\n• När du loggar in på ett konto som inte finns i MÜHÜR får du frågan ”Spara i MÜHÜR?”; har lösenordet ändrats uppdateras posten med ett tryck.\n• Om posten har en 2FA-nyckel kopieras koden till urklipp vid ifyllning.\n• Enklare fönster för presentkoder.';
 }

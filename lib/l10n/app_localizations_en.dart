@@ -1455,4 +1455,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get afTotpCopied => '2FA code copied to clipboard';
+
+  @override
+  String get rn110 =>
+      '• Autofill (Pro): fill your sign-in details in apps and the browser with one tap. To turn it on: Settings → Security → Autofill.\n• When you sign in to an account that isn\'t in MÜHÜR, you\'re asked “Save to MÜHÜR?”; if the password changed, the entry is updated with one tap.\n• If the entry has a 2FA key, the code is copied to the clipboard while filling.\n• Simpler gift code window.';
 }

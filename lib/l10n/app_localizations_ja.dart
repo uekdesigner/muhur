@@ -1390,4 +1390,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get afTotpCopied => '2FA コードをクリップボードにコピーしました';
+
+  @override
+  String get rn110 =>
+      '• 自動入力（Pro）：アプリやブラウザでログイン情報をワンタップで入力。オンにするには：設定 → セキュリティ → 自動入力。\n• MÜHÜR にないアカウントにログインすると「MÜHÜR に保存しますか？」と表示され、パスワードが変わっていればワンタップで更新できます。\n• 項目に 2FA キーがあれば、入力時にコードがクリップボードにコピーされます。\n• ギフトコードの画面がシンプルになりました。';
 }

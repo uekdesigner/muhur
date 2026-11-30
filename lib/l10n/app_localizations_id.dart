@@ -1442,4 +1442,8 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get afTotpCopied => 'Kode 2FA disalin ke papan klip';
+
+  @override
+  String get rn110 =>
+      '• Isi otomatis (Pro): isi info masuk di aplikasi dan browser dengan sekali ketuk. Untuk mengaktifkan: Setelan → Keamanan → Isi otomatis.\n• Saat masuk ke akun yang belum ada di MÜHÜR, Anda ditanya “Simpan ke MÜHÜR?”; jika sandi berubah, entri diperbarui dengan sekali ketuk.\n• Jika entri memiliki kunci 2FA, kodenya disalin ke papan klip saat mengisi.\n• Jendela kode hadiah lebih sederhana.';
 }
