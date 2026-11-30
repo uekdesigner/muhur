@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/constants/app_theme.dart';
 import '../../core/entitlements/billing_service.dart';
 import '../../core/entitlements/entitlements.dart';
 import '../../core/entitlements/pro_prices.dart';
 import '../../core/widgets/muhur_widgets.dart';
+import '../../core/widgets/dialog_parts.dart';
 import '../../core/widgets/panel_style.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -109,8 +109,32 @@ class _ProScreenState extends State<ProScreen> {
     }
   }
 
-  /// Play Store'un "Kodu kullan" ekranı; hediye kodu kartsız kullanılır.
-  Future<void> _redeem() => BillingService.instance.openRedeem();
+  /// Play Store'un "Kod kullan" ekranına giden adımları gösterir, sonra Play
+  /// Store'u açar. Kod Play Store'un içinde, telefondaki hesapla kullanılır.
+  Future<void> _redeem() async {
+    final t = AppLocalizations.of(context)!;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => ScrollDialog(
+        title: Text(t.proRedeem),
+        content: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
+          child: Text(t.redeemSteps, style: const TextStyle(height: 1.45)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(t.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(t.redeemOpenPlay),
+          ),
+        ],
+      ),
+    );
+    if (go == true) await BillingService.instance.openRedeem();
+  }
 
   Future<void> _manage() async {
     BillingService.instance.expectChange();

@@ -103,7 +103,27 @@ class MainActivity : FlutterFragmentActivity() {
                             call.argument<String>("signature") ?: ""
                         )
                     )
-                    "redeem", "openPlay" -> {
+                    "redeem" -> {
+                        // Play Store'un /redeem bağlantısını her sürüm tanımıyor; Play
+                        // Store'u ana ekranından açıyoruz, kullanıcı "Kod kullan"a gider.
+                        val store = android.content.Intent(android.content.Intent.ACTION_MAIN)
+                            .addCategory(android.content.Intent.CATEGORY_LAUNCHER)
+                            .setPackage("com.android.vending")
+                            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                        val web = android.content.Intent(
+                            android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://play.google.com/redeem")
+                        )
+                        result.success(
+                            try {
+                                startActivity(store)
+                                true
+                            } catch (e: Exception) {
+                                try { startActivity(web); true } catch (e2: Exception) { false }
+                            }
+                        )
+                    }
+                    "openPlay" -> {
                         val uri = android.net.Uri.parse(
                             call.argument<String>("url") ?: "https://play.google.com/redeem"
                         )

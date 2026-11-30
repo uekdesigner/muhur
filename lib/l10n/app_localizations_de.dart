@@ -1380,4 +1380,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get rn102 =>
       '• Unterstützung für Tablets und Foldables: Auf großen Bildschirmen wird die App mittig in Telefonbreite angezeigt.';
+
+  @override
+  String get redeemSteps =>
+      'Google Play wird geöffnet.\n1. Tippen Sie oben rechts auf Ihr Profilbild.\n2. Wählen Sie Zahlungen & Abos → Code einlösen.\n3. Geben Sie den Code ein und bestätigen Sie, dann kehren Sie zu MÜHÜR zurück; Pro wird automatisch aktiviert.';
+
+  @override
+  String get redeemOpenPlay => 'Google Play öffnen';
+
+  @override
+  String get rn103 =>
+      '• Einfacheres Einlösen von Geschenkcodes: Die Schritte werden angezeigt und der Code wird direkt in Google Play eingelöst.';
 }

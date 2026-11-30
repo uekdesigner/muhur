@@ -391,5 +391,8 @@
   "scanNoteCount": "Lignes lues : {count}",
   "whatsNewTitle": "Nouveautés · {version}",
   "rn101": "• Scan intelligent : numéro de carte, date d'expiration, CVV, téléphone, e-mail, adresse web, SWIFT et numéro client sont lus correctement avec l'appareil photo.\n• Scannez de longs textes dans les notes ; les noms d'entrées et les étiquettes peuvent aussi être scannés.\n• Les codes cadeaux s'ouvrent directement dans Google Play.\n• Écran Pro repensé, avec des prix plus clairs.\n• Conditions d'utilisation ajoutées dans la section À propos.\n• Corrections de bugs et améliorations.",
-  "rn102": "• Prise en charge des tablettes et pliables : sur grand écran, l'application s'affiche au centre, à la largeur d'un téléphone."
+  "rn102": "• Prise en charge des tablettes et pliables : sur grand écran, l'application s'affiche au centre, à la largeur d'un téléphone.",
+  "redeemSteps": "Google Play va s'ouvrir.\n1. Touchez votre photo de profil en haut à droite.\n2. Choisissez Paiements et abonnements → Utiliser un code.\n3. Saisissez le code et validez, puis revenez dans MÜHÜR ; Pro s'active automatiquement.",
+  "redeemOpenPlay": "Ouvrir Google Play",
+  "rn103": "• Utilisation des codes cadeaux simplifiée : les étapes s'affichent et le code s'utilise directement dans Google Play."
 }

@@ -1358,4 +1358,15 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get rn102 =>
       '• Hỗ trợ máy tính bảng và máy gập: trên màn hình lớn, ứng dụng hiển thị ở giữa với chiều rộng như điện thoại.';
+
+  @override
+  String get redeemSteps =>
+      'Google Play sẽ mở ra.\n1. Chạm vào ảnh hồ sơ ở góc trên bên phải.\n2. Chọn Thanh toán và gói thuê bao → Đổi mã.\n3. Nhập mã và xác nhận, rồi quay lại MÜHÜR; Pro sẽ tự bật.';
+
+  @override
+  String get redeemOpenPlay => 'Mở Google Play';
+
+  @override
+  String get rn103 =>
+      '• Đổi mã quà tặng dễ hơn: hiển thị các bước và mã được đổi ngay trong Google Play.';
 }

@@ -1392,4 +1392,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get rn102 =>
       '• Поддержка планшетов и складных устройств: на больших экранах приложение показывается по центру, шириной с телефон.';
+
+  @override
+  String get redeemSteps =>
+      'Откроется Google Play.\n1. Нажмите на фото профиля в правом верхнем углу.\n2. Выберите «Платежи и подписки» → «Активировать промокод».\n3. Введите код и подтвердите, затем вернитесь в MÜHÜR — Pro включится сам.';
+
+  @override
+  String get redeemOpenPlay => 'Открыть Google Play';
+
+  @override
+  String get rn103 =>
+      '• Активировать подарочные коды стало проще: показываются шаги, а код активируется прямо в Google Play.';
 }

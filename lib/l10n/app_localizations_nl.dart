@@ -1377,4 +1377,15 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get rn102 =>
       '• Ondersteuning voor tablets en vouwbare toestellen: op grote schermen staat de app in het midden, op telefoonbreedte.';
+
+  @override
+  String get redeemSteps =>
+      'Google Play wordt geopend.\n1. Tik rechtsboven op je profielfoto.\n2. Kies Betalingen en abonnementen → Code inwisselen.\n3. Voer de code in en bevestig, ga dan terug naar MÜHÜR; Pro wordt vanzelf actief.';
+
+  @override
+  String get redeemOpenPlay => 'Google Play openen';
+
+  @override
+  String get rn103 =>
+      '• Cadeaucodes inwisselen is eenvoudiger: de stappen worden getoond en de code wordt direct in Google Play ingewisseld.';
 }

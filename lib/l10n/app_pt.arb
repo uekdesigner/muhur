@@ -391,5 +391,8 @@
   "scanNoteCount": "Linhas lidas: {count}",
   "whatsNewTitle": "Novidades · {version}",
   "rn101": "• Digitalização inteligente: número do cartão, validade, CVV, telefone, e-mail, endereço web, SWIFT e número de cliente agora são lidos corretamente com a câmera.\n• Digitalize textos longos nas notas; nomes de registros e etiquetas também podem ser digitalizados.\n• Os códigos de presente abrem diretamente no Google Play.\n• Tela Pro renovada, com preços mais claros.\n• Termos de uso adicionados à seção Sobre.\n• Correções de bugs e melhorias.",
-  "rn102": "• Suporte a tablets e dobráveis: em telas grandes o app aparece centralizado, na largura de um celular."
+  "rn102": "• Suporte a tablets e dobráveis: em telas grandes o app aparece centralizado, na largura de um celular.",
+  "redeemSteps": "O Google Play será aberto.\n1. Toque na sua foto de perfil no canto superior direito.\n2. Escolha Pagamentos e assinaturas → Resgatar código.\n3. Digite o código e confirme; depois volte ao MÜHÜR e o Pro será ativado sozinho.",
+  "redeemOpenPlay": "Abrir o Google Play",
+  "rn103": "• Resgatar códigos de presente ficou mais fácil: os passos são exibidos e o código é resgatado direto no Google Play."
 }

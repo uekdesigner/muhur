@@ -1312,4 +1312,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rn102 => '• タブレットと折りたたみ端末に対応：大きな画面ではアプリがスマホ幅で中央に表示されます。';
+
+  @override
+  String get redeemSteps =>
+      'Google Play が開きます。\n1. 右上のプロフィール写真をタップします。\n2. 「お支払いと定期購入」→「コードを利用」を選びます。\n3. コードを入力して確定し、MÜHÜR に戻ると Pro が自動で有効になります。';
+
+  @override
+  String get redeemOpenPlay => 'Google Play を開く';
+
+  @override
+  String get rn103 => '• ギフトコードの利用が簡単に：手順が表示され、コードは Google Play 内で直接利用できます。';
 }

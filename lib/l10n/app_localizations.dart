@@ -2481,6 +2481,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'• Tablet and foldable support: on large screens the app is shown centered, at phone width.'**
   String get rn102;
+
+  /// No description provided for @redeemSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play will open.\n1. Tap your profile picture at the top right.\n2. Choose Payments & subscriptions → Redeem code.\n3. Enter the code and confirm, then come back to MÜHÜR; Pro turns on by itself.'**
+  String get redeemSteps;
+
+  /// No description provided for @redeemOpenPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Google Play'**
+  String get redeemOpenPlay;
+
+  /// No description provided for @rn103.
+  ///
+  /// In en, this message translates to:
+  /// **'• Easier gift code redemption: the steps are shown and the code is redeemed right inside Google Play.'**
+  String get rn103;
 }
 
 class _AppLocalizationsDelegate

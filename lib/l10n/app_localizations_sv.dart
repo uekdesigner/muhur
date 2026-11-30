@@ -1374,4 +1374,15 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get rn102 =>
       '• Stöd för surfplattor och vikbara telefoner: på stora skärmar visas appen centrerad i telefonbredd.';
+
+  @override
+  String get redeemSteps =>
+      'Google Play öppnas.\n1. Tryck på din profilbild uppe till höger.\n2. Välj Betalningar och prenumerationer → Lös in kod.\n3. Ange koden och bekräfta, gå sedan tillbaka till MÜHÜR; Pro aktiveras automatiskt.';
+
+  @override
+  String get redeemOpenPlay => 'Öppna Google Play';
+
+  @override
+  String get rn103 =>
+      '• Enklare att lösa in presentkoder: stegen visas och koden löses in direkt i Google Play.';
 }

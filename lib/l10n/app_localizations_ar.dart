@@ -1386,4 +1386,15 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get rn102 =>
       '• دعم الأجهزة اللوحية والشاشات القابلة للطي: على الشاشات الكبيرة يظهر التطبيق في المنتصف بعرض الهاتف.';
+
+  @override
+  String get redeemSteps =>
+      'سيُفتح متجر Google Play.\n1. انقر على صورة ملفك الشخصي في الأعلى.\n2. اختر الدفعات والاشتراكات ← استرداد رمز.\n3. أدخل الرمز وأكّد، ثم عد إلى MÜHÜR؛ سيُفعَّل Pro تلقائيًا.';
+
+  @override
+  String get redeemOpenPlay => 'افتح Google Play';
+
+  @override
+  String get rn103 =>
+      '• استرداد أسهل لرموز الهدايا: تُعرض الخطوات ويُستخدم الرمز مباشرة داخل Google Play.';
 }

@@ -391,5 +391,8 @@
   "scanNoteCount": "Gelezen regels: {count}",
   "whatsNewTitle": "Nieuw in {version}",
   "rn101": "• Slim scannen: kaartnummer, vervaldatum, CVV, telefoon, e-mail, webadres, SWIFT en klantnummer worden nu correct met de camera gelezen.\n• Scan lange teksten naar notities; ook namen van items en labels kun je scannen.\n• Cadeaucodes openen direct in Google Play.\n• Vernieuwd Pro-scherm met duidelijkere prijzen.\n• Gebruiksvoorwaarden toegevoegd aan het onderdeel Over.\n• Bugfixes en verbeteringen.",
-  "rn102": "• Ondersteuning voor tablets en vouwbare toestellen: op grote schermen staat de app in het midden, op telefoonbreedte."
+  "rn102": "• Ondersteuning voor tablets en vouwbare toestellen: op grote schermen staat de app in het midden, op telefoonbreedte.",
+  "redeemSteps": "Google Play wordt geopend.\n1. Tik rechtsboven op je profielfoto.\n2. Kies Betalingen en abonnementen → Code inwisselen.\n3. Voer de code in en bevestig, ga dan terug naar MÜHÜR; Pro wordt vanzelf actief.",
+  "redeemOpenPlay": "Google Play openen",
+  "rn103": "• Cadeaucodes inwisselen is eenvoudiger: de stappen worden getoond en de code wordt direct in Google Play ingewisseld."
 }

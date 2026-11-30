@@ -391,5 +391,8 @@
   "scanNoteCount": "Odczytane wiersze: {count}",
   "whatsNewTitle": "Nowości · {version}",
   "rn101": "• Inteligentne skanowanie: numer karty, data ważności, CVV, telefon, e-mail, adres strony, SWIFT i numer klienta są teraz poprawnie odczytywane aparatem.\n• Skanuj długie teksty do notatek; można też skanować nazwy wpisów i tagi.\n• Kody prezentowe otwierają się bezpośrednio w Google Play.\n• Odświeżony ekran Pro z czytelniejszymi cenami.\n• W sekcji Informacje dodano warunki korzystania.\n• Poprawki błędów i ulepszenia.",
-  "rn102": "• Obsługa tabletów i składanych telefonów: na dużych ekranach aplikacja jest wyśrodkowana, w szerokości telefonu."
+  "rn102": "• Obsługa tabletów i składanych telefonów: na dużych ekranach aplikacja jest wyśrodkowana, w szerokości telefonu.",
+  "redeemSteps": "Otworzy się Google Play.\n1. Kliknij swoje zdjęcie profilowe w prawym górnym rogu.\n2. Wybierz Płatności i subskrypcje → Zrealizuj kod.\n3. Wpisz kod i potwierdź, a potem wróć do MÜHÜR; Pro włączy się samo.",
+  "redeemOpenPlay": "Otwórz Google Play",
+  "rn103": "• Łatwiejsza realizacja kodów prezentowych: wyświetlane są kroki, a kod realizuje się bezpośrednio w Google Play."
 }

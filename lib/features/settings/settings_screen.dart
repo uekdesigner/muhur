@@ -953,6 +953,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _aboutHeader(
         t,
         () => open(t.aboutReleaseNotes, [
+          AboutBlock(title: t.aboutVersionLine('1.0.3'), brief: t.rn103),
           AboutBlock(title: t.aboutVersionLine('1.0.2'), brief: t.rn102),
           AboutBlock(title: t.aboutVersionLine('1.0.1'), brief: t.rn101),
           AboutBlock(title: t.aboutVersionLine('1.0.0'), brief: t.rn100),

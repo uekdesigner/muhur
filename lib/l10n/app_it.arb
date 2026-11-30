@@ -391,5 +391,8 @@
   "scanNoteCount": "Righe lette: {count}",
   "whatsNewTitle": "Novità · {version}",
   "rn101": "• Scansione intelligente: numero di carta, data di scadenza, CVV, telefono, e-mail, indirizzo web, SWIFT e numero cliente vengono letti correttamente con la fotocamera.\n• Scansiona testi lunghi nelle note; puoi scansionare anche nomi delle voci ed etichette.\n• I codici regalo si aprono direttamente in Google Play.\n• Schermata Pro rinnovata con prezzi più chiari.\n• Termini di utilizzo aggiunti nella sezione Informazioni.\n• Correzioni di bug e miglioramenti.",
-  "rn102": "• Supporto per tablet e pieghevoli: sugli schermi grandi l'app viene mostrata al centro, con larghezza da telefono."
+  "rn102": "• Supporto per tablet e pieghevoli: sugli schermi grandi l'app viene mostrata al centro, con larghezza da telefono.",
+  "redeemSteps": "Si aprirà Google Play.\n1. Tocca la tua immagine del profilo in alto a destra.\n2. Scegli Pagamenti e abbonamenti → Utilizza codice.\n3. Inserisci il codice e conferma, poi torna su MÜHÜR; Pro si attiva da solo.",
+  "redeemOpenPlay": "Apri Google Play",
+  "rn103": "• Riscatto dei codici regalo più semplice: vengono mostrati i passaggi e il codice si usa direttamente in Google Play."
 }

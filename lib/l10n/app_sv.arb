@@ -391,5 +391,8 @@
   "scanNoteCount": "Lästa rader: {count}",
   "whatsNewTitle": "Nyheter · {version}",
   "rn101": "• Smart skanning: kortnummer, utgångsdatum, CVV, telefon, e-post, webbadress, SWIFT och kundnummer läses nu korrekt med kameran.\n• Skanna långa texter till anteckningar; även postnamn och etiketter kan skannas.\n• Presentkoder öppnas direkt i Google Play.\n• Förnyad Pro-skärm med tydligare priser.\n• Användarvillkor tillagda under Om.\n• Buggfixar och förbättringar.",
-  "rn102": "• Stöd för surfplattor och vikbara telefoner: på stora skärmar visas appen centrerad i telefonbredd."
+  "rn102": "• Stöd för surfplattor och vikbara telefoner: på stora skärmar visas appen centrerad i telefonbredd.",
+  "redeemSteps": "Google Play öppnas.\n1. Tryck på din profilbild uppe till höger.\n2. Välj Betalningar och prenumerationer → Lös in kod.\n3. Ange koden och bekräfta, gå sedan tillbaka till MÜHÜR; Pro aktiveras automatiskt.",
+  "redeemOpenPlay": "Öppna Google Play",
+  "rn103": "• Enklare att lösa in presentkoder: stegen visas och koden löses in direkt i Google Play."
 }

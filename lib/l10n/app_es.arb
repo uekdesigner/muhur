@@ -391,5 +391,8 @@
   "scanNoteCount": "Líneas leídas: {count}",
   "whatsNewTitle": "Novedades · {version}",
   "rn101": "• Escaneo inteligente: número de tarjeta, fecha de caducidad, CVV, teléfono, correo, dirección web, SWIFT y número de cliente se leen correctamente con la cámara.\n• Escanea textos largos en las notas; también puedes escanear nombres de entradas y etiquetas.\n• Los códigos de regalo se abren directamente en Google Play.\n• Pantalla Pro renovada con precios más claros.\n• Condiciones de uso añadidas en la sección Acerca de.\n• Corrección de errores y mejoras.",
-  "rn102": "• Compatibilidad con tabletas y plegables: en pantallas grandes la app se muestra centrada, con ancho de teléfono."
+  "rn102": "• Compatibilidad con tabletas y plegables: en pantallas grandes la app se muestra centrada, con ancho de teléfono.",
+  "redeemSteps": "Se abrirá Google Play.\n1. Toca tu foto de perfil arriba a la derecha.\n2. Elige Pagos y suscripciones → Canjear código.\n3. Introduce el código y confirma; luego vuelve a MÜHÜR y Pro se activará solo.",
+  "redeemOpenPlay": "Abrir Google Play",
+  "rn103": "• Canjear códigos de regalo es más fácil: se muestran los pasos y el código se canjea directamente en Google Play."
 }

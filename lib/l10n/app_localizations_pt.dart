@@ -1379,4 +1379,15 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get rn102 =>
       '• Suporte a tablets e dobráveis: em telas grandes o app aparece centralizado, na largura de um celular.';
+
+  @override
+  String get redeemSteps =>
+      'O Google Play será aberto.\n1. Toque na sua foto de perfil no canto superior direito.\n2. Escolha Pagamentos e assinaturas → Resgatar código.\n3. Digite o código e confirme; depois volte ao MÜHÜR e o Pro será ativado sozinho.';
+
+  @override
+  String get redeemOpenPlay => 'Abrir o Google Play';
+
+  @override
+  String get rn103 =>
+      '• Resgatar códigos de presente ficou mais fácil: os passos são exibidos e o código é resgatado direto no Google Play.';
 }

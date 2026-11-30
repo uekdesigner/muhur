@@ -1369,4 +1369,15 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get rn102 =>
       '• टैबलेट और फ़ोल्डेबल सपोर्ट: बड़ी स्क्रीन पर ऐप बीच में, फ़ोन की चौड़ाई में दिखता है।';
+
+  @override
+  String get redeemSteps =>
+      'Google Play खुलेगा।\n1. ऊपर दाईं ओर अपनी प्रोफ़ाइल फ़ोटो पर टैप करें।\n2. पेमेंट और सदस्यताएं → कोड रिडीम करें चुनें।\n3. कोड डालकर पुष्टि करें, फिर MÜHÜR पर लौटें; Pro अपने आप चालू हो जाएगा।';
+
+  @override
+  String get redeemOpenPlay => 'Google Play खोलें';
+
+  @override
+  String get rn103 =>
+      '• गिफ़्ट कोड रिडीम करना आसान: चरण दिखाए जाते हैं और कोड सीधे Google Play में रिडीम होता है।';
 }

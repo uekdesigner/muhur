@@ -1380,4 +1380,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rn102 =>
       '• Compatibilidad con tabletas y plegables: en pantallas grandes la app se muestra centrada, con ancho de teléfono.';
+
+  @override
+  String get redeemSteps =>
+      'Se abrirá Google Play.\n1. Toca tu foto de perfil arriba a la derecha.\n2. Elige Pagos y suscripciones → Canjear código.\n3. Introduce el código y confirma; luego vuelve a MÜHÜR y Pro se activará solo.';
+
+  @override
+  String get redeemOpenPlay => 'Abrir Google Play';
+
+  @override
+  String get rn103 =>
+      '• Canjear códigos de regalo es más fácil: se muestran los pasos y el código se canjea directamente en Google Play.';
 }

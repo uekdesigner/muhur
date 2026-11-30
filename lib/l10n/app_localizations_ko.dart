@@ -1317,4 +1317,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rn102 => '• 태블릿 및 폴더블 지원: 큰 화면에서는 앱이 휴대폰 너비로 가운데에 표시됩니다.';
+
+  @override
+  String get redeemSteps =>
+      'Google Play가 열립니다.\n1. 오른쪽 위의 프로필 사진을 탭하세요.\n2. 결제 및 구독 → 코드 사용을 선택하세요.\n3. 코드를 입력하고 확인한 뒤 MÜHÜR로 돌아오면 Pro가 자동으로 켜집니다.';
+
+  @override
+  String get redeemOpenPlay => 'Google Play 열기';
+
+  @override
+  String get rn103 =>
+      '• 선물 코드 사용이 더 쉬워졌습니다. 단계가 안내되고 코드는 Google Play 안에서 바로 사용됩니다.';
 }

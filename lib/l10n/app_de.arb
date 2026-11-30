@@ -391,5 +391,8 @@
   "scanNoteCount": "Gelesene Zeilen: {count}",
   "whatsNewTitle": "Neu in {version}",
   "rn101": "• Intelligentes Scannen: Kartennummer, Ablaufdatum, CVV, Telefon, E-Mail, Webadresse, SWIFT und Kundennummer werden mit der Kamera korrekt erkannt.\n• Scannen Sie lange Texte in Notizen; auch Eintragsnamen und Tags lassen sich scannen.\n• Geschenkcodes öffnen sich direkt in Google Play.\n• Überarbeiteter Pro-Bildschirm mit klareren Preisen.\n• Nutzungsbedingungen im Bereich „Über“ ergänzt.\n• Fehlerbehebungen und Verbesserungen.",
-  "rn102": "• Unterstützung für Tablets und Foldables: Auf großen Bildschirmen wird die App mittig in Telefonbreite angezeigt."
+  "rn102": "• Unterstützung für Tablets und Foldables: Auf großen Bildschirmen wird die App mittig in Telefonbreite angezeigt.",
+  "redeemSteps": "Google Play wird geöffnet.\n1. Tippen Sie oben rechts auf Ihr Profilbild.\n2. Wählen Sie Zahlungen & Abos → Code einlösen.\n3. Geben Sie den Code ein und bestätigen Sie, dann kehren Sie zu MÜHÜR zurück; Pro wird automatisch aktiviert.",
+  "redeemOpenPlay": "Google Play öffnen",
+  "rn103": "• Einfacheres Einlösen von Geschenkcodes: Die Schritte werden angezeigt und der Code wird direkt in Google Play eingelöst."
 }

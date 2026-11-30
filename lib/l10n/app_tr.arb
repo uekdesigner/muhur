@@ -391,5 +391,8 @@
   "scanNoteCount": "Okunan satır: {count}",
   "whatsNewTitle": "Yenilikler · {version}",
   "rn101": "• Akıllı tarama: kart numarası, son kullanma tarihi, CVV, telefon, e-posta, web adresi, SWIFT ve müşteri numarası kamerayla doğru biçimde okunur.\n• Not alanına uzun metin tarayabilirsiniz; kayıt adı ve etiketler de taranabilir.\n• Hediye kodları doğrudan Google Play'de açılır.\n• Pro ekranı yenilendi; fiyatlar daha net.\n• Hakkında bölümüne kullanım koşulları eklendi.\n• Hata düzeltmeleri ve iyileştirmeler.",
-  "rn102": "• Tablet ve katlanabilir ekran desteği: geniş ekranlarda uygulama ortada, telefon genişliğinde gösterilir."
+  "rn102": "• Tablet ve katlanabilir ekran desteği: geniş ekranlarda uygulama ortada, telefon genişliğinde gösterilir.",
+  "redeemSteps": "Play Store açılacak.\n1. Sağ üstte profil resminize dokunun.\n2. Ödemeler ve abonelikler → Kod kullan'ı seçin.\n3. Kodu girip onaylayın, sonra MÜHÜR'e dönün; Pro kendiliğinden açılır.",
+  "redeemOpenPlay": "Play Store'u aç",
+  "rn103": "• Hediye kodu kullanımı kolaylaştı: adımlar gösterilir ve kod doğrudan Play Store içinde kullanılır."
 }

@@ -1361,4 +1361,15 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get rn102 =>
       '• Dukungan tablet dan layar lipat: di layar besar aplikasi ditampilkan di tengah dengan lebar ponsel.';
+
+  @override
+  String get redeemSteps =>
+      'Google Play akan terbuka.\n1. Ketuk foto profil Anda di kanan atas.\n2. Pilih Pembayaran & langganan → Tukarkan kode.\n3. Masukkan kode lalu konfirmasi, kemudian kembali ke MÜHÜR; Pro aktif dengan sendirinya.';
+
+  @override
+  String get redeemOpenPlay => 'Buka Google Play';
+
+  @override
+  String get rn103 =>
+      '• Penukaran kode hadiah lebih mudah: langkah-langkahnya ditampilkan dan kode ditukarkan langsung di Google Play.';
 }

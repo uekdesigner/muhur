@@ -1360,4 +1360,15 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get rn102 =>
       '• Tablet ve katlanabilir ekran desteği: geniş ekranlarda uygulama ortada, telefon genişliğinde gösterilir.';
+
+  @override
+  String get redeemSteps =>
+      'Play Store açılacak.\n1. Sağ üstte profil resminize dokunun.\n2. Ödemeler ve abonelikler → Kod kullan\'ı seçin.\n3. Kodu girip onaylayın, sonra MÜHÜR\'e dönün; Pro kendiliğinden açılır.';
+
+  @override
+  String get redeemOpenPlay => 'Play Store\'u aç';
+
+  @override
+  String get rn103 =>
+      '• Hediye kodu kullanımı kolaylaştı: adımlar gösterilir ve kod doğrudan Play Store içinde kullanılır.';
 }

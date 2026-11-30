@@ -1348,4 +1348,15 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get rn102 =>
       '• รองรับแท็บเล็ตและจอพับได้: บนหน้าจอใหญ่ แอปจะแสดงตรงกลางในความกว้างเท่าโทรศัพท์';
+
+  @override
+  String get redeemSteps =>
+      'Google Play จะเปิดขึ้น\n1. แตะรูปโปรไฟล์ที่มุมขวาบน\n2. เลือก การชำระเงินและการสมัครใช้บริการ → แลกรับรหัส\n3. ป้อนรหัสแล้วยืนยัน จากนั้นกลับมาที่ MÜHÜR แล้ว Pro จะเปิดใช้งานเอง';
+
+  @override
+  String get redeemOpenPlay => 'เปิด Google Play';
+
+  @override
+  String get rn103 =>
+      '• แลกรหัสของขวัญได้ง่ายขึ้น: แสดงขั้นตอน และแลกรหัสได้โดยตรงใน Google Play';
 }
