@@ -394,5 +394,19 @@
   "rn102": "• Unterstützung für Tablets und Foldables: Auf großen Bildschirmen wird die App mittig in Telefonbreite angezeigt.",
   "redeemSteps": "Google Play wird geöffnet.\n1. Tippen Sie oben rechts auf Ihr Profilbild.\n2. Wählen Sie Zahlungen & Abos → Code einlösen.\n3. Geben Sie den Code ein und bestätigen Sie, dann kehren Sie zu MÜHÜR zurück; Pro wird automatisch aktiviert.",
   "redeemOpenPlay": "Google Play öffnen",
-  "rn103": "• Einfacheres Einlösen von Geschenkcodes: Die Schritte werden angezeigt und der Code wird direkt in Google Play eingelöst."
+  "rn103": "• Einfacheres Einlösen von Geschenkcodes: Die Schritte werden angezeigt und der Code wird direkt in Google Play eingelöst.",
+  "afTitle": "Mit MÜHÜR ausfüllen",
+  "afSearch": "Einträge suchen",
+  "afMatches": "Für diese App / Website",
+  "afAll": "Alle Einträge",
+  "afNoLogin": "Dieser Eintrag hat keinen Benutzernamen und kein Passwort.",
+  "afNoVault": "Öffnen Sie zuerst MÜHÜR und erstellen Sie Ihren Tresor.",
+  "afProTitle": "Autofill ist eine Pro-Funktion",
+  "afProBody": "Anmeldedaten in Apps und im Browser mit einem Tipp auszufüllen ist eine MÜHÜR-Pro-Funktion.",
+  "afOpenApp": "MÜHÜR öffnen",
+  "afEmpty": "Ihr Tresor hat noch keine Einträge.",
+  "afSettingTitle": "Autofill",
+  "afSettingHint": "Wenn aktiv, erscheint beim Tippen auf ein Anmeldefeld in Apps und im Browser der Vorschlag „MÜHÜR“. Tippen Sie darauf, entsperren Sie den Tresor und wählen Sie den Eintrag; Benutzername und Passwort werden eingetragen.\n\nIn Chrome zusätzlich: Chrome → Einstellungen → Autofill-Dienste → „Mit einem anderen Dienst automatisch ausfüllen“ aktivieren.",
+  "proFeatAutofill": "Autofill",
+  "proFeatAutofillDesc": "Anmeldung mit einem Tipp in Apps und im Browser"
 }

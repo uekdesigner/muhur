@@ -394,5 +394,19 @@
   "rn102": "• Suporte a tablets e dobráveis: em telas grandes o app aparece centralizado, na largura de um celular.",
   "redeemSteps": "O Google Play será aberto.\n1. Toque na sua foto de perfil no canto superior direito.\n2. Escolha Pagamentos e assinaturas → Resgatar código.\n3. Digite o código e confirme; depois volte ao MÜHÜR e o Pro será ativado sozinho.",
   "redeemOpenPlay": "Abrir o Google Play",
-  "rn103": "• Resgatar códigos de presente ficou mais fácil: os passos são exibidos e o código é resgatado direto no Google Play."
+  "rn103": "• Resgatar códigos de presente ficou mais fácil: os passos são exibidos e o código é resgatado direto no Google Play.",
+  "afTitle": "Preencher com MÜHÜR",
+  "afSearch": "Buscar registros",
+  "afMatches": "Para este app / site",
+  "afAll": "Todos os registros",
+  "afNoLogin": "Este registro não tem usuário nem senha.",
+  "afNoVault": "Abra o MÜHÜR e crie seu cofre primeiro.",
+  "afProTitle": "O preenchimento automático é um recurso Pro",
+  "afProBody": "Preencher seus dados de login em apps e no navegador com um toque é um recurso do MÜHÜR Pro.",
+  "afOpenApp": "Abrir o MÜHÜR",
+  "afEmpty": "Seu cofre ainda não tem registros.",
+  "afSettingTitle": "Preenchimento automático",
+  "afSettingHint": "Quando ativado, a sugestão “MÜHÜR” aparece ao tocar em um campo de login em apps e no navegador. Toque nela, desbloqueie o cofre e escolha o registro; o usuário e a senha são preenchidos.\n\nNo Chrome ative também: Chrome → Configurações → Serviços de preenchimento automático → “Preencher automaticamente com outro serviço”.",
+  "proFeatAutofill": "Preenchimento automático",
+  "proFeatAutofillDesc": "Login com um toque em apps e no navegador"
 }

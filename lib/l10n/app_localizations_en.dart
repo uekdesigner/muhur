@@ -1386,4 +1386,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rn103 =>
       '• Easier gift code redemption: the steps are shown and the code is redeemed right inside Google Play.';
+
+  @override
+  String get afTitle => 'Fill with MÜHÜR';
+
+  @override
+  String get afSearch => 'Search entries';
+
+  @override
+  String get afMatches => 'For this app / site';
+
+  @override
+  String get afAll => 'All entries';
+
+  @override
+  String get afNoLogin => 'This entry has no username or password.';
+
+  @override
+  String get afNoVault => 'Open MÜHÜR and create your vault first.';
+
+  @override
+  String get afProTitle => 'Autofill is a Pro feature';
+
+  @override
+  String get afProBody =>
+      'Filling your sign-in details in apps and the browser with one tap is a MÜHÜR Pro feature.';
+
+  @override
+  String get afOpenApp => 'Open MÜHÜR';
+
+  @override
+  String get afEmpty => 'Your vault has no entries yet.';
+
+  @override
+  String get afSettingTitle => 'Autofill';
+
+  @override
+  String get afSettingHint =>
+      'When on, a “MÜHÜR” suggestion appears when you tap a sign-in field in apps and the browser. Tap it, unlock your vault and pick the entry; the username and password are filled in.\n\nIn Chrome also turn on: Chrome → Settings → Autofill services → “Autofill using another service”.';
+
+  @override
+  String get proFeatAutofill => 'Autofill';
+
+  @override
+  String get proFeatAutofillDesc => 'One-tap sign-in in apps and the browser';
 }

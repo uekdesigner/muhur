@@ -2499,6 +2499,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'• Easier gift code redemption: the steps are shown and the code is redeemed right inside Google Play.'**
   String get rn103;
+
+  /// No description provided for @afTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill with MÜHÜR'**
+  String get afTitle;
+
+  /// No description provided for @afSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search entries'**
+  String get afSearch;
+
+  /// No description provided for @afMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'For this app / site'**
+  String get afMatches;
+
+  /// No description provided for @afAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All entries'**
+  String get afAll;
+
+  /// No description provided for @afNoLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry has no username or password.'**
+  String get afNoLogin;
+
+  /// No description provided for @afNoVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Open MÜHÜR and create your vault first.'**
+  String get afNoVault;
+
+  /// No description provided for @afProTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Autofill is a Pro feature'**
+  String get afProTitle;
+
+  /// No description provided for @afProBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Filling your sign-in details in apps and the browser with one tap is a MÜHÜR Pro feature.'**
+  String get afProBody;
+
+  /// No description provided for @afOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open MÜHÜR'**
+  String get afOpenApp;
+
+  /// No description provided for @afEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vault has no entries yet.'**
+  String get afEmpty;
+
+  /// No description provided for @afSettingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Autofill'**
+  String get afSettingTitle;
+
+  /// No description provided for @afSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When on, a “MÜHÜR” suggestion appears when you tap a sign-in field in apps and the browser. Tap it, unlock your vault and pick the entry; the username and password are filled in.\n\nIn Chrome also turn on: Chrome → Settings → Autofill services → “Autofill using another service”.'**
+  String get afSettingHint;
+
+  /// No description provided for @proFeatAutofill.
+  ///
+  /// In en, this message translates to:
+  /// **'Autofill'**
+  String get proFeatAutofill;
+
+  /// No description provided for @proFeatAutofillDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'One-tap sign-in in apps and the browser'**
+  String get proFeatAutofillDesc;
 }
 
 class _AppLocalizationsDelegate

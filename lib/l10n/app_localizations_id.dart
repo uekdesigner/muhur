@@ -1372,4 +1372,49 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get rn103 =>
       '• Penukaran kode hadiah lebih mudah: langkah-langkahnya ditampilkan dan kode ditukarkan langsung di Google Play.';
+
+  @override
+  String get afTitle => 'Isi dengan MÜHÜR';
+
+  @override
+  String get afSearch => 'Cari entri';
+
+  @override
+  String get afMatches => 'Untuk aplikasi / situs ini';
+
+  @override
+  String get afAll => 'Semua entri';
+
+  @override
+  String get afNoLogin => 'Entri ini tidak memiliki nama pengguna atau sandi.';
+
+  @override
+  String get afNoVault => 'Buka MÜHÜR dan buat brankas Anda terlebih dahulu.';
+
+  @override
+  String get afProTitle => 'Isi otomatis adalah fitur Pro';
+
+  @override
+  String get afProBody =>
+      'Mengisi info masuk di aplikasi dan browser dengan sekali ketuk adalah fitur MÜHÜR Pro.';
+
+  @override
+  String get afOpenApp => 'Buka MÜHÜR';
+
+  @override
+  String get afEmpty => 'Brankas Anda belum berisi entri.';
+
+  @override
+  String get afSettingTitle => 'Isi otomatis';
+
+  @override
+  String get afSettingHint =>
+      'Jika aktif, saran “MÜHÜR” muncul saat Anda mengetuk kolom masuk di aplikasi dan browser. Ketuk, buka brankas, lalu pilih entri; nama pengguna dan sandi akan terisi.\n\nDi Chrome aktifkan juga: Chrome → Setelan → Layanan isi otomatis → “Isi otomatis menggunakan layanan lain”.';
+
+  @override
+  String get proFeatAutofill => 'Isi otomatis';
+
+  @override
+  String get proFeatAutofillDesc =>
+      'Masuk sekali ketuk di aplikasi dan browser';
 }

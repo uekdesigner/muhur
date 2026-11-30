@@ -1380,4 +1380,48 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get rn103 =>
       '• गिफ़्ट कोड रिडीम करना आसान: चरण दिखाए जाते हैं और कोड सीधे Google Play में रिडीम होता है।';
+
+  @override
+  String get afTitle => 'MÜHÜR से भरें';
+
+  @override
+  String get afSearch => 'एंट्री खोजें';
+
+  @override
+  String get afMatches => 'इस ऐप / साइट के लिए';
+
+  @override
+  String get afAll => 'सभी एंट्री';
+
+  @override
+  String get afNoLogin => 'इस एंट्री में यूज़रनेम या पासवर्ड नहीं है।';
+
+  @override
+  String get afNoVault => 'पहले MÜHÜR खोलकर अपनी तिजोरी बनाएँ।';
+
+  @override
+  String get afProTitle => 'ऑटोफ़िल एक Pro सुविधा है';
+
+  @override
+  String get afProBody =>
+      'ऐप्स और ब्राउज़र में लॉगिन जानकारी एक टैप में भरना MÜHÜR Pro की सुविधा है।';
+
+  @override
+  String get afOpenApp => 'MÜHÜR खोलें';
+
+  @override
+  String get afEmpty => 'आपकी तिजोरी में अभी कोई एंट्री नहीं है।';
+
+  @override
+  String get afSettingTitle => 'ऑटोफ़िल';
+
+  @override
+  String get afSettingHint =>
+      'चालू करने पर ऐप्स और ब्राउज़र में लॉगिन फ़ील्ड पर टैप करते ही “MÜHÜR” सुझाव दिखता है। उस पर टैप करें, तिजोरी खोलें और एंट्री चुनें; यूज़रनेम और पासवर्ड भर जाते हैं।\n\nChrome में यह भी चालू करें: Chrome → सेटिंग → ऑटोफ़िल सेवाएँ → “किसी दूसरी सेवा से ऑटोफ़िल करें”।';
+
+  @override
+  String get proFeatAutofill => 'ऑटोफ़िल';
+
+  @override
+  String get proFeatAutofillDesc => 'ऐप्स और ब्राउज़र में एक टैप में लॉगिन';
 }

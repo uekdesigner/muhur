@@ -1391,4 +1391,49 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get rn103 =>
       '• Riscatto dei codici regalo più semplice: vengono mostrati i passaggi e il codice si usa direttamente in Google Play.';
+
+  @override
+  String get afTitle => 'Compila con MÜHÜR';
+
+  @override
+  String get afSearch => 'Cerca voci';
+
+  @override
+  String get afMatches => 'Per questa app / sito';
+
+  @override
+  String get afAll => 'Tutte le voci';
+
+  @override
+  String get afNoLogin => 'Questa voce non ha nome utente né password.';
+
+  @override
+  String get afNoVault => 'Apri prima MÜHÜR e crea la tua cassaforte.';
+
+  @override
+  String get afProTitle => 'La compilazione automatica è una funzione Pro';
+
+  @override
+  String get afProBody =>
+      'Compilare i dati di accesso nelle app e nel browser con un tocco è una funzione di MÜHÜR Pro.';
+
+  @override
+  String get afOpenApp => 'Apri MÜHÜR';
+
+  @override
+  String get afEmpty => 'La tua cassaforte non ha ancora voci.';
+
+  @override
+  String get afSettingTitle => 'Compilazione automatica';
+
+  @override
+  String get afSettingHint =>
+      'Se attiva, toccando un campo di accesso nelle app e nel browser compare il suggerimento «MÜHÜR». Toccalo, sblocca la cassaforte e scegli la voce: nome utente e password vengono inseriti.\n\nIn Chrome attiva anche: Chrome → Impostazioni → Servizi di compilazione automatica → «Compila automaticamente con un altro servizio».';
+
+  @override
+  String get proFeatAutofill => 'Compilazione automatica';
+
+  @override
+  String get proFeatAutofillDesc =>
+      'Accesso con un tocco nelle app e nel browser';
 }

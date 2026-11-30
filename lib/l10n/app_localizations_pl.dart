@@ -1399,4 +1399,49 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get rn103 =>
       '• Łatwiejsza realizacja kodów prezentowych: wyświetlane są kroki, a kod realizuje się bezpośrednio w Google Play.';
+
+  @override
+  String get afTitle => 'Wypełnij przez MÜHÜR';
+
+  @override
+  String get afSearch => 'Szukaj wpisów';
+
+  @override
+  String get afMatches => 'Dla tej aplikacji / strony';
+
+  @override
+  String get afAll => 'Wszystkie wpisy';
+
+  @override
+  String get afNoLogin => 'Ten wpis nie ma nazwy użytkownika ani hasła.';
+
+  @override
+  String get afNoVault => 'Najpierw otwórz MÜHÜR i utwórz sejf.';
+
+  @override
+  String get afProTitle => 'Autouzupełnianie to funkcja Pro';
+
+  @override
+  String get afProBody =>
+      'Wypełnianie danych logowania w aplikacjach i przeglądarce jednym dotknięciem to funkcja MÜHÜR Pro.';
+
+  @override
+  String get afOpenApp => 'Otwórz MÜHÜR';
+
+  @override
+  String get afEmpty => 'Twój sejf nie ma jeszcze wpisów.';
+
+  @override
+  String get afSettingTitle => 'Autouzupełnianie';
+
+  @override
+  String get afSettingHint =>
+      'Po włączeniu, gdy dotkniesz pola logowania w aplikacji lub przeglądarce, pojawi się podpowiedź „MÜHÜR”. Dotknij jej, odblokuj sejf i wybierz wpis; nazwa użytkownika i hasło zostaną wpisane.\n\nW Chrome włącz też: Chrome → Ustawienia → Usługi autouzupełniania → „Autouzupełnianie przy użyciu innej usługi”.';
+
+  @override
+  String get proFeatAutofill => 'Autouzupełnianie';
+
+  @override
+  String get proFeatAutofillDesc =>
+      'Logowanie jednym dotknięciem w aplikacjach i przeglądarce';
 }

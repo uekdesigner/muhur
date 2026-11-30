@@ -394,5 +394,19 @@
   "rn102": "• Hỗ trợ máy tính bảng và máy gập: trên màn hình lớn, ứng dụng hiển thị ở giữa với chiều rộng như điện thoại.",
   "redeemSteps": "Google Play sẽ mở ra.\n1. Chạm vào ảnh hồ sơ ở góc trên bên phải.\n2. Chọn Thanh toán và gói thuê bao → Đổi mã.\n3. Nhập mã và xác nhận, rồi quay lại MÜHÜR; Pro sẽ tự bật.",
   "redeemOpenPlay": "Mở Google Play",
-  "rn103": "• Đổi mã quà tặng dễ hơn: hiển thị các bước và mã được đổi ngay trong Google Play."
+  "rn103": "• Đổi mã quà tặng dễ hơn: hiển thị các bước và mã được đổi ngay trong Google Play.",
+  "afTitle": "Điền bằng MÜHÜR",
+  "afSearch": "Tìm mục",
+  "afMatches": "Cho ứng dụng / trang này",
+  "afAll": "Tất cả các mục",
+  "afNoLogin": "Mục này không có tên người dùng hoặc mật khẩu.",
+  "afNoVault": "Hãy mở MÜHÜR và tạo két của bạn trước.",
+  "afProTitle": "Tự động điền là tính năng Pro",
+  "afProBody": "Điền thông tin đăng nhập trong ứng dụng và trình duyệt chỉ với một chạm là tính năng của MÜHÜR Pro.",
+  "afOpenApp": "Mở MÜHÜR",
+  "afEmpty": "Két của bạn chưa có mục nào.",
+  "afSettingTitle": "Tự động điền",
+  "afSettingHint": "Khi bật, gợi ý “MÜHÜR” xuất hiện khi bạn chạm vào ô đăng nhập trong ứng dụng và trình duyệt. Chạm vào, mở két và chọn mục; tên người dùng và mật khẩu sẽ được điền.\n\nTrong Chrome hãy bật thêm: Chrome → Cài đặt → Dịch vụ tự động điền → “Tự động điền bằng dịch vụ khác”.",
+  "proFeatAutofill": "Tự động điền",
+  "proFeatAutofillDesc": "Đăng nhập một chạm trong ứng dụng và trình duyệt"
 }

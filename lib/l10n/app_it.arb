@@ -394,5 +394,19 @@
   "rn102": "• Supporto per tablet e pieghevoli: sugli schermi grandi l'app viene mostrata al centro, con larghezza da telefono.",
   "redeemSteps": "Si aprirà Google Play.\n1. Tocca la tua immagine del profilo in alto a destra.\n2. Scegli Pagamenti e abbonamenti → Utilizza codice.\n3. Inserisci il codice e conferma, poi torna su MÜHÜR; Pro si attiva da solo.",
   "redeemOpenPlay": "Apri Google Play",
-  "rn103": "• Riscatto dei codici regalo più semplice: vengono mostrati i passaggi e il codice si usa direttamente in Google Play."
+  "rn103": "• Riscatto dei codici regalo più semplice: vengono mostrati i passaggi e il codice si usa direttamente in Google Play.",
+  "afTitle": "Compila con MÜHÜR",
+  "afSearch": "Cerca voci",
+  "afMatches": "Per questa app / sito",
+  "afAll": "Tutte le voci",
+  "afNoLogin": "Questa voce non ha nome utente né password.",
+  "afNoVault": "Apri prima MÜHÜR e crea la tua cassaforte.",
+  "afProTitle": "La compilazione automatica è una funzione Pro",
+  "afProBody": "Compilare i dati di accesso nelle app e nel browser con un tocco è una funzione di MÜHÜR Pro.",
+  "afOpenApp": "Apri MÜHÜR",
+  "afEmpty": "La tua cassaforte non ha ancora voci.",
+  "afSettingTitle": "Compilazione automatica",
+  "afSettingHint": "Se attiva, toccando un campo di accesso nelle app e nel browser compare il suggerimento «MÜHÜR». Toccalo, sblocca la cassaforte e scegli la voce: nome utente e password vengono inseriti.\n\nIn Chrome attiva anche: Chrome → Impostazioni → Servizi di compilazione automatica → «Compila automaticamente con un altro servizio».",
+  "proFeatAutofill": "Compilazione automatica",
+  "proFeatAutofillDesc": "Accesso con un tocco nelle app e nel browser"
 }

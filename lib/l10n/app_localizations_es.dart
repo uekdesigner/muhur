@@ -1391,4 +1391,49 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rn103 =>
       '• Canjear códigos de regalo es más fácil: se muestran los pasos y el código se canjea directamente en Google Play.';
+
+  @override
+  String get afTitle => 'Rellenar con MÜHÜR';
+
+  @override
+  String get afSearch => 'Buscar entradas';
+
+  @override
+  String get afMatches => 'Para esta app / sitio';
+
+  @override
+  String get afAll => 'Todas las entradas';
+
+  @override
+  String get afNoLogin => 'Esta entrada no tiene usuario ni contraseña.';
+
+  @override
+  String get afNoVault => 'Abre MÜHÜR y crea tu bóveda primero.';
+
+  @override
+  String get afProTitle => 'El autocompletado es una función Pro';
+
+  @override
+  String get afProBody =>
+      'Rellenar tus datos de acceso en apps y en el navegador con un toque es una función de MÜHÜR Pro.';
+
+  @override
+  String get afOpenApp => 'Abrir MÜHÜR';
+
+  @override
+  String get afEmpty => 'Tu bóveda aún no tiene entradas.';
+
+  @override
+  String get afSettingTitle => 'Autocompletar';
+
+  @override
+  String get afSettingHint =>
+      'Al activarlo, aparece la sugerencia «MÜHÜR» al tocar un campo de inicio de sesión en apps y en el navegador. Tócala, desbloquea la bóveda y elige la entrada; se rellenan el usuario y la contraseña.\n\nEn Chrome activa también: Chrome → Configuración → Servicios de autocompletar → «Autocompletar con otro servicio».';
+
+  @override
+  String get proFeatAutofill => 'Autocompletar';
+
+  @override
+  String get proFeatAutofillDesc =>
+      'Inicio de sesión con un toque en apps y navegador';
 }

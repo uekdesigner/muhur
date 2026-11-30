@@ -1328,4 +1328,47 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get rn103 =>
       '• 선물 코드 사용이 더 쉬워졌습니다. 단계가 안내되고 코드는 Google Play 안에서 바로 사용됩니다.';
+
+  @override
+  String get afTitle => 'MÜHÜR로 채우기';
+
+  @override
+  String get afSearch => '항목 검색';
+
+  @override
+  String get afMatches => '이 앱 / 사이트용';
+
+  @override
+  String get afAll => '모든 항목';
+
+  @override
+  String get afNoLogin => '이 항목에는 사용자 이름이나 비밀번호가 없습니다.';
+
+  @override
+  String get afNoVault => '먼저 MÜHÜR를 열고 금고를 만드세요.';
+
+  @override
+  String get afProTitle => '자동 완성은 Pro 기능입니다';
+
+  @override
+  String get afProBody => '앱과 브라우저에서 로그인 정보를 한 번에 채우는 것은 MÜHÜR Pro 기능입니다.';
+
+  @override
+  String get afOpenApp => 'MÜHÜR 열기';
+
+  @override
+  String get afEmpty => '금고에 아직 항목이 없습니다.';
+
+  @override
+  String get afSettingTitle => '자동 완성';
+
+  @override
+  String get afSettingHint =>
+      '켜면 앱과 브라우저에서 로그인 칸을 탭할 때 “MÜHÜR” 제안이 나타납니다. 탭하고 금고를 연 뒤 항목을 고르면 사용자 이름과 비밀번호가 입력됩니다.\n\nChrome에서는 추가로: Chrome → 설정 → 자동 완성 서비스 → “다른 서비스로 자동 완성”을 켜세요.';
+
+  @override
+  String get proFeatAutofill => '자동 완성';
+
+  @override
+  String get proFeatAutofillDesc => '앱과 브라우저에서 한 번에 로그인';
 }

@@ -394,5 +394,19 @@
   "rn102": "• Stöd för surfplattor och vikbara telefoner: på stora skärmar visas appen centrerad i telefonbredd.",
   "redeemSteps": "Google Play öppnas.\n1. Tryck på din profilbild uppe till höger.\n2. Välj Betalningar och prenumerationer → Lös in kod.\n3. Ange koden och bekräfta, gå sedan tillbaka till MÜHÜR; Pro aktiveras automatiskt.",
   "redeemOpenPlay": "Öppna Google Play",
-  "rn103": "• Enklare att lösa in presentkoder: stegen visas och koden löses in direkt i Google Play."
+  "rn103": "• Enklare att lösa in presentkoder: stegen visas och koden löses in direkt i Google Play.",
+  "afTitle": "Fyll i med MÜHÜR",
+  "afSearch": "Sök poster",
+  "afMatches": "För den här appen / webbplatsen",
+  "afAll": "Alla poster",
+  "afNoLogin": "Den här posten saknar användarnamn och lösenord.",
+  "afNoVault": "Öppna MÜHÜR och skapa ditt valv först.",
+  "afProTitle": "Autofyll är en Pro-funktion",
+  "afProBody": "Att fylla i inloggningsuppgifter i appar och webbläsaren med ett tryck är en funktion i MÜHÜR Pro.",
+  "afOpenApp": "Öppna MÜHÜR",
+  "afEmpty": "Ditt valv har inga poster ännu.",
+  "afSettingTitle": "Autofyll",
+  "afSettingHint": "När det är på visas förslaget ”MÜHÜR” när du trycker på ett inloggningsfält i appar och webbläsaren. Tryck på det, lås upp valvet och välj posten; användarnamn och lösenord fylls i.\n\nI Chrome slår du även på: Chrome → Inställningar → Autofylltjänster → ”Autofyll med en annan tjänst”.",
+  "proFeatAutofill": "Autofyll",
+  "proFeatAutofillDesc": "Inloggning med ett tryck i appar och webbläsaren"
 }

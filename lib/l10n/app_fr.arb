@@ -394,5 +394,19 @@
   "rn102": "• Prise en charge des tablettes et pliables : sur grand écran, l'application s'affiche au centre, à la largeur d'un téléphone.",
   "redeemSteps": "Google Play va s'ouvrir.\n1. Touchez votre photo de profil en haut à droite.\n2. Choisissez Paiements et abonnements → Utiliser un code.\n3. Saisissez le code et validez, puis revenez dans MÜHÜR ; Pro s'active automatiquement.",
   "redeemOpenPlay": "Ouvrir Google Play",
-  "rn103": "• Utilisation des codes cadeaux simplifiée : les étapes s'affichent et le code s'utilise directement dans Google Play."
+  "rn103": "• Utilisation des codes cadeaux simplifiée : les étapes s'affichent et le code s'utilise directement dans Google Play.",
+  "afTitle": "Remplir avec MÜHÜR",
+  "afSearch": "Rechercher",
+  "afMatches": "Pour cette appli / ce site",
+  "afAll": "Toutes les entrées",
+  "afNoLogin": "Cette entrée n'a ni identifiant ni mot de passe.",
+  "afNoVault": "Ouvrez d'abord MÜHÜR et créez votre coffre.",
+  "afProTitle": "Le remplissage automatique est une fonction Pro",
+  "afProBody": "Remplir vos identifiants dans les applis et le navigateur en un geste est une fonction de MÜHÜR Pro.",
+  "afOpenApp": "Ouvrir MÜHÜR",
+  "afEmpty": "Votre coffre ne contient encore aucune entrée.",
+  "afSettingTitle": "Remplissage automatique",
+  "afSettingHint": "Une fois activé, la suggestion « MÜHÜR » apparaît lorsque vous touchez un champ de connexion dans une appli ou le navigateur. Touchez-la, déverrouillez le coffre et choisissez l'entrée : l'identifiant et le mot de passe sont remplis.\n\nDans Chrome, activez aussi : Chrome → Paramètres → Services de saisie automatique → « Saisie automatique avec un autre service ».",
+  "proFeatAutofill": "Remplissage automatique",
+  "proFeatAutofillDesc": "Connexion en un geste dans les applis et le navigateur"
 }

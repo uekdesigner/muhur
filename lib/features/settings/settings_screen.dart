@@ -31,6 +31,7 @@ import '../../core/entitlements/entitlements.dart';
 import '../../core/entitlements/billing_service.dart';
 import '../vault/pro_dialog.dart';
 import '../pro/pro_screen.dart';
+import '../autofill/autofill_settings.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -49,6 +50,8 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   bool _bioAvailable = false;
+  bool _afSupported = false;
+  bool _afEnabled = false;
   bool _bioEnabled = false;
   int _autoLock = AppSettings.instance.autoLockSeconds;
   int _copySecs = AppSettings.instance.copySeconds;
@@ -67,6 +70,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void initState() {
     super.initState();
     _load();
+    _loadAutofill();
     _loadTrash();
     PackageInfo.fromPlatform().then((p) {
       if (mounted) setState(() => _version = '${p.version} (${p.buildNumber})');
@@ -338,6 +342,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _loadAutofill() async {
+    final s = await AutofillSettings.status();
+    if (!mounted) return;
+    setState(() {
+      _afSupported = s.supported;
+      _afEnabled = s.enabled;
+    });
+  }
+
+  Future<void> _setAutofill(bool v, AppLocalizations t) async {
+    if (v && !Entitlements.instance.isPro) {
+      await showProDialog(context, t.proFeatureTitle, t.afProBody);
+      return;
+    }
+    final on = v
+        ? await AutofillSettings.enable()
+        : await AutofillSettings.disable();
+    if (mounted) setState(() => _afEnabled = on);
+  }
+
   Widget _screenshotRow(AppLocalizations t) {
     return ValueListenableBuilder<bool>(
       valueListenable: ScreenCaptureService.instance.allowed,
@@ -534,6 +558,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: t.biometricUnlock,
             pro: true,
             trailing: _switch(_bioEnabled, (v) => _setBio(v, t)),
+          ),
+        if (_afSupported)
+          _row(
+            icon: Icons.vpn_key_outlined,
+            title: t.afSettingTitle,
+            pro: true,
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _helpButton(t, t.afSettingTitle, t.afSettingHint),
+                _switch(_afEnabled, (v) => _setAutofill(v, t)),
+              ],
+            ),
           ),
         Material(
           type: MaterialType.transparency,

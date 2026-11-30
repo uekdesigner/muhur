@@ -1391,4 +1391,51 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get rn103 =>
       '• Einfacheres Einlösen von Geschenkcodes: Die Schritte werden angezeigt und der Code wird direkt in Google Play eingelöst.';
+
+  @override
+  String get afTitle => 'Mit MÜHÜR ausfüllen';
+
+  @override
+  String get afSearch => 'Einträge suchen';
+
+  @override
+  String get afMatches => 'Für diese App / Website';
+
+  @override
+  String get afAll => 'Alle Einträge';
+
+  @override
+  String get afNoLogin =>
+      'Dieser Eintrag hat keinen Benutzernamen und kein Passwort.';
+
+  @override
+  String get afNoVault =>
+      'Öffnen Sie zuerst MÜHÜR und erstellen Sie Ihren Tresor.';
+
+  @override
+  String get afProTitle => 'Autofill ist eine Pro-Funktion';
+
+  @override
+  String get afProBody =>
+      'Anmeldedaten in Apps und im Browser mit einem Tipp auszufüllen ist eine MÜHÜR-Pro-Funktion.';
+
+  @override
+  String get afOpenApp => 'MÜHÜR öffnen';
+
+  @override
+  String get afEmpty => 'Ihr Tresor hat noch keine Einträge.';
+
+  @override
+  String get afSettingTitle => 'Autofill';
+
+  @override
+  String get afSettingHint =>
+      'Wenn aktiv, erscheint beim Tippen auf ein Anmeldefeld in Apps und im Browser der Vorschlag „MÜHÜR“. Tippen Sie darauf, entsperren Sie den Tresor und wählen Sie den Eintrag; Benutzername und Passwort werden eingetragen.\n\nIn Chrome zusätzlich: Chrome → Einstellungen → Autofill-Dienste → „Mit einem anderen Dienst automatisch ausfüllen“ aktivieren.';
+
+  @override
+  String get proFeatAutofill => 'Autofill';
+
+  @override
+  String get proFeatAutofillDesc =>
+      'Anmeldung mit einem Tipp in Apps und im Browser';
 }

@@ -1371,4 +1371,49 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get rn103 =>
       '• Hediye kodu kullanımı kolaylaştı: adımlar gösterilir ve kod doğrudan Play Store içinde kullanılır.';
+
+  @override
+  String get afTitle => 'MÜHÜR ile doldur';
+
+  @override
+  String get afSearch => 'Kayıt ara';
+
+  @override
+  String get afMatches => 'Bu uygulama / site için';
+
+  @override
+  String get afAll => 'Tüm kayıtlar';
+
+  @override
+  String get afNoLogin => 'Bu kayıtta kullanıcı adı veya şifre yok.';
+
+  @override
+  String get afNoVault => 'Önce MÜHÜR\'ü açıp kasanızı oluşturun.';
+
+  @override
+  String get afProTitle => 'Otomatik doldurma Pro özelliğidir';
+
+  @override
+  String get afProBody =>
+      'Uygulamalarda ve tarayıcıda giriş bilgilerinizi tek dokunuşla doldurmak MÜHÜR Pro özelliğidir.';
+
+  @override
+  String get afOpenApp => 'MÜHÜR\'ü aç';
+
+  @override
+  String get afEmpty => 'Kasanızda henüz kayıt yok.';
+
+  @override
+  String get afSettingTitle => 'Otomatik doldurma';
+
+  @override
+  String get afSettingHint =>
+      'Açınca uygulamalarda ve tarayıcıda giriş alanına dokunduğunuzda “MÜHÜR” önerisi çıkar. Dokunun, kasanızı açın ve kaydı seçin; kullanıcı adı ve şifre yerine yazılır.\n\nChrome\'da ayrıca: Chrome → Ayarlar → Otomatik doldurma hizmetleri → “Başka bir hizmet kullanarak otomatik doldur” seçeneğini açın.';
+
+  @override
+  String get proFeatAutofill => 'Otomatik doldurma';
+
+  @override
+  String get proFeatAutofillDesc =>
+      'Uygulamalarda ve tarayıcıda tek dokunuşla giriş';
 }

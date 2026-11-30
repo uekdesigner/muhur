@@ -18,6 +18,7 @@ import 'core/widgets/panel_style.dart';
 import 'core/widgets/tablet_frame.dart';
 import 'features/auth/auth_screens.dart';
 import 'features/auth/auth_service.dart';
+import 'features/autofill/autofill_app.dart';
 import 'features/password_gen/generator_settings.dart';
 import 'features/vault/vault_home_screen.dart';
 import 'l10n/app_localizations.dart';
@@ -47,6 +48,17 @@ Future<void> main() async {
     );
   });
   runApp(const MuhurApp());
+}
+
+/// Otomatik doldurma ekranı: Android'deki AutofillActivity bu girişi ayrı
+/// bir süreçte çalıştırır (bkz. features/autofill).
+@pragma('vm:entry-point')
+Future<void> autofillMain() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await AppSettings.instance.load();
+  await Entitlements.instance.load();
+  await ScreenCaptureService.instance.init();
+  runApp(const AutofillApp());
 }
 
 class MuhurApp extends StatelessWidget {

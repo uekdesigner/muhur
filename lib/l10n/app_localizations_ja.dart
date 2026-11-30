@@ -1322,4 +1322,47 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rn103 => '• ギフトコードの利用が簡単に：手順が表示され、コードは Google Play 内で直接利用できます。';
+
+  @override
+  String get afTitle => 'MÜHÜR で入力';
+
+  @override
+  String get afSearch => '項目を検索';
+
+  @override
+  String get afMatches => 'このアプリ / サイト用';
+
+  @override
+  String get afAll => 'すべての項目';
+
+  @override
+  String get afNoLogin => 'この項目にはユーザー名もパスワードもありません。';
+
+  @override
+  String get afNoVault => 'まず MÜHÜR を開いて金庫を作成してください。';
+
+  @override
+  String get afProTitle => '自動入力は Pro 機能です';
+
+  @override
+  String get afProBody => 'アプリやブラウザでログイン情報をワンタップで入力するのは MÜHÜR Pro の機能です。';
+
+  @override
+  String get afOpenApp => 'MÜHÜR を開く';
+
+  @override
+  String get afEmpty => '金庫にはまだ項目がありません。';
+
+  @override
+  String get afSettingTitle => '自動入力';
+
+  @override
+  String get afSettingHint =>
+      'オンにすると、アプリやブラウザのログイン欄をタップしたときに「MÜHÜR」の候補が表示されます。タップして金庫を開き、項目を選ぶとユーザー名とパスワードが入力されます。\n\nChrome では次もオンにしてください：Chrome → 設定 → 自動入力サービス →「別のサービスを使用して自動入力」。';
+
+  @override
+  String get proFeatAutofill => '自動入力';
+
+  @override
+  String get proFeatAutofillDesc => 'アプリとブラウザでワンタップログイン';
 }

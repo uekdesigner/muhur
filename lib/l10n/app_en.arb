@@ -445,5 +445,19 @@
   "rn102": "• Tablet and foldable support: on large screens the app is shown centered, at phone width.",
   "redeemSteps": "Google Play will open.\n1. Tap your profile picture at the top right.\n2. Choose Payments & subscriptions → Redeem code.\n3. Enter the code and confirm, then come back to MÜHÜR; Pro turns on by itself.",
   "redeemOpenPlay": "Open Google Play",
-  "rn103": "• Easier gift code redemption: the steps are shown and the code is redeemed right inside Google Play."
+  "rn103": "• Easier gift code redemption: the steps are shown and the code is redeemed right inside Google Play.",
+  "afTitle": "Fill with MÜHÜR",
+  "afSearch": "Search entries",
+  "afMatches": "For this app / site",
+  "afAll": "All entries",
+  "afNoLogin": "This entry has no username or password.",
+  "afNoVault": "Open MÜHÜR and create your vault first.",
+  "afProTitle": "Autofill is a Pro feature",
+  "afProBody": "Filling your sign-in details in apps and the browser with one tap is a MÜHÜR Pro feature.",
+  "afOpenApp": "Open MÜHÜR",
+  "afEmpty": "Your vault has no entries yet.",
+  "afSettingTitle": "Autofill",
+  "afSettingHint": "When on, a “MÜHÜR” suggestion appears when you tap a sign-in field in apps and the browser. Tap it, unlock your vault and pick the entry; the username and password are filled in.\n\nIn Chrome also turn on: Chrome → Settings → Autofill services → “Autofill using another service”.",
+  "proFeatAutofill": "Autofill",
+  "proFeatAutofillDesc": "One-tap sign-in in apps and the browser"
 }

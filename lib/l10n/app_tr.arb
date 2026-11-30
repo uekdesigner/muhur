@@ -394,5 +394,19 @@
   "rn102": "• Tablet ve katlanabilir ekran desteği: geniş ekranlarda uygulama ortada, telefon genişliğinde gösterilir.",
   "redeemSteps": "Play Store açılacak.\n1. Sağ üstte profil resminize dokunun.\n2. Ödemeler ve abonelikler → Kod kullan'ı seçin.\n3. Kodu girip onaylayın, sonra MÜHÜR'e dönün; Pro kendiliğinden açılır.",
   "redeemOpenPlay": "Play Store'u aç",
-  "rn103": "• Hediye kodu kullanımı kolaylaştı: adımlar gösterilir ve kod doğrudan Play Store içinde kullanılır."
+  "rn103": "• Hediye kodu kullanımı kolaylaştı: adımlar gösterilir ve kod doğrudan Play Store içinde kullanılır.",
+  "afTitle": "MÜHÜR ile doldur",
+  "afSearch": "Kayıt ara",
+  "afMatches": "Bu uygulama / site için",
+  "afAll": "Tüm kayıtlar",
+  "afNoLogin": "Bu kayıtta kullanıcı adı veya şifre yok.",
+  "afNoVault": "Önce MÜHÜR'ü açıp kasanızı oluşturun.",
+  "afProTitle": "Otomatik doldurma Pro özelliğidir",
+  "afProBody": "Uygulamalarda ve tarayıcıda giriş bilgilerinizi tek dokunuşla doldurmak MÜHÜR Pro özelliğidir.",
+  "afOpenApp": "MÜHÜR'ü aç",
+  "afEmpty": "Kasanızda henüz kayıt yok.",
+  "afSettingTitle": "Otomatik doldurma",
+  "afSettingHint": "Açınca uygulamalarda ve tarayıcıda giriş alanına dokunduğunuzda “MÜHÜR” önerisi çıkar. Dokunun, kasanızı açın ve kaydı seçin; kullanıcı adı ve şifre yerine yazılır.\n\nChrome'da ayrıca: Chrome → Ayarlar → Otomatik doldurma hizmetleri → “Başka bir hizmet kullanarak otomatik doldur” seçeneğini açın.",
+  "proFeatAutofill": "Otomatik doldurma",
+  "proFeatAutofillDesc": "Uygulamalarda ve tarayıcıda tek dokunuşla giriş"
 }

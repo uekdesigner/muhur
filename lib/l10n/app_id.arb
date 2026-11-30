@@ -394,5 +394,19 @@
   "rn102": "• Dukungan tablet dan layar lipat: di layar besar aplikasi ditampilkan di tengah dengan lebar ponsel.",
   "redeemSteps": "Google Play akan terbuka.\n1. Ketuk foto profil Anda di kanan atas.\n2. Pilih Pembayaran & langganan → Tukarkan kode.\n3. Masukkan kode lalu konfirmasi, kemudian kembali ke MÜHÜR; Pro aktif dengan sendirinya.",
   "redeemOpenPlay": "Buka Google Play",
-  "rn103": "• Penukaran kode hadiah lebih mudah: langkah-langkahnya ditampilkan dan kode ditukarkan langsung di Google Play."
+  "rn103": "• Penukaran kode hadiah lebih mudah: langkah-langkahnya ditampilkan dan kode ditukarkan langsung di Google Play.",
+  "afTitle": "Isi dengan MÜHÜR",
+  "afSearch": "Cari entri",
+  "afMatches": "Untuk aplikasi / situs ini",
+  "afAll": "Semua entri",
+  "afNoLogin": "Entri ini tidak memiliki nama pengguna atau sandi.",
+  "afNoVault": "Buka MÜHÜR dan buat brankas Anda terlebih dahulu.",
+  "afProTitle": "Isi otomatis adalah fitur Pro",
+  "afProBody": "Mengisi info masuk di aplikasi dan browser dengan sekali ketuk adalah fitur MÜHÜR Pro.",
+  "afOpenApp": "Buka MÜHÜR",
+  "afEmpty": "Brankas Anda belum berisi entri.",
+  "afSettingTitle": "Isi otomatis",
+  "afSettingHint": "Jika aktif, saran “MÜHÜR” muncul saat Anda mengetuk kolom masuk di aplikasi dan browser. Ketuk, buka brankas, lalu pilih entri; nama pengguna dan sandi akan terisi.\n\nDi Chrome aktifkan juga: Chrome → Setelan → Layanan isi otomatis → “Isi otomatis menggunakan layanan lain”.",
+  "proFeatAutofill": "Isi otomatis",
+  "proFeatAutofillDesc": "Masuk sekali ketuk di aplikasi dan browser"
 }

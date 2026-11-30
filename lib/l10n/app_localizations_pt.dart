@@ -1390,4 +1390,48 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get rn103 =>
       '• Resgatar códigos de presente ficou mais fácil: os passos são exibidos e o código é resgatado direto no Google Play.';
+
+  @override
+  String get afTitle => 'Preencher com MÜHÜR';
+
+  @override
+  String get afSearch => 'Buscar registros';
+
+  @override
+  String get afMatches => 'Para este app / site';
+
+  @override
+  String get afAll => 'Todos os registros';
+
+  @override
+  String get afNoLogin => 'Este registro não tem usuário nem senha.';
+
+  @override
+  String get afNoVault => 'Abra o MÜHÜR e crie seu cofre primeiro.';
+
+  @override
+  String get afProTitle => 'O preenchimento automático é um recurso Pro';
+
+  @override
+  String get afProBody =>
+      'Preencher seus dados de login em apps e no navegador com um toque é um recurso do MÜHÜR Pro.';
+
+  @override
+  String get afOpenApp => 'Abrir o MÜHÜR';
+
+  @override
+  String get afEmpty => 'Seu cofre ainda não tem registros.';
+
+  @override
+  String get afSettingTitle => 'Preenchimento automático';
+
+  @override
+  String get afSettingHint =>
+      'Quando ativado, a sugestão “MÜHÜR” aparece ao tocar em um campo de login em apps e no navegador. Toque nela, desbloqueie o cofre e escolha o registro; o usuário e a senha são preenchidos.\n\nNo Chrome ative também: Chrome → Configurações → Serviços de preenchimento automático → “Preencher automaticamente com outro serviço”.';
+
+  @override
+  String get proFeatAutofill => 'Preenchimento automático';
+
+  @override
+  String get proFeatAutofillDesc => 'Login com um toque em apps e no navegador';
 }

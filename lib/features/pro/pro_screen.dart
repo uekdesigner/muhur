@@ -262,6 +262,7 @@ class _ProScreenState extends State<ProScreen> {
   Widget _features(AppLocalizations t) {
     final items = <(IconData, String, String)>[
       (Icons.all_inclusive, t.proFeatEntries, t.proFeatEntriesDesc),
+      (Icons.vpn_key_outlined, t.proFeatAutofill, t.proFeatAutofillDesc),
       (Icons.document_scanner, t.proFeatScan, t.proFeatScanDesc),
       (Icons.playlist_add, t.proFeatFields, t.proFeatFieldsDesc),
       (Icons.fingerprint, t.proFeatBio, t.proFeatBioDesc),

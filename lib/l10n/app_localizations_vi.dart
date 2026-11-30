@@ -1369,4 +1369,49 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get rn103 =>
       '• Đổi mã quà tặng dễ hơn: hiển thị các bước và mã được đổi ngay trong Google Play.';
+
+  @override
+  String get afTitle => 'Điền bằng MÜHÜR';
+
+  @override
+  String get afSearch => 'Tìm mục';
+
+  @override
+  String get afMatches => 'Cho ứng dụng / trang này';
+
+  @override
+  String get afAll => 'Tất cả các mục';
+
+  @override
+  String get afNoLogin => 'Mục này không có tên người dùng hoặc mật khẩu.';
+
+  @override
+  String get afNoVault => 'Hãy mở MÜHÜR và tạo két của bạn trước.';
+
+  @override
+  String get afProTitle => 'Tự động điền là tính năng Pro';
+
+  @override
+  String get afProBody =>
+      'Điền thông tin đăng nhập trong ứng dụng và trình duyệt chỉ với một chạm là tính năng của MÜHÜR Pro.';
+
+  @override
+  String get afOpenApp => 'Mở MÜHÜR';
+
+  @override
+  String get afEmpty => 'Két của bạn chưa có mục nào.';
+
+  @override
+  String get afSettingTitle => 'Tự động điền';
+
+  @override
+  String get afSettingHint =>
+      'Khi bật, gợi ý “MÜHÜR” xuất hiện khi bạn chạm vào ô đăng nhập trong ứng dụng và trình duyệt. Chạm vào, mở két và chọn mục; tên người dùng và mật khẩu sẽ được điền.\n\nTrong Chrome hãy bật thêm: Chrome → Cài đặt → Dịch vụ tự động điền → “Tự động điền bằng dịch vụ khác”.';
+
+  @override
+  String get proFeatAutofill => 'Tự động điền';
+
+  @override
+  String get proFeatAutofillDesc =>
+      'Đăng nhập một chạm trong ứng dụng và trình duyệt';
 }

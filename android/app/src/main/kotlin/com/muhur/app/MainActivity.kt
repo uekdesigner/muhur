@@ -13,7 +13,7 @@ import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-class MainActivity : FlutterFragmentActivity() {
+open class MainActivity : FlutterFragmentActivity() {
 
     private val isDebuggable: Boolean
         get() = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
@@ -141,6 +141,57 @@ class MainActivity : FlutterFragmentActivity() {
                     else -> result.notImplemented()
                 }
             }
+            
+        MethodChannel(messenger, "com.muhur.app/autofillSettings")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "status" -> result.success(
+                        mapOf(
+                            "supported" to (Build.VERSION.SDK_INT >= 26),
+                            "enabled" to autofillEnabled(),
+                        )
+                    )
+                    "enable" -> {
+                        if (Build.VERSION.SDK_INT < 26) {
+                            result.success(false)
+                        } else {
+                            autofillResult = result
+                            @Suppress("DEPRECATION")
+                            startActivityForResult(
+                                android.content.Intent(
+                                    android.provider.Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE
+                                ).setData(android.net.Uri.parse("package:$packageName")),
+                                REQ_AUTOFILL
+                            )
+                        }
+                    }
+                    "disable" -> {
+                        if (Build.VERSION.SDK_INT >= 26) {
+                            getSystemService(android.view.autofill.AutofillManager::class.java)
+                                ?.disableAutofillServices()
+                        }
+                        result.success(autofillEnabled())
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+    
+    // --- Otomatik doldurma ayarı (Ayarlar → Güvenlik) ---
+    private var autofillResult: MethodChannel.Result? = null
+
+    private fun autofillEnabled(): Boolean =
+        Build.VERSION.SDK_INT >= 26 &&
+            getSystemService(android.view.autofill.AutofillManager::class.java)
+                ?.hasEnabledAutofillServices() == true
+
+    @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_AUTOFILL) {
+            autofillResult?.success(autofillEnabled())
+            autofillResult = null
+        }
     }
     
     /** Play satın alma verisinin imzasını (SHA1withRSA) genel anahtarla doğrular. */
@@ -160,5 +211,8 @@ class MainActivity : FlutterFragmentActivity() {
         } catch (e: Exception) {
             false
         }
+    }
+    companion object {
+        private const val REQ_AUTOFILL = 4711    
     }
 }

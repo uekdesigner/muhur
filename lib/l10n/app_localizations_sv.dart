@@ -1385,4 +1385,49 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get rn103 =>
       '• Enklare att lösa in presentkoder: stegen visas och koden löses in direkt i Google Play.';
+
+  @override
+  String get afTitle => 'Fyll i med MÜHÜR';
+
+  @override
+  String get afSearch => 'Sök poster';
+
+  @override
+  String get afMatches => 'För den här appen / webbplatsen';
+
+  @override
+  String get afAll => 'Alla poster';
+
+  @override
+  String get afNoLogin => 'Den här posten saknar användarnamn och lösenord.';
+
+  @override
+  String get afNoVault => 'Öppna MÜHÜR och skapa ditt valv först.';
+
+  @override
+  String get afProTitle => 'Autofyll är en Pro-funktion';
+
+  @override
+  String get afProBody =>
+      'Att fylla i inloggningsuppgifter i appar och webbläsaren med ett tryck är en funktion i MÜHÜR Pro.';
+
+  @override
+  String get afOpenApp => 'Öppna MÜHÜR';
+
+  @override
+  String get afEmpty => 'Ditt valv har inga poster ännu.';
+
+  @override
+  String get afSettingTitle => 'Autofyll';
+
+  @override
+  String get afSettingHint =>
+      'När det är på visas förslaget ”MÜHÜR” när du trycker på ett inloggningsfält i appar och webbläsaren. Tryck på det, lås upp valvet och välj posten; användarnamn och lösenord fylls i.\n\nI Chrome slår du även på: Chrome → Inställningar → Autofylltjänster → ”Autofyll med en annan tjänst”.';
+
+  @override
+  String get proFeatAutofill => 'Autofyll';
+
+  @override
+  String get proFeatAutofillDesc =>
+      'Inloggning med ett tryck i appar och webbläsaren';
 }

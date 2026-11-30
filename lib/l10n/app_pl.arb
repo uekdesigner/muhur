@@ -394,5 +394,19 @@
   "rn102": "• Obsługa tabletów i składanych telefonów: na dużych ekranach aplikacja jest wyśrodkowana, w szerokości telefonu.",
   "redeemSteps": "Otworzy się Google Play.\n1. Kliknij swoje zdjęcie profilowe w prawym górnym rogu.\n2. Wybierz Płatności i subskrypcje → Zrealizuj kod.\n3. Wpisz kod i potwierdź, a potem wróć do MÜHÜR; Pro włączy się samo.",
   "redeemOpenPlay": "Otwórz Google Play",
-  "rn103": "• Łatwiejsza realizacja kodów prezentowych: wyświetlane są kroki, a kod realizuje się bezpośrednio w Google Play."
+  "rn103": "• Łatwiejsza realizacja kodów prezentowych: wyświetlane są kroki, a kod realizuje się bezpośrednio w Google Play.",
+  "afTitle": "Wypełnij przez MÜHÜR",
+  "afSearch": "Szukaj wpisów",
+  "afMatches": "Dla tej aplikacji / strony",
+  "afAll": "Wszystkie wpisy",
+  "afNoLogin": "Ten wpis nie ma nazwy użytkownika ani hasła.",
+  "afNoVault": "Najpierw otwórz MÜHÜR i utwórz sejf.",
+  "afProTitle": "Autouzupełnianie to funkcja Pro",
+  "afProBody": "Wypełnianie danych logowania w aplikacjach i przeglądarce jednym dotknięciem to funkcja MÜHÜR Pro.",
+  "afOpenApp": "Otwórz MÜHÜR",
+  "afEmpty": "Twój sejf nie ma jeszcze wpisów.",
+  "afSettingTitle": "Autouzupełnianie",
+  "afSettingHint": "Po włączeniu, gdy dotkniesz pola logowania w aplikacji lub przeglądarce, pojawi się podpowiedź „MÜHÜR”. Dotknij jej, odblokuj sejf i wybierz wpis; nazwa użytkownika i hasło zostaną wpisane.\n\nW Chrome włącz też: Chrome → Ustawienia → Usługi autouzupełniania → „Autouzupełnianie przy użyciu innej usługi”.",
+  "proFeatAutofill": "Autouzupełnianie",
+  "proFeatAutofillDesc": "Logowanie jednym dotknięciem w aplikacjach i przeglądarce"
 }

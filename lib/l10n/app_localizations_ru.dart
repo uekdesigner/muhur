@@ -1403,4 +1403,49 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get rn103 =>
       '• Активировать подарочные коды стало проще: показываются шаги, а код активируется прямо в Google Play.';
+
+  @override
+  String get afTitle => 'Заполнить через MÜHÜR';
+
+  @override
+  String get afSearch => 'Поиск записей';
+
+  @override
+  String get afMatches => 'Для этого приложения / сайта';
+
+  @override
+  String get afAll => 'Все записи';
+
+  @override
+  String get afNoLogin => 'В этой записи нет логина и пароля.';
+
+  @override
+  String get afNoVault => 'Сначала откройте MÜHÜR и создайте хранилище.';
+
+  @override
+  String get afProTitle => 'Автозаполнение — функция Pro';
+
+  @override
+  String get afProBody =>
+      'Заполнять данные для входа в приложениях и браузере одним касанием — функция MÜHÜR Pro.';
+
+  @override
+  String get afOpenApp => 'Открыть MÜHÜR';
+
+  @override
+  String get afEmpty => 'В хранилище пока нет записей.';
+
+  @override
+  String get afSettingTitle => 'Автозаполнение';
+
+  @override
+  String get afSettingHint =>
+      'Если включено, при нажатии на поле входа в приложении или браузере появляется подсказка «MÜHÜR». Нажмите её, откройте хранилище и выберите запись — логин и пароль будут введены.\n\nВ Chrome также включите: Chrome → Настройки → Сервисы автозаполнения → «Автозаполнение с помощью другого сервиса».';
+
+  @override
+  String get proFeatAutofill => 'Автозаполнение';
+
+  @override
+  String get proFeatAutofillDesc =>
+      'Вход одним касанием в приложениях и браузере';
 }

@@ -394,5 +394,19 @@
   "rn102": "• Compatibilidad con tabletas y plegables: en pantallas grandes la app se muestra centrada, con ancho de teléfono.",
   "redeemSteps": "Se abrirá Google Play.\n1. Toca tu foto de perfil arriba a la derecha.\n2. Elige Pagos y suscripciones → Canjear código.\n3. Introduce el código y confirma; luego vuelve a MÜHÜR y Pro se activará solo.",
   "redeemOpenPlay": "Abrir Google Play",
-  "rn103": "• Canjear códigos de regalo es más fácil: se muestran los pasos y el código se canjea directamente en Google Play."
+  "rn103": "• Canjear códigos de regalo es más fácil: se muestran los pasos y el código se canjea directamente en Google Play.",
+  "afTitle": "Rellenar con MÜHÜR",
+  "afSearch": "Buscar entradas",
+  "afMatches": "Para esta app / sitio",
+  "afAll": "Todas las entradas",
+  "afNoLogin": "Esta entrada no tiene usuario ni contraseña.",
+  "afNoVault": "Abre MÜHÜR y crea tu bóveda primero.",
+  "afProTitle": "El autocompletado es una función Pro",
+  "afProBody": "Rellenar tus datos de acceso en apps y en el navegador con un toque es una función de MÜHÜR Pro.",
+  "afOpenApp": "Abrir MÜHÜR",
+  "afEmpty": "Tu bóveda aún no tiene entradas.",
+  "afSettingTitle": "Autocompletar",
+  "afSettingHint": "Al activarlo, aparece la sugerencia «MÜHÜR» al tocar un campo de inicio de sesión en apps y en el navegador. Tócala, desbloquea la bóveda y elige la entrada; se rellenan el usuario y la contraseña.\n\nEn Chrome activa también: Chrome → Configuración → Servicios de autocompletar → «Autocompletar con otro servicio».",
+  "proFeatAutofill": "Autocompletar",
+  "proFeatAutofillDesc": "Inicio de sesión con un toque en apps y navegador"
 }

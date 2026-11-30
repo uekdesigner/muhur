@@ -1388,4 +1388,48 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get rn103 =>
       '• Cadeaucodes inwisselen is eenvoudiger: de stappen worden getoond en de code wordt direct in Google Play ingewisseld.';
+
+  @override
+  String get afTitle => 'Invullen met MÜHÜR';
+
+  @override
+  String get afSearch => 'Items zoeken';
+
+  @override
+  String get afMatches => 'Voor deze app / site';
+
+  @override
+  String get afAll => 'Alle items';
+
+  @override
+  String get afNoLogin => 'Dit item heeft geen gebruikersnaam of wachtwoord.';
+
+  @override
+  String get afNoVault => 'Open eerst MÜHÜR en maak je kluis aan.';
+
+  @override
+  String get afProTitle => 'Automatisch invullen is een Pro-functie';
+
+  @override
+  String get afProBody =>
+      'Inloggegevens in apps en de browser met één tik invullen is een functie van MÜHÜR Pro.';
+
+  @override
+  String get afOpenApp => 'MÜHÜR openen';
+
+  @override
+  String get afEmpty => 'Je kluis heeft nog geen items.';
+
+  @override
+  String get afSettingTitle => 'Automatisch invullen';
+
+  @override
+  String get afSettingHint =>
+      'Als dit aan staat, verschijnt de suggestie ‘MÜHÜR’ wanneer je op een inlogveld in een app of de browser tikt. Tik erop, ontgrendel de kluis en kies het item; gebruikersnaam en wachtwoord worden ingevuld.\n\nZet in Chrome ook aan: Chrome → Instellingen → Services voor automatisch invullen → ‘Automatisch invullen via een andere service’.';
+
+  @override
+  String get proFeatAutofill => 'Automatisch invullen';
+
+  @override
+  String get proFeatAutofillDesc => 'Inloggen met één tik in apps en browser';
 }

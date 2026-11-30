@@ -394,5 +394,19 @@
   "rn102": "• Ondersteuning voor tablets en vouwbare toestellen: op grote schermen staat de app in het midden, op telefoonbreedte.",
   "redeemSteps": "Google Play wordt geopend.\n1. Tik rechtsboven op je profielfoto.\n2. Kies Betalingen en abonnementen → Code inwisselen.\n3. Voer de code in en bevestig, ga dan terug naar MÜHÜR; Pro wordt vanzelf actief.",
   "redeemOpenPlay": "Google Play openen",
-  "rn103": "• Cadeaucodes inwisselen is eenvoudiger: de stappen worden getoond en de code wordt direct in Google Play ingewisseld."
+  "rn103": "• Cadeaucodes inwisselen is eenvoudiger: de stappen worden getoond en de code wordt direct in Google Play ingewisseld.",
+  "afTitle": "Invullen met MÜHÜR",
+  "afSearch": "Items zoeken",
+  "afMatches": "Voor deze app / site",
+  "afAll": "Alle items",
+  "afNoLogin": "Dit item heeft geen gebruikersnaam of wachtwoord.",
+  "afNoVault": "Open eerst MÜHÜR en maak je kluis aan.",
+  "afProTitle": "Automatisch invullen is een Pro-functie",
+  "afProBody": "Inloggegevens in apps en de browser met één tik invullen is een functie van MÜHÜR Pro.",
+  "afOpenApp": "MÜHÜR openen",
+  "afEmpty": "Je kluis heeft nog geen items.",
+  "afSettingTitle": "Automatisch invullen",
+  "afSettingHint": "Als dit aan staat, verschijnt de suggestie ‘MÜHÜR’ wanneer je op een inlogveld in een app of de browser tikt. Tik erop, ontgrendel de kluis en kies het item; gebruikersnaam en wachtwoord worden ingevuld.\n\nZet in Chrome ook aan: Chrome → Instellingen → Services voor automatisch invullen → ‘Automatisch invullen via een andere service’.",
+  "proFeatAutofill": "Automatisch invullen",
+  "proFeatAutofillDesc": "Inloggen met één tik in apps en browser"
 }

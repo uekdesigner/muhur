@@ -1397,4 +1397,48 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get rn103 =>
       '• استرداد أسهل لرموز الهدايا: تُعرض الخطوات ويُستخدم الرمز مباشرة داخل Google Play.';
+
+  @override
+  String get afTitle => 'املأ باستخدام MÜHÜR';
+
+  @override
+  String get afSearch => 'ابحث في السجلات';
+
+  @override
+  String get afMatches => 'لهذا التطبيق / الموقع';
+
+  @override
+  String get afAll => 'كل السجلات';
+
+  @override
+  String get afNoLogin => 'لا يحتوي هذا السجل على اسم مستخدم أو كلمة مرور.';
+
+  @override
+  String get afNoVault => 'افتح MÜHÜR وأنشئ خزنتك أولًا.';
+
+  @override
+  String get afProTitle => 'الملء التلقائي ميزة Pro';
+
+  @override
+  String get afProBody =>
+      'ملء بيانات تسجيل الدخول في التطبيقات والمتصفح بلمسة واحدة ميزة في MÜHÜR Pro.';
+
+  @override
+  String get afOpenApp => 'افتح MÜHÜR';
+
+  @override
+  String get afEmpty => 'لا توجد سجلات في خزنتك بعد.';
+
+  @override
+  String get afSettingTitle => 'الملء التلقائي';
+
+  @override
+  String get afSettingHint =>
+      'عند التفعيل يظهر اقتراح «MÜHÜR» عند النقر على حقل تسجيل الدخول في التطبيقات والمتصفح. انقر عليه وافتح خزنتك واختر السجل؛ فيُملأ اسم المستخدم وكلمة المرور.\n\nفي Chrome فعّل أيضًا: Chrome ← الإعدادات ← خدمات الملء التلقائي ← «الملء التلقائي باستخدام خدمة أخرى».';
+
+  @override
+  String get proFeatAutofill => 'الملء التلقائي';
+
+  @override
+  String get proFeatAutofillDesc => 'تسجيل الدخول بلمسة في التطبيقات والمتصفح';
 }

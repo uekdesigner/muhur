@@ -1359,4 +1359,49 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get rn103 =>
       '• แลกรหัสของขวัญได้ง่ายขึ้น: แสดงขั้นตอน และแลกรหัสได้โดยตรงใน Google Play';
+
+  @override
+  String get afTitle => 'กรอกด้วย MÜHÜR';
+
+  @override
+  String get afSearch => 'ค้นหารายการ';
+
+  @override
+  String get afMatches => 'สำหรับแอป / เว็บไซต์นี้';
+
+  @override
+  String get afAll => 'รายการทั้งหมด';
+
+  @override
+  String get afNoLogin => 'รายการนี้ไม่มีชื่อผู้ใช้หรือรหัสผ่าน';
+
+  @override
+  String get afNoVault => 'เปิด MÜHÜR และสร้างตู้เซฟของคุณก่อน';
+
+  @override
+  String get afProTitle => 'การกรอกอัตโนมัติเป็นฟีเจอร์ Pro';
+
+  @override
+  String get afProBody =>
+      'การกรอกข้อมูลเข้าสู่ระบบในแอปและเบราว์เซอร์ด้วยการแตะครั้งเดียวเป็นฟีเจอร์ของ MÜHÜR Pro';
+
+  @override
+  String get afOpenApp => 'เปิด MÜHÜR';
+
+  @override
+  String get afEmpty => 'ยังไม่มีรายการในตู้เซฟของคุณ';
+
+  @override
+  String get afSettingTitle => 'กรอกอัตโนมัติ';
+
+  @override
+  String get afSettingHint =>
+      'เมื่อเปิดใช้ คำแนะนำ “MÜHÜR” จะปรากฏเมื่อคุณแตะช่องเข้าสู่ระบบในแอปและเบราว์เซอร์ แตะแล้วเปิดตู้เซฟและเลือกรายการ ชื่อผู้ใช้และรหัสผ่านจะถูกกรอกให้\n\nใน Chrome ให้เปิดเพิ่มเติม: Chrome → การตั้งค่า → บริการป้อนข้อความอัตโนมัติ → “ป้อนข้อความอัตโนมัติโดยใช้บริการอื่น”';
+
+  @override
+  String get proFeatAutofill => 'กรอกอัตโนมัติ';
+
+  @override
+  String get proFeatAutofillDesc =>
+      'เข้าสู่ระบบด้วยการแตะครั้งเดียวในแอปและเบราว์เซอร์';
 }

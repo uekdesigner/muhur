@@ -1391,4 +1391,49 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rn103 =>
       '• Utilisation des codes cadeaux simplifiée : les étapes s\'affichent et le code s\'utilise directement dans Google Play.';
+
+  @override
+  String get afTitle => 'Remplir avec MÜHÜR';
+
+  @override
+  String get afSearch => 'Rechercher';
+
+  @override
+  String get afMatches => 'Pour cette appli / ce site';
+
+  @override
+  String get afAll => 'Toutes les entrées';
+
+  @override
+  String get afNoLogin => 'Cette entrée n\'a ni identifiant ni mot de passe.';
+
+  @override
+  String get afNoVault => 'Ouvrez d\'abord MÜHÜR et créez votre coffre.';
+
+  @override
+  String get afProTitle => 'Le remplissage automatique est une fonction Pro';
+
+  @override
+  String get afProBody =>
+      'Remplir vos identifiants dans les applis et le navigateur en un geste est une fonction de MÜHÜR Pro.';
+
+  @override
+  String get afOpenApp => 'Ouvrir MÜHÜR';
+
+  @override
+  String get afEmpty => 'Votre coffre ne contient encore aucune entrée.';
+
+  @override
+  String get afSettingTitle => 'Remplissage automatique';
+
+  @override
+  String get afSettingHint =>
+      'Une fois activé, la suggestion « MÜHÜR » apparaît lorsque vous touchez un champ de connexion dans une appli ou le navigateur. Touchez-la, déverrouillez le coffre et choisissez l\'entrée : l\'identifiant et le mot de passe sont remplis.\n\nDans Chrome, activez aussi : Chrome → Paramètres → Services de saisie automatique → « Saisie automatique avec un autre service ».';
+
+  @override
+  String get proFeatAutofill => 'Remplissage automatique';
+
+  @override
+  String get proFeatAutofillDesc =>
+      'Connexion en un geste dans les applis et le navigateur';
 }
