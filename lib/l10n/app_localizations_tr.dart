@@ -1416,4 +1416,26 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get proFeatAutofillDesc =>
       'Uygulamalarda ve tarayıcıda tek dokunuşla giriş';
+
+  @override
+  String get afSaveTitle => 'MÜHÜR\'e kaydet';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'Bu hesap zaten kayıtlı: $title. Kayıtlı şifre yenisiyle güncellensin mi?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Şifreyi güncelle';
+
+  @override
+  String get afSaveOrNew => 'Ya da yeni kayıt olarak ekleyin:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'Bu bilgiler zaten kayıtlı: $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'Kaydedilemedi. Lütfen tekrar deneyin.';
 }

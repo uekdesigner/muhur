@@ -37,6 +37,14 @@ String? brandOf(String? domain) {
   return parts.isEmpty ? null : parts.last;
 }
 
+/// Paket adının marka kısmı: "com.akbank.android" → "akbank".
+String? brandOfPackage(String? package) {
+  for (final p in (package ?? '').toLowerCase().split('.')) {
+    if (p.length >= 3 && !_noise.contains(p)) return p;
+  }
+  return null;
+}
+
 /// Kaydın, otomatik doldurma isteyen siteye ([domain]) ya da uygulamaya
 /// ([package]) uygunluk puanı. 0: eşleşmez; büyük olan daha iyi.
 /// Tarayıcılarda site adı bilindiği için yalnızca [domain] verilmelidir.
@@ -97,25 +105,38 @@ const _userKeys = [
 /// Doldurulacak şifre alanları (öncelik sırasıyla). Kart PIN'i hiç verilmez.
 const _passKeys = ['password', 'internetBankingPassword', 'phoneBankingPassword'];
 
+/// Kaydın şifre alanı (öncelik sırasıyla; kart PIN'i hiç verilmez).
+FieldData? passFieldOf(List<FieldData> fields) {
+  for (final k in _passKeys) {
+    for (final f in fields) {
+      if (f.key == k && f.value.trim().isNotEmpty) return f;
+    }
+  }
+  for (final f in fields) {
+    if (f.type == 'password' && f.key != 'cardPin' && f.value.trim().isNotEmpty) {
+      return f;
+    }
+  }
+  return null;
+}
+
 /// Kayıttan giriş bilgisi: kullanıcı adı ve şifre (yoksa null).
 ({String? username, String? password}) loginOf(List<FieldData> fields) {
-  String? pick(List<String> keys) {
-    for (final k in keys) {
-      for (final f in fields) {
-        if (f.key == k && f.value.trim().isNotEmpty) return f.value;
-      }
-    }
-    return null;
-  }
-
-  var pass = pick(_passKeys);
-  if (pass == null) {
+  String? user;
+  for (final k in _userKeys) {
     for (final f in fields) {
-      if (f.type == 'password' && f.key != 'cardPin' && f.value.trim().isNotEmpty) {
-        pass = f.value;
-        break;
-      }
+      if (user == null && f.key == k && f.value.trim().isNotEmpty) user = f.value;
     }
   }
-  return (username: pick(_userKeys), password: pass);
+  return (username: user, password: passFieldOf(fields)?.value);
 }
+
+/// Kaydetmede kategoriye göre kullanılacak alan anahtarları
+/// (kullanıcı adı, şifre).
+const loginKeysByCategory = {
+  'banks': ('customerNoTc', 'internetBankingPassword'),
+  'emails': ('emailAddress', 'password'),
+  'social': ('usernameProfileId', 'password'),
+  'business': ('corporateUserId', 'password'),
+  'websites': ('usernameEmail', 'password'),
+};

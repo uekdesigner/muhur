@@ -122,13 +122,15 @@ class _ProScreenState extends State<ProScreen> {
           child: Text(t.redeemSteps, style: const TextStyle(height: 1.45)),
         ),
         actions: [
-          TextButton(
+          RoundIconButton(
+            icon: Icons.close,
+            tooltip: t.cancel,
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text(t.cancel),
           ),
-          FilledButton(
+          RoundIconButton(
+            icon: Icons.open_in_new,
+            tooltip: t.redeemOpenPlay,
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(t.redeemOpenPlay),
           ),
         ],
       ),

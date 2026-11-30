@@ -1436,4 +1436,26 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get proFeatAutofillDesc =>
       'Inicio de sesión con un toque en apps y navegador';
+
+  @override
+  String get afSaveTitle => 'Guardar en MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'Esta cuenta ya está guardada: $title. ¿Actualizar la contraseña guardada con la nueva?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Actualizar contraseña';
+
+  @override
+  String get afSaveOrNew => 'O añádela como entrada nueva:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'Estos datos ya están guardados: $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'No se pudo guardar. Inténtalo de nuevo.';
 }

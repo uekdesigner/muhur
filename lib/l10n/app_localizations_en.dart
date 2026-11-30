@@ -1430,4 +1430,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proFeatAutofillDesc => 'One-tap sign-in in apps and the browser';
+
+  @override
+  String get afSaveTitle => 'Save to MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'This account is already saved: $title. Update the saved password with the new one?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Update password';
+
+  @override
+  String get afSaveOrNew => 'Or add it as a new entry:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'These details are already saved: $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'Couldn\'t save. Please try again.';
 }

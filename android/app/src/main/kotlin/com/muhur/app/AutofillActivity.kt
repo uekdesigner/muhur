@@ -14,10 +14,14 @@ import io.flutter.plugin.common.MethodChannel
 
 /**
  * Otomatik doldurma ekranı. Ayrı bir süreçte (":autofill") Flutter'ın
- * `autofillMain` girişini çalıştırır: kasa kilidi açılır, kayıt seçilir.
- * Seçilen kullanıcı adı ve şifre Android'e sonuç olarak verilir ve
- * istek yapan uygulamadaki alanlara yazılır. MainActivity'deki kanallar
- * (ekran koruması, saat, pano) burada da geçerlidir.
+ * `autofillMain` girişini çalıştırır.
+ *
+ * Doldurma modu: kasa kilidi açılır, kayıt seçilir; kullanıcı adı ve şifre
+ * Android'e sonuç olarak verilir ve istek yapan uygulamadaki alanlara yazılır.
+ * Kaydetme modu: elle girilen kullanıcı adı ve şifre yeni kayıt olarak
+ * eklenir ya da mevcut kaydın şifresi güncellenir.
+ *
+ * MainActivity'deki kanallar (ekran koruması, saat, pano) burada da geçerlidir.
  */
 @RequiresApi(Build.VERSION_CODES.O)
 class AutofillActivity : MainActivity() {
@@ -28,17 +32,34 @@ class AutofillActivity : MainActivity() {
     private fun ids(key: String): ArrayList<AutofillId> =
         intent.getParcelableArrayListExtra<AutofillId>(key) ?: arrayListOf()
 
+    /** İstek yapan uygulamanın görünen adı (Android izin verirse). */
+    private fun appLabel(pkg: String?): String? = try {
+        if (pkg == null) null
+        else packageManager.getApplicationLabel(
+            packageManager.getApplicationInfo(pkg, 0)
+        ).toString()
+    } catch (e: Exception) {
+        null
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.muhur.app/autofill")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
-                    "request" -> result.success(
-                        mapOf(
-                            "package" to intent.getStringExtra(EXTRA_PACKAGE),
-                            "domain" to intent.getStringExtra(EXTRA_DOMAIN),
+                    "request" -> {
+                        val pkg = intent.getStringExtra(EXTRA_PACKAGE)
+                        result.success(
+                            mapOf(
+                                "mode" to (intent.getStringExtra(EXTRA_MODE) ?: MODE_FILL),
+                                "package" to pkg,
+                                "domain" to intent.getStringExtra(EXTRA_DOMAIN),
+                                "appLabel" to appLabel(pkg),
+                                "username" to intent.getStringExtra(EXTRA_SAVE_USER),
+                                "password" to intent.getStringExtra(EXTRA_SAVE_PASS),
+                            )
                         )
-                    )
+                    }
                     "fill" -> {
                         result.success(null)
                         fill(call.argument<String>("username"), call.argument<String>("password"))
@@ -90,9 +111,14 @@ class AutofillActivity : MainActivity() {
     }
 
     companion object {
+        const val EXTRA_MODE = "muhur.mode"
+        const val MODE_FILL = "fill"
+        const val MODE_SAVE = "save"
         const val EXTRA_USER_IDS = "muhur.userIds"
         const val EXTRA_PASS_IDS = "muhur.passIds"
         const val EXTRA_PACKAGE = "muhur.package"
         const val EXTRA_DOMAIN = "muhur.domain"
+        const val EXTRA_SAVE_USER = "muhur.saveUser"
+        const val EXTRA_SAVE_PASS = "muhur.savePass"
     }
 }

@@ -1371,4 +1371,26 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get proFeatAutofillDesc => '앱과 브라우저에서 한 번에 로그인';
+
+  @override
+  String get afSaveTitle => 'MÜHÜR에 저장';
+
+  @override
+  String afSaveUpdate(String title) {
+    return '이 계정은 이미 저장되어 있습니다: $title. 저장된 비밀번호를 새 비밀번호로 바꿀까요?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => '비밀번호 업데이트';
+
+  @override
+  String get afSaveOrNew => '또는 새 항목으로 추가:';
+
+  @override
+  String afSaveSame(String title) {
+    return '이 정보는 이미 저장되어 있습니다: $title.';
+  }
+
+  @override
+  String get afSaveFailed => '저장하지 못했습니다. 다시 시도하세요.';
 }

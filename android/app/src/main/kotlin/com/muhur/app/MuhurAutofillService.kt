@@ -11,6 +11,7 @@ import android.service.autofill.FillCallback
 import android.service.autofill.FillRequest
 import android.service.autofill.FillResponse
 import android.service.autofill.SaveCallback
+import android.service.autofill.SaveInfo
 import android.service.autofill.SaveRequest
 import android.text.InputType
 import android.view.View
@@ -21,10 +22,15 @@ import androidx.annotation.RequiresApi
 /**
  * MÜHÜR'ün Android otomatik doldurma hizmeti.
  *
- * Giriş ekranındaki kullanıcı adı ve şifre alanlarını bulur ve tek bir
- * "MÜHÜR" önerisi gösterir. Öneriye dokununca [AutofillActivity] açılır:
+ * Doldurma: giriş ekranındaki kullanıcı adı ve şifre alanlarını bulur ve tek
+ * bir "MÜHÜR" önerisi gösterir. Öneriye dokununca [AutofillActivity] açılır:
  * kasa kilidi açılır, kayıt seçilir, değerler alanlara yazılır.
- * Hizmet hiçbir değer bilmez, saklamaz ve göndermez; internet kullanmaz.
+ *
+ * Kaydetme: kullanıcı MÜHÜR dışında elle giriş yaparsa Android "MÜHÜR'e
+ * kaydedilsin mi?" diye sorar; evet denirse [AutofillActivity] kaydetme
+ * ekranıyla açılır.
+ *
+ * Hizmet hiçbir değeri saklamaz ve göndermez; internet kullanmaz.
  */
 @RequiresApi(Build.VERSION_CODES.O)
 class MuhurAutofillService : AutofillService() {
@@ -42,26 +48,21 @@ class MuhurAutofillService : AutofillService() {
             return
         }
 
-        val p = Parsed()
-        for (i in 0 until structure.windowNodeCount) {
-            walk(structure.getWindowNodeAt(i).rootViewNode, p)
-        }
-        // Şifre alanı var, kullanıcı adı tanınmadıysa: şifreden önceki metin alanı.
-        if (p.userIds.isEmpty()) p.textBeforePass?.let { p.userIds.add(it) }
+        val p = parse(structure)
         if (p.userIds.isEmpty() && p.passIds.isEmpty()) {
             callback.onSuccess(null)
             return
         }
 
         val intent = Intent(this, AutofillActivity::class.java).apply {
+            putExtra(AutofillActivity.EXTRA_MODE, AutofillActivity.MODE_FILL)
             putParcelableArrayListExtra(AutofillActivity.EXTRA_USER_IDS, p.userIds)
             putParcelableArrayListExtra(AutofillActivity.EXTRA_PASS_IDS, p.passIds)
             putExtra(AutofillActivity.EXTRA_PACKAGE, target)
             putExtra(AutofillActivity.EXTRA_DOMAIN, p.webDomain)
         }
-        val flags = PendingIntent.FLAG_CANCEL_CURRENT or
-            (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
-        val sender = PendingIntent.getActivity(this, ++requestCode, intent, flags).intentSender
+        val sender = PendingIntent.getActivity(this, ++requestCode, intent, mutableFlags())
+            .intentSender
 
         @Suppress("DEPRECATION")
         val dataset = Dataset.Builder(RemoteViews(packageName, R.layout.autofill_item)).apply {
@@ -69,13 +70,56 @@ class MuhurAutofillService : AutofillService() {
             for (id in p.userIds + p.passIds) setValue(id, null)
             setAuthentication(sender)
         }.build()
-        callback.onSuccess(FillResponse.Builder().addDataset(dataset).build())
+
+        val response = FillResponse.Builder().addDataset(dataset)
+        // Şifre alanı varsa: elle girilen bilgiler için "kaydedilsin mi?".
+        if (p.passIds.isNotEmpty()) {
+            val types = SaveInfo.SAVE_DATA_TYPE_PASSWORD or
+                (if (p.userIds.isNotEmpty()) SaveInfo.SAVE_DATA_TYPE_USERNAME else 0)
+            val save = SaveInfo.Builder(types, p.passIds.toTypedArray()).apply {
+                if (p.userIds.isNotEmpty()) setOptionalIds(p.userIds.toTypedArray())
+                setFlags(SaveInfo.FLAG_SAVE_ON_ALL_VIEWS_INVISIBLE)
+            }.build()
+            response.setSaveInfo(save)
+        }
+        callback.onSuccess(response.build())
     }
 
     override fun onSaveRequest(request: SaveRequest, callback: SaveCallback) {
-        // "MÜHÜR'e kaydedilsin mi?" akışı sonraki sürümde.
-        callback.onSuccess()
+        val structure = request.fillContexts.lastOrNull()?.structure
+        val target = structure?.activityComponent?.packageName
+        if (structure == null || target == null || target == packageName) {
+            callback.onSuccess()
+            return
+        }
+        val p = parse(structure)
+        val pass = p.passValue
+        if (pass.isNullOrEmpty()) {
+            callback.onSuccess()
+            return
+        }
+        val intent = Intent(this, AutofillActivity::class.java).apply {
+            putExtra(AutofillActivity.EXTRA_MODE, AutofillActivity.MODE_SAVE)
+            putExtra(AutofillActivity.EXTRA_PACKAGE, target)
+            putExtra(AutofillActivity.EXTRA_DOMAIN, p.webDomain)
+            putExtra(AutofillActivity.EXTRA_SAVE_USER, p.userValue)
+            putExtra(AutofillActivity.EXTRA_SAVE_PASS, pass)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            val flags = PendingIntent.FLAG_CANCEL_CURRENT or
+                (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_IMMUTABLE else 0)
+            callback.onSuccess(
+                PendingIntent.getActivity(this, ++requestCode, intent, flags).intentSender
+            )
+        } else {
+            startActivity(intent)
+            callback.onSuccess()
+        }
     }
+
+    private fun mutableFlags(): Int = PendingIntent.FLAG_CANCEL_CURRENT or
+        (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
 
     private enum class Kind { USER, PASS, OTHER }
 
@@ -83,9 +127,29 @@ class MuhurAutofillService : AutofillService() {
         val userIds = ArrayList<AutofillId>()
         val passIds = ArrayList<AutofillId>()
         var webDomain: String? = null
-        var lastText: AutofillId? = null
-        var textBeforePass: AutofillId? = null
+        var userValue: String? = null
+        var passValue: String? = null
+        var lastText: Pair<AutofillId, String?>? = null
+        var beforePass: Pair<AutofillId, String?>? = null
     }
+
+    private fun parse(structure: AssistStructure): Parsed {
+        val p = Parsed()
+        for (i in 0 until structure.windowNodeCount) {
+            walk(structure.getWindowNodeAt(i).rootViewNode, p)
+        }
+        // Şifre alanı var, kullanıcı adı tanınmadıysa: şifreden önceki metin alanı.
+        if (p.userIds.isEmpty()) {
+            p.beforePass?.let { (id, value) ->
+                p.userIds.add(id)
+                if (p.userValue == null) p.userValue = value
+            }
+        }
+        return p
+    }
+
+    private fun textOf(n: AssistStructure.ViewNode): String? =
+        n.autofillValue?.takeIf { it.isText }?.textValue?.toString()?.takeIf { it.isNotEmpty() }
 
     private fun walk(node: AssistStructure.ViewNode, p: Parsed) {
         node.webDomain?.takeIf { it.isNotBlank() }?.let { if (p.webDomain == null) p.webDomain = it }
@@ -93,13 +157,18 @@ class MuhurAutofillService : AutofillService() {
         if (id != null && node.autofillType == View.AUTOFILL_TYPE_TEXT &&
             node.visibility == View.VISIBLE && isEditable(node)
         ) {
+            val value = textOf(node)
             when (kindOf(node)) {
                 Kind.PASS -> {
-                    if (p.passIds.isEmpty()) p.textBeforePass = p.lastText
+                    if (p.passIds.isEmpty()) p.beforePass = p.lastText
                     p.passIds.add(id)
+                    if (p.passValue == null) p.passValue = value
                 }
-                Kind.USER -> p.userIds.add(id)
-                Kind.OTHER -> p.lastText = id
+                Kind.USER -> {
+                    p.userIds.add(id)
+                    if (p.userValue == null) p.userValue = value
+                }
+                Kind.OTHER -> p.lastText = id to value
             }
         }
         for (i in 0 until node.childCount) walk(node.getChildAt(i), p)

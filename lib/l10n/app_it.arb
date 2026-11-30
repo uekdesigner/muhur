@@ -408,5 +408,11 @@
   "afSettingTitle": "Compilazione automatica",
   "afSettingHint": "Se attiva, toccando un campo di accesso nelle app e nel browser compare il suggerimento «MÜHÜR». Toccalo, sblocca la cassaforte e scegli la voce: nome utente e password vengono inseriti.\n\nIn Chrome attiva anche: Chrome → Impostazioni → Servizi di compilazione automatica → «Compila automaticamente con un altro servizio».",
   "proFeatAutofill": "Compilazione automatica",
-  "proFeatAutofillDesc": "Accesso con un tocco nelle app e nel browser"
+  "proFeatAutofillDesc": "Accesso con un tocco nelle app e nel browser",
+  "afSaveTitle": "Salva in MÜHÜR",
+  "afSaveUpdate": "Questo account è già salvato: {title}. Aggiornare la password salvata con quella nuova?",
+  "afSaveUpdateBtn": "Aggiorna password",
+  "afSaveOrNew": "Oppure aggiungilo come nuova voce:",
+  "afSaveSame": "Questi dati sono già salvati: {title}.",
+  "afSaveFailed": "Salvataggio non riuscito. Riprova."
 }

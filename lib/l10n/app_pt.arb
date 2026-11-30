@@ -408,5 +408,11 @@
   "afSettingTitle": "Preenchimento automático",
   "afSettingHint": "Quando ativado, a sugestão “MÜHÜR” aparece ao tocar em um campo de login em apps e no navegador. Toque nela, desbloqueie o cofre e escolha o registro; o usuário e a senha são preenchidos.\n\nNo Chrome ative também: Chrome → Configurações → Serviços de preenchimento automático → “Preencher automaticamente com outro serviço”.",
   "proFeatAutofill": "Preenchimento automático",
-  "proFeatAutofillDesc": "Login com um toque em apps e no navegador"
+  "proFeatAutofillDesc": "Login com um toque em apps e no navegador",
+  "afSaveTitle": "Salvar no MÜHÜR",
+  "afSaveUpdate": "Esta conta já está salva: {title}. Atualizar a senha salva com a nova?",
+  "afSaveUpdateBtn": "Atualizar senha",
+  "afSaveOrNew": "Ou adicione como novo registro:",
+  "afSaveSame": "Estes dados já estão salvos: {title}.",
+  "afSaveFailed": "Não foi possível salvar. Tente novamente."
 }

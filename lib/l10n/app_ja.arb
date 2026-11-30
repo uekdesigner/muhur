@@ -408,5 +408,11 @@
   "afSettingTitle": "自動入力",
   "afSettingHint": "オンにすると、アプリやブラウザのログイン欄をタップしたときに「MÜHÜR」の候補が表示されます。タップして金庫を開き、項目を選ぶとユーザー名とパスワードが入力されます。\n\nChrome では次もオンにしてください：Chrome → 設定 → 自動入力サービス →「別のサービスを使用して自動入力」。",
   "proFeatAutofill": "自動入力",
-  "proFeatAutofillDesc": "アプリとブラウザでワンタップログイン"
+  "proFeatAutofillDesc": "アプリとブラウザでワンタップログイン",
+  "afSaveTitle": "MÜHÜR に保存",
+  "afSaveUpdate": "このアカウントは保存済みです：{title}。保存されたパスワードを新しいものに更新しますか？",
+  "afSaveUpdateBtn": "パスワードを更新",
+  "afSaveOrNew": "または新しい項目として追加：",
+  "afSaveSame": "この情報は保存済みです：{title}。",
+  "afSaveFailed": "保存できませんでした。もう一度お試しください。"
 }

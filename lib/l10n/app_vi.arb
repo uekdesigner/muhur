@@ -408,5 +408,11 @@
   "afSettingTitle": "Tự động điền",
   "afSettingHint": "Khi bật, gợi ý “MÜHÜR” xuất hiện khi bạn chạm vào ô đăng nhập trong ứng dụng và trình duyệt. Chạm vào, mở két và chọn mục; tên người dùng và mật khẩu sẽ được điền.\n\nTrong Chrome hãy bật thêm: Chrome → Cài đặt → Dịch vụ tự động điền → “Tự động điền bằng dịch vụ khác”.",
   "proFeatAutofill": "Tự động điền",
-  "proFeatAutofillDesc": "Đăng nhập một chạm trong ứng dụng và trình duyệt"
+  "proFeatAutofillDesc": "Đăng nhập một chạm trong ứng dụng và trình duyệt",
+  "afSaveTitle": "Lưu vào MÜHÜR",
+  "afSaveUpdate": "Tài khoản này đã được lưu: {title}. Cập nhật mật khẩu đã lưu bằng mật khẩu mới?",
+  "afSaveUpdateBtn": "Cập nhật mật khẩu",
+  "afSaveOrNew": "Hoặc thêm thành mục mới:",
+  "afSaveSame": "Thông tin này đã được lưu: {title}.",
+  "afSaveFailed": "Không lưu được. Vui lòng thử lại."
 }

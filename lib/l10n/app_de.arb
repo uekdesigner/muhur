@@ -408,5 +408,11 @@
   "afSettingTitle": "Autofill",
   "afSettingHint": "Wenn aktiv, erscheint beim Tippen auf ein Anmeldefeld in Apps und im Browser der Vorschlag „MÜHÜR“. Tippen Sie darauf, entsperren Sie den Tresor und wählen Sie den Eintrag; Benutzername und Passwort werden eingetragen.\n\nIn Chrome zusätzlich: Chrome → Einstellungen → Autofill-Dienste → „Mit einem anderen Dienst automatisch ausfüllen“ aktivieren.",
   "proFeatAutofill": "Autofill",
-  "proFeatAutofillDesc": "Anmeldung mit einem Tipp in Apps und im Browser"
+  "proFeatAutofillDesc": "Anmeldung mit einem Tipp in Apps und im Browser",
+  "afSaveTitle": "In MÜHÜR speichern",
+  "afSaveUpdate": "Dieses Konto ist bereits gespeichert: {title}. Gespeichertes Passwort durch das neue ersetzen?",
+  "afSaveUpdateBtn": "Passwort aktualisieren",
+  "afSaveOrNew": "Oder als neuen Eintrag hinzufügen:",
+  "afSaveSame": "Diese Daten sind bereits gespeichert: {title}.",
+  "afSaveFailed": "Speichern fehlgeschlagen. Bitte erneut versuchen."
 }

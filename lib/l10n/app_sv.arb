@@ -408,5 +408,11 @@
   "afSettingTitle": "Autofyll",
   "afSettingHint": "När det är på visas förslaget ”MÜHÜR” när du trycker på ett inloggningsfält i appar och webbläsaren. Tryck på det, lås upp valvet och välj posten; användarnamn och lösenord fylls i.\n\nI Chrome slår du även på: Chrome → Inställningar → Autofylltjänster → ”Autofyll med en annan tjänst”.",
   "proFeatAutofill": "Autofyll",
-  "proFeatAutofillDesc": "Inloggning med ett tryck i appar och webbläsaren"
+  "proFeatAutofillDesc": "Inloggning med ett tryck i appar och webbläsaren",
+  "afSaveTitle": "Spara i MÜHÜR",
+  "afSaveUpdate": "Det här kontot är redan sparat: {title}. Ersätta det sparade lösenordet med det nya?",
+  "afSaveUpdateBtn": "Uppdatera lösenord",
+  "afSaveOrNew": "Eller lägg till som ny post:",
+  "afSaveSame": "De här uppgifterna är redan sparade: {title}.",
+  "afSaveFailed": "Det gick inte att spara. Försök igen."
 }

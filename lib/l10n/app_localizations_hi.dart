@@ -1424,4 +1424,26 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get proFeatAutofillDesc => 'ऐप्स और ब्राउज़र में एक टैप में लॉगिन';
+
+  @override
+  String get afSaveTitle => 'MÜHÜR में सहेजें';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'यह खाता पहले से सहेजा है: $title। क्या सहेजा गया पासवर्ड नए से अपडेट करें?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'पासवर्ड अपडेट करें';
+
+  @override
+  String get afSaveOrNew => 'या नई एंट्री के रूप में जोड़ें:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'यह जानकारी पहले से सहेजी है: $title।';
+  }
+
+  @override
+  String get afSaveFailed => 'सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।';
 }

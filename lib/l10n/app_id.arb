@@ -408,5 +408,11 @@
   "afSettingTitle": "Isi otomatis",
   "afSettingHint": "Jika aktif, saran “MÜHÜR” muncul saat Anda mengetuk kolom masuk di aplikasi dan browser. Ketuk, buka brankas, lalu pilih entri; nama pengguna dan sandi akan terisi.\n\nDi Chrome aktifkan juga: Chrome → Setelan → Layanan isi otomatis → “Isi otomatis menggunakan layanan lain”.",
   "proFeatAutofill": "Isi otomatis",
-  "proFeatAutofillDesc": "Masuk sekali ketuk di aplikasi dan browser"
+  "proFeatAutofillDesc": "Masuk sekali ketuk di aplikasi dan browser",
+  "afSaveTitle": "Simpan ke MÜHÜR",
+  "afSaveUpdate": "Akun ini sudah tersimpan: {title}. Perbarui sandi tersimpan dengan yang baru?",
+  "afSaveUpdateBtn": "Perbarui sandi",
+  "afSaveOrNew": "Atau tambahkan sebagai entri baru:",
+  "afSaveSame": "Data ini sudah tersimpan: {title}.",
+  "afSaveFailed": "Gagal menyimpan. Silakan coba lagi."
 }

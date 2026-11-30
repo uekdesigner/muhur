@@ -408,5 +408,11 @@
   "afSettingTitle": "Otomatik doldurma",
   "afSettingHint": "Açınca uygulamalarda ve tarayıcıda giriş alanına dokunduğunuzda “MÜHÜR” önerisi çıkar. Dokunun, kasanızı açın ve kaydı seçin; kullanıcı adı ve şifre yerine yazılır.\n\nChrome'da ayrıca: Chrome → Ayarlar → Otomatik doldurma hizmetleri → “Başka bir hizmet kullanarak otomatik doldur” seçeneğini açın.",
   "proFeatAutofill": "Otomatik doldurma",
-  "proFeatAutofillDesc": "Uygulamalarda ve tarayıcıda tek dokunuşla giriş"
+  "proFeatAutofillDesc": "Uygulamalarda ve tarayıcıda tek dokunuşla giriş",
+  "afSaveTitle": "MÜHÜR'e kaydet",
+  "afSaveUpdate": "Bu hesap zaten kayıtlı: {title}. Kayıtlı şifre yenisiyle güncellensin mi?",
+  "afSaveUpdateBtn": "Şifreyi güncelle",
+  "afSaveOrNew": "Ya da yeni kayıt olarak ekleyin:",
+  "afSaveSame": "Bu bilgiler zaten kayıtlı: {title}.",
+  "afSaveFailed": "Kaydedilemedi. Lütfen tekrar deneyin."
 }

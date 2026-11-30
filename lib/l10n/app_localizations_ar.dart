@@ -1441,4 +1441,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get proFeatAutofillDesc => 'تسجيل الدخول بلمسة في التطبيقات والمتصفح';
+
+  @override
+  String get afSaveTitle => 'احفظ في MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'هذا الحساب محفوظ بالفعل: $title. هل تريد تحديث كلمة المرور المحفوظة بالجديدة؟';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'تحديث كلمة المرور';
+
+  @override
+  String get afSaveOrNew => 'أو أضفه كسجل جديد:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'هذه البيانات محفوظة بالفعل: $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'تعذّر الحفظ. يُرجى المحاولة مرة أخرى.';
 }

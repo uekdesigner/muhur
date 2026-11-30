@@ -1436,4 +1436,26 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get proFeatAutofillDesc =>
       'Connexion en un geste dans les applis et le navigateur';
+
+  @override
+  String get afSaveTitle => 'Enregistrer dans MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'Ce compte est déjà enregistré : $title. Remplacer le mot de passe enregistré par le nouveau ?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Mettre à jour le mot de passe';
+
+  @override
+  String get afSaveOrNew => 'Ou ajoutez-le comme nouvelle entrée :';
+
+  @override
+  String afSaveSame(String title) {
+    return 'Ces informations sont déjà enregistrées : $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'Échec de l\'enregistrement. Réessayez.';
 }

@@ -1438,4 +1438,27 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get proFeatAutofillDesc =>
       'Anmeldung mit einem Tipp in Apps und im Browser';
+
+  @override
+  String get afSaveTitle => 'In MÜHÜR speichern';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'Dieses Konto ist bereits gespeichert: $title. Gespeichertes Passwort durch das neue ersetzen?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Passwort aktualisieren';
+
+  @override
+  String get afSaveOrNew => 'Oder als neuen Eintrag hinzufügen:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'Diese Daten sind bereits gespeichert: $title.';
+  }
+
+  @override
+  String get afSaveFailed =>
+      'Speichern fehlgeschlagen. Bitte erneut versuchen.';
 }

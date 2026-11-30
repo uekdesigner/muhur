@@ -1432,4 +1432,26 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get proFeatAutofillDesc => 'Inloggen met één tik in apps en browser';
+
+  @override
+  String get afSaveTitle => 'Opslaan in MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'Dit account is al opgeslagen: $title. Opgeslagen wachtwoord vervangen door het nieuwe?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Wachtwoord bijwerken';
+
+  @override
+  String get afSaveOrNew => 'Of voeg het toe als nieuw item:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'Deze gegevens zijn al opgeslagen: $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'Opslaan mislukt. Probeer het opnieuw.';
 }

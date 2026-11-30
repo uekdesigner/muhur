@@ -459,5 +459,13 @@
   "afSettingTitle": "Autofill",
   "afSettingHint": "When on, a “MÜHÜR” suggestion appears when you tap a sign-in field in apps and the browser. Tap it, unlock your vault and pick the entry; the username and password are filled in.\n\nIn Chrome also turn on: Chrome → Settings → Autofill services → “Autofill using another service”.",
   "proFeatAutofill": "Autofill",
-  "proFeatAutofillDesc": "One-tap sign-in in apps and the browser"
+  "proFeatAutofillDesc": "One-tap sign-in in apps and the browser",
+  "afSaveTitle": "Save to MÜHÜR",
+  "afSaveUpdate": "This account is already saved: {title}. Update the saved password with the new one?",
+  "@afSaveUpdate": { "placeholders": { "title": { "type": "String" } } },
+  "afSaveUpdateBtn": "Update password",
+  "afSaveOrNew": "Or add it as a new entry:",
+  "afSaveSame": "These details are already saved: {title}.",
+  "@afSaveSame": { "placeholders": { "title": { "type": "String" } } },
+  "afSaveFailed": "Couldn't save. Please try again."
 }

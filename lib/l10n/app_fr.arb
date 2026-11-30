@@ -408,5 +408,11 @@
   "afSettingTitle": "Remplissage automatique",
   "afSettingHint": "Une fois activé, la suggestion « MÜHÜR » apparaît lorsque vous touchez un champ de connexion dans une appli ou le navigateur. Touchez-la, déverrouillez le coffre et choisissez l'entrée : l'identifiant et le mot de passe sont remplis.\n\nDans Chrome, activez aussi : Chrome → Paramètres → Services de saisie automatique → « Saisie automatique avec un autre service ».",
   "proFeatAutofill": "Remplissage automatique",
-  "proFeatAutofillDesc": "Connexion en un geste dans les applis et le navigateur"
+  "proFeatAutofillDesc": "Connexion en un geste dans les applis et le navigateur",
+  "afSaveTitle": "Enregistrer dans MÜHÜR",
+  "afSaveUpdate": "Ce compte est déjà enregistré : {title}. Remplacer le mot de passe enregistré par le nouveau ?",
+  "afSaveUpdateBtn": "Mettre à jour le mot de passe",
+  "afSaveOrNew": "Ou ajoutez-le comme nouvelle entrée :",
+  "afSaveSame": "Ces informations sont déjà enregistrées : {title}.",
+  "afSaveFailed": "Échec de l'enregistrement. Réessayez."
 }

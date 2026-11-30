@@ -1430,4 +1430,26 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get proFeatAutofillDesc =>
       'Inloggning med ett tryck i appar och webbläsaren';
+
+  @override
+  String get afSaveTitle => 'Spara i MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'Det här kontot är redan sparat: $title. Ersätta det sparade lösenordet med det nya?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Uppdatera lösenord';
+
+  @override
+  String get afSaveOrNew => 'Eller lägg till som ny post:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'De här uppgifterna är redan sparade: $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'Det gick inte att spara. Försök igen.';
 }

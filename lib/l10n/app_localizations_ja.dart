@@ -1365,4 +1365,26 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get proFeatAutofillDesc => 'アプリとブラウザでワンタップログイン';
+
+  @override
+  String get afSaveTitle => 'MÜHÜR に保存';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'このアカウントは保存済みです：$title。保存されたパスワードを新しいものに更新しますか？';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'パスワードを更新';
+
+  @override
+  String get afSaveOrNew => 'または新しい項目として追加：';
+
+  @override
+  String afSaveSame(String title) {
+    return 'この情報は保存済みです：$title。';
+  }
+
+  @override
+  String get afSaveFailed => '保存できませんでした。もう一度お試しください。';
 }

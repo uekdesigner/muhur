@@ -1434,4 +1434,26 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get proFeatAutofillDesc => 'Login com um toque em apps e no navegador';
+
+  @override
+  String get afSaveTitle => 'Salvar no MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'Esta conta já está salva: $title. Atualizar a senha salva com a nova?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Atualizar senha';
+
+  @override
+  String get afSaveOrNew => 'Ou adicione como novo registro:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'Estes dados já estão salvos: $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'Não foi possível salvar. Tente novamente.';
 }

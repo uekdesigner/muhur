@@ -1417,4 +1417,26 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get proFeatAutofillDesc =>
       'Masuk sekali ketuk di aplikasi dan browser';
+
+  @override
+  String get afSaveTitle => 'Simpan ke MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'Akun ini sudah tersimpan: $title. Perbarui sandi tersimpan dengan yang baru?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Perbarui sandi';
+
+  @override
+  String get afSaveOrNew => 'Atau tambahkan sebagai entri baru:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'Data ini sudah tersimpan: $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'Gagal menyimpan. Silakan coba lagi.';
 }

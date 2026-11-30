@@ -42,4 +42,10 @@ void main() {
     final onlyPin = [FieldData(key: 'cardPin', label: 'PIN', value: '1234', type: 'password')];
     expect(loginOf(onlyPin).password, isNull);
   });
+
+  test('paket markası', () {
+    expect(brandOfPackage('com.akbank.android.apps'), 'akbank');
+    expect(brandOfPackage('com.instagram.android'), 'instagram');
+    expect(brandOfPackage(null), isNull);
+  });
 }

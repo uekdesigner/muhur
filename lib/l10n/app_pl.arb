@@ -408,5 +408,11 @@
   "afSettingTitle": "Autouzupełnianie",
   "afSettingHint": "Po włączeniu, gdy dotkniesz pola logowania w aplikacji lub przeglądarce, pojawi się podpowiedź „MÜHÜR”. Dotknij jej, odblokuj sejf i wybierz wpis; nazwa użytkownika i hasło zostaną wpisane.\n\nW Chrome włącz też: Chrome → Ustawienia → Usługi autouzupełniania → „Autouzupełnianie przy użyciu innej usługi”.",
   "proFeatAutofill": "Autouzupełnianie",
-  "proFeatAutofillDesc": "Logowanie jednym dotknięciem w aplikacjach i przeglądarce"
+  "proFeatAutofillDesc": "Logowanie jednym dotknięciem w aplikacjach i przeglądarce",
+  "afSaveTitle": "Zapisz w MÜHÜR",
+  "afSaveUpdate": "To konto jest już zapisane: {title}. Zastąpić zapisane hasło nowym?",
+  "afSaveUpdateBtn": "Zaktualizuj hasło",
+  "afSaveOrNew": "Lub dodaj jako nowy wpis:",
+  "afSaveSame": "Te dane są już zapisane: {title}.",
+  "afSaveFailed": "Nie udało się zapisać. Spróbuj ponownie."
 }

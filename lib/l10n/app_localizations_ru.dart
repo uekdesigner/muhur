@@ -1448,4 +1448,26 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get proFeatAutofillDesc =>
       'Вход одним касанием в приложениях и браузере';
+
+  @override
+  String get afSaveTitle => 'Сохранить в MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'Этот аккаунт уже сохранён: $title. Заменить сохранённый пароль новым?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Обновить пароль';
+
+  @override
+  String get afSaveOrNew => 'Или добавьте как новую запись:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'Эти данные уже сохранены: $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
 }

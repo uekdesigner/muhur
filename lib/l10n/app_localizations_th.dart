@@ -1404,4 +1404,26 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get proFeatAutofillDesc =>
       'เข้าสู่ระบบด้วยการแตะครั้งเดียวในแอปและเบราว์เซอร์';
+
+  @override
+  String get afSaveTitle => 'บันทึกลง MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'บัญชีนี้บันทึกไว้แล้ว: $title ต้องการอัปเดตรหัสผ่านที่บันทึกไว้เป็นรหัสใหม่หรือไม่';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'อัปเดตรหัสผ่าน';
+
+  @override
+  String get afSaveOrNew => 'หรือเพิ่มเป็นรายการใหม่:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'ข้อมูลนี้บันทึกไว้แล้ว: $title';
+  }
+
+  @override
+  String get afSaveFailed => 'บันทึกไม่สำเร็จ โปรดลองอีกครั้ง';
 }

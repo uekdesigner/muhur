@@ -1414,4 +1414,26 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get proFeatAutofillDesc =>
       'Đăng nhập một chạm trong ứng dụng và trình duyệt';
+
+  @override
+  String get afSaveTitle => 'Lưu vào MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'Tài khoản này đã được lưu: $title. Cập nhật mật khẩu đã lưu bằng mật khẩu mới?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Cập nhật mật khẩu';
+
+  @override
+  String get afSaveOrNew => 'Hoặc thêm thành mục mới:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'Thông tin này đã được lưu: $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'Không lưu được. Vui lòng thử lại.';
 }

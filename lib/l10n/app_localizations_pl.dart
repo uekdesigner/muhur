@@ -1444,4 +1444,26 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get proFeatAutofillDesc =>
       'Logowanie jednym dotknięciem w aplikacjach i przeglądarce';
+
+  @override
+  String get afSaveTitle => 'Zapisz w MÜHÜR';
+
+  @override
+  String afSaveUpdate(String title) {
+    return 'To konto jest już zapisane: $title. Zastąpić zapisane hasło nowym?';
+  }
+
+  @override
+  String get afSaveUpdateBtn => 'Zaktualizuj hasło';
+
+  @override
+  String get afSaveOrNew => 'Lub dodaj jako nowy wpis:';
+
+  @override
+  String afSaveSame(String title) {
+    return 'Te dane są już zapisane: $title.';
+  }
+
+  @override
+  String get afSaveFailed => 'Nie udało się zapisać. Spróbuj ponownie.';
 }

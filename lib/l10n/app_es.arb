@@ -408,5 +408,11 @@
   "afSettingTitle": "Autocompletar",
   "afSettingHint": "Al activarlo, aparece la sugerencia «MÜHÜR» al tocar un campo de inicio de sesión en apps y en el navegador. Tócala, desbloquea la bóveda y elige la entrada; se rellenan el usuario y la contraseña.\n\nEn Chrome activa también: Chrome → Configuración → Servicios de autocompletar → «Autocompletar con otro servicio».",
   "proFeatAutofill": "Autocompletar",
-  "proFeatAutofillDesc": "Inicio de sesión con un toque en apps y navegador"
+  "proFeatAutofillDesc": "Inicio de sesión con un toque en apps y navegador",
+  "afSaveTitle": "Guardar en MÜHÜR",
+  "afSaveUpdate": "Esta cuenta ya está guardada: {title}. ¿Actualizar la contraseña guardada con la nueva?",
+  "afSaveUpdateBtn": "Actualizar contraseña",
+  "afSaveOrNew": "O añádela como entrada nueva:",
+  "afSaveSame": "Estos datos ya están guardados: {title}.",
+  "afSaveFailed": "No se pudo guardar. Inténtalo de nuevo."
 }

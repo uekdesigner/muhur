@@ -2583,6 +2583,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One-tap sign-in in apps and the browser'**
   String get proFeatAutofillDesc;
+
+  /// No description provided for @afSaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to MÜHÜR'**
+  String get afSaveTitle;
+
+  /// No description provided for @afSaveUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is already saved: {title}. Update the saved password with the new one?'**
+  String afSaveUpdate(String title);
+
+  /// No description provided for @afSaveUpdateBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Update password'**
+  String get afSaveUpdateBtn;
+
+  /// No description provided for @afSaveOrNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Or add it as a new entry:'**
+  String get afSaveOrNew;
+
+  /// No description provided for @afSaveSame.
+  ///
+  /// In en, this message translates to:
+  /// **'These details are already saved: {title}.'**
+  String afSaveSame(String title);
+
+  /// No description provided for @afSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Please try again.'**
+  String get afSaveFailed;
 }
 
 class _AppLocalizationsDelegate
