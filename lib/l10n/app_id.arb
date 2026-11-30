@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "Perbarui sandi",
   "afSaveOrNew": "Atau tambahkan sebagai entri baru:",
   "afSaveSame": "Data ini sudah tersimpan: {title}.",
-  "afSaveFailed": "Gagal menyimpan. Silakan coba lagi."
+  "afSaveFailed": "Gagal menyimpan. Silakan coba lagi.",
+  "afTotpCopied": "Kode 2FA disalin ke papan klip"
 }

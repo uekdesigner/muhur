@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "Aggiorna password",
   "afSaveOrNew": "Oppure aggiungilo come nuova voce:",
   "afSaveSame": "Questi dati sono già salvati: {title}.",
-  "afSaveFailed": "Salvataggio non riuscito. Riprova."
+  "afSaveFailed": "Salvataggio non riuscito. Riprova.",
+  "afTotpCopied": "Codice 2FA copiato negli appunti"
 }

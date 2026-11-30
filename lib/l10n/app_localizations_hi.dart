@@ -1446,4 +1446,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get afTotpCopied => '2FA कोड क्लिपबोर्ड पर कॉपी हुआ';
 }

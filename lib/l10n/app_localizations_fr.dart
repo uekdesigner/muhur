@@ -1458,4 +1458,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'Échec de l\'enregistrement. Réessayez.';
+
+  @override
+  String get afTotpCopied => 'Code 2FA copié dans le presse-papiers';
 }

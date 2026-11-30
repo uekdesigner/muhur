@@ -467,5 +467,6 @@
   "afSaveOrNew": "Or add it as a new entry:",
   "afSaveSame": "These details are already saved: {title}.",
   "@afSaveSame": { "placeholders": { "title": { "type": "String" } } },
-  "afSaveFailed": "Couldn't save. Please try again."
+  "afSaveFailed": "Couldn't save. Please try again.",
+  "afTotpCopied": "2FA code copied to clipboard"
 }

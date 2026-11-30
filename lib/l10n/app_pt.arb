@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "Atualizar senha",
   "afSaveOrNew": "Ou adicione como novo registro:",
   "afSaveSame": "Estes dados já estão salvos: {title}.",
-  "afSaveFailed": "Não foi possível salvar. Tente novamente."
+  "afSaveFailed": "Não foi possível salvar. Tente novamente.",
+  "afTotpCopied": "Código 2FA copiado para a área de transferência"
 }

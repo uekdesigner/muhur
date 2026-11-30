@@ -1461,4 +1461,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get afSaveFailed =>
       'Speichern fehlgeschlagen. Bitte erneut versuchen.';
+
+  @override
+  String get afTotpCopied => '2FA-Code in die Zwischenablage kopiert';
 }

@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "パスワードを更新",
   "afSaveOrNew": "または新しい項目として追加：",
   "afSaveSame": "この情報は保存済みです：{title}。",
-  "afSaveFailed": "保存できませんでした。もう一度お試しください。"
+  "afSaveFailed": "保存できませんでした。もう一度お試しください。",
+  "afTotpCopied": "2FA コードをクリップボードにコピーしました"
 }

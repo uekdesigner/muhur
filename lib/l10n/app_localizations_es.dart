@@ -1458,4 +1458,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'No se pudo guardar. Inténtalo de nuevo.';
+
+  @override
+  String get afTotpCopied => 'Código 2FA copiado al portapapeles';
 }

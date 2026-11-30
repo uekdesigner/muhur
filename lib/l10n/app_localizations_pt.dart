@@ -1456,4 +1456,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'Não foi possível salvar. Tente novamente.';
+
+  @override
+  String get afTotpCopied => 'Código 2FA copiado para a área de transferência';
 }

@@ -1466,4 +1466,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'Nie udało się zapisać. Spróbuj ponownie.';
+
+  @override
+  String get afTotpCopied => 'Kod 2FA skopiowany do schowka';
 }

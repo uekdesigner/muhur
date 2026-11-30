@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "Şifreyi güncelle",
   "afSaveOrNew": "Ya da yeni kayıt olarak ekleyin:",
   "afSaveSame": "Bu bilgiler zaten kayıtlı: {title}.",
-  "afSaveFailed": "Kaydedilemedi. Lütfen tekrar deneyin."
+  "afSaveFailed": "Kaydedilemedi. Lütfen tekrar deneyin.",
+  "afTotpCopied": "2FA kodu panoya kopyalandı"
 }

@@ -359,7 +359,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final on = v
         ? await AutofillSettings.enable()
         : await AutofillSettings.disable();
-    if (mounted) setState(() => _afEnabled = on);
+    if (!mounted) return;
+    setState(() => _afEnabled = on);
+    // Açıldıysa: nasıl kullanılacağı ve Chrome ayarı.
+    if (v && on) {
+      await showDialog<void>(
+        context: context,
+        builder: (c) => ScrollDialog(
+          title: Text(t.afSettingTitle),
+          content: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
+            child: Text(t.afSettingHint, style: const TextStyle(height: 1.45)),
+          ),
+          actions: [
+            RoundIconButton(
+              icon: Icons.check,
+              tooltip: t.close,
+              onPressed: () => Navigator.pop(c),
+            ),
+          ],
+        ),
+      );
+    }
   }
 
   Widget _screenshotRow(AppLocalizations t) {

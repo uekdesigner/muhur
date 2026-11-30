@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "Cập nhật mật khẩu",
   "afSaveOrNew": "Hoặc thêm thành mục mới:",
   "afSaveSame": "Thông tin này đã được lưu: {title}.",
-  "afSaveFailed": "Không lưu được. Vui lòng thử lại."
+  "afSaveFailed": "Không lưu được. Vui lòng thử lại.",
+  "afTotpCopied": "Đã sao chép mã 2FA vào bảng nhớ tạm"
 }

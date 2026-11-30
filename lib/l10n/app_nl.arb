@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "Wachtwoord bijwerken",
   "afSaveOrNew": "Of voeg het toe als nieuw item:",
   "afSaveSame": "Deze gegevens zijn al opgeslagen: {title}.",
-  "afSaveFailed": "Opslaan mislukt. Probeer het opnieuw."
+  "afSaveFailed": "Opslaan mislukt. Probeer het opnieuw.",
+  "afTotpCopied": "2FA-code gekopieerd naar klembord"
 }

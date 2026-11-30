@@ -1452,4 +1452,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'Couldn\'t save. Please try again.';
+
+  @override
+  String get afTotpCopied => '2FA code copied to clipboard';
 }

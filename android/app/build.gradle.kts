@@ -67,3 +67,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Android 11+: otomatik doldurma önerisinin klavyenin üstünde görünmesi.
+    implementation("androidx.autofill:autofill:1.1.0")
+}

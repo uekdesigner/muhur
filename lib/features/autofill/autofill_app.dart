@@ -3,9 +3,11 @@ import 'package:flutter/services.dart';
 
 import '../../core/constants/app_theme.dart';
 import '../../core/crypto/crypto_service.dart';
+import '../../core/crypto/totp.dart';
 import '../../core/entitlements/entitlements.dart';
 import '../../core/storage/app_settings.dart';
 import '../../core/storage/database_manager.dart';
+import '../../core/utils/clipboard_service.dart';
 import '../../core/widgets/muhur_widgets.dart';
 import '../../core/widgets/panel_style.dart';
 import '../../core/widgets/tablet_frame.dart';
@@ -22,6 +24,19 @@ import 'autofill_match.dart';
 const _channel = MethodChannel('com.muhur.app/autofill');
 
 Future<void> _cancel() => _channel.invokeMethod('cancel');
+
+/// Kayıtta 2FA anahtarı varsa o anki kod.
+Future<String?> _totpNow(List<FieldData> fields) async {
+  for (final f in fields) {
+    if (f.type != 'totp' || f.value.trim().isEmpty) continue;
+    final totp = Totp.parse(f.value);
+    if (totp == null) continue;
+    final counter =
+        DateTime.now().millisecondsSinceEpoch ~/ 1000 ~/ totp.period;
+    return totp.codeAt(counter);
+  }
+  return null;
+}
 
 /// Otomatik doldurma ekranı. Ayrı bir Android sürecinde, `autofillMain`
 /// girişiyle açılır: kasa kilidi → kayıt seçimi → değerler Android'e verilir.
@@ -245,7 +260,8 @@ class _PickerState extends State<_Picker> {
     if (_busy || id == null) return;
     final t = AppLocalizations.of(context)!;
     setState(() => _busy = true);
-    final login = loginOf(await _repo.fields(id));
+    final fields = await _repo.fields(id);
+    final login = loginOf(fields);
     if (login.username == null && login.password == null) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -253,11 +269,19 @@ class _PickerState extends State<_Picker> {
       return;
     }
     await AutofillLinks.remember(_target, id);
+    // 2FA anahtarı varsa o anki kod panoya kopyalanır (süre dolunca silinir).
+    String? toast;
+    final code = await _totpNow(fields);
+    if (code != null) {
+      await ClipboardService.instance.copy(code);
+      toast = t.afTotpCopied;
+    }
     // Değerler alındı; kasa hemen kilitlenir, sonra Android'e verilir.
     await widget.auth.lock();
     await _channel.invokeMethod('fill', {
       'username': login.username,
       'password': login.password,
+      'toast': toast,
     });
   }
 

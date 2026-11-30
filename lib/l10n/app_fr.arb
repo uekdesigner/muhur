@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "Mettre à jour le mot de passe",
   "afSaveOrNew": "Ou ajoutez-le comme nouvelle entrée :",
   "afSaveSame": "Ces informations sont déjà enregistrées : {title}.",
-  "afSaveFailed": "Échec de l'enregistrement. Réessayez."
+  "afSaveFailed": "Échec de l'enregistrement. Réessayez.",
+  "afTotpCopied": "Code 2FA copié dans le presse-papiers"
 }

@@ -1454,4 +1454,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'Opslaan mislukt. Probeer het opnieuw.';
+
+  @override
+  String get afTotpCopied => '2FA-code gekopieerd naar klembord';
 }

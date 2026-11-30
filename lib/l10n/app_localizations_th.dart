@@ -1426,4 +1426,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'บันทึกไม่สำเร็จ โปรดลองอีกครั้ง';
+
+  @override
+  String get afTotpCopied => 'คัดลอกรหัส 2FA ไปยังคลิปบอร์ดแล้ว';
 }

@@ -1463,4 +1463,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'تعذّر الحفظ. يُرجى المحاولة مرة أخرى.';
+
+  @override
+  String get afTotpCopied => 'تم نسخ رمز 2FA إلى الحافظة';
 }

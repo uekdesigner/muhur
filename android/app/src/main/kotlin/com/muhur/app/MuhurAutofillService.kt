@@ -3,6 +3,7 @@ package com.muhur.app
 import android.app.PendingIntent
 import android.app.assist.AssistStructure
 import android.content.Intent
+import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.CancellationSignal
 import android.service.autofill.AutofillService
@@ -10,6 +11,7 @@ import android.service.autofill.Dataset
 import android.service.autofill.FillCallback
 import android.service.autofill.FillRequest
 import android.service.autofill.FillResponse
+import android.service.autofill.InlinePresentation
 import android.service.autofill.SaveCallback
 import android.service.autofill.SaveInfo
 import android.service.autofill.SaveRequest
@@ -18,6 +20,8 @@ import android.view.View
 import android.view.autofill.AutofillId
 import android.widget.RemoteViews
 import androidx.annotation.RequiresApi
+import androidx.autofill.inline.UiVersions
+import androidx.autofill.inline.v1.InlineSuggestionUi
 
 /**
  * MÜHÜR'ün Android otomatik doldurma hizmeti.
@@ -69,6 +73,8 @@ class MuhurAutofillService : AutofillService() {
             // Değerler kilit açılınca gelir; şimdilik yalnızca hangi alanlar.
             for (id in p.userIds + p.passIds) setValue(id, null)
             setAuthentication(sender)
+            // Android 11+: öneri klavyenin üstündeki şeritte de görünür.
+            if (Build.VERSION.SDK_INT >= 30) inlineOf(request)?.let { setInlinePresentation(it) }
         }.build()
 
         val response = FillResponse.Builder().addDataset(dataset)
@@ -116,6 +122,25 @@ class MuhurAutofillService : AutofillService() {
             startActivity(intent)
             callback.onSuccess()
         }
+    }
+
+    /** Android 11+: klavyenin üstündeki öneri şeridi için "MÜHÜR" çipi. */
+    @RequiresApi(Build.VERSION_CODES.R)
+    private fun inlineOf(request: FillRequest): InlinePresentation? {
+        val spec = request.inlineSuggestionsRequest?.inlinePresentationSpecs?.firstOrNull()
+            ?: return null
+        if (!UiVersions.getVersions(spec.style).contains(UiVersions.INLINE_UI_VERSION_1)) {
+            return null
+        }
+        val attribution = PendingIntent.getActivity(
+            this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
+        )
+        val slice = InlineSuggestionUi.newContentBuilder(attribution)
+            .setTitle("MÜHÜR")
+            .setStartIcon(Icon.createWithResource(this, R.mipmap.ic_launcher))
+            .build()
+            .slice
+        return InlinePresentation(slice, spec, false)
     }
 
     private fun mutableFlags(): Int = PendingIntent.FLAG_CANCEL_CURRENT or

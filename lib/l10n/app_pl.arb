@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "Zaktualizuj hasło",
   "afSaveOrNew": "Lub dodaj jako nowy wpis:",
   "afSaveSame": "Te dane są już zapisane: {title}.",
-  "afSaveFailed": "Nie udało się zapisać. Spróbuj ponownie."
+  "afSaveFailed": "Nie udało się zapisać. Spróbuj ponownie.",
+  "afTotpCopied": "Kod 2FA skopiowany do schowka"
 }

@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "Uppdatera lösenord",
   "afSaveOrNew": "Eller lägg till som ny post:",
   "afSaveSame": "De här uppgifterna är redan sparade: {title}.",
-  "afSaveFailed": "Det gick inte att spara. Försök igen."
+  "afSaveFailed": "Det gick inte att spara. Försök igen.",
+  "afTotpCopied": "2FA-kod kopierad till urklipp"
 }

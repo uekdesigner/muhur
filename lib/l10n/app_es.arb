@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "Actualizar contraseña",
   "afSaveOrNew": "O añádela como entrada nueva:",
   "afSaveSame": "Estos datos ya están guardados: {title}.",
-  "afSaveFailed": "No se pudo guardar. Inténtalo de nuevo."
+  "afSaveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+  "afTotpCopied": "Código 2FA copiado al portapapeles"
 }

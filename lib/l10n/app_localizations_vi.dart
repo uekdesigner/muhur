@@ -1436,4 +1436,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'Không lưu được. Vui lòng thử lại.';
+
+  @override
+  String get afTotpCopied => 'Đã sao chép mã 2FA vào bảng nhớ tạm';
 }

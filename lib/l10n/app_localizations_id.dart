@@ -1439,4 +1439,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'Gagal menyimpan. Silakan coba lagi.';
+
+  @override
+  String get afTotpCopied => 'Kode 2FA disalin ke papan klip';
 }

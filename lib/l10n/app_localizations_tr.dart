@@ -1438,4 +1438,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'Kaydedilemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get afTotpCopied => '2FA kodu panoya kopyalandı';
 }

@@ -2619,6 +2619,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t save. Please try again.'**
   String get afSaveFailed;
+
+  /// No description provided for @afTotpCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'2FA code copied to clipboard'**
+  String get afTotpCopied;
 }
 
 class _AppLocalizationsDelegate

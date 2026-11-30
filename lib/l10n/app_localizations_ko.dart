@@ -1393,4 +1393,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get afSaveFailed => '저장하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get afTotpCopied => '2FA 코드가 클립보드에 복사되었습니다';
 }

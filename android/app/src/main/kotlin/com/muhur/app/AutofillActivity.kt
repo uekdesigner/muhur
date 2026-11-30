@@ -62,7 +62,11 @@ class AutofillActivity : MainActivity() {
                     }
                     "fill" -> {
                         result.success(null)
-                        fill(call.argument<String>("username"), call.argument<String>("password"))
+                        fill(
+                            call.argument<String>("username"),
+                            call.argument<String>("password"),
+                            call.argument<String>("toast"),
+                        )
                     }
                     "cancel" -> {
                         result.success(null)
@@ -84,7 +88,7 @@ class AutofillActivity : MainActivity() {
     }
 
     @Suppress("DEPRECATION")
-    private fun fill(username: String?, password: String?) {
+    private fun fill(username: String?, password: String?, toast: String?) {
         val ds = Dataset.Builder(RemoteViews(packageName, R.layout.autofill_item))
         var any = false
         if (!username.isNullOrEmpty()) {
@@ -104,6 +108,12 @@ class AutofillActivity : MainActivity() {
                 Activity.RESULT_OK,
                 Intent().putExtra(AutofillManager.EXTRA_AUTHENTICATION_RESULT, ds.build())
             )
+            // Ör. "2FA kodu panoya kopyalandı".
+            if (!toast.isNullOrEmpty()) {
+                android.widget.Toast.makeText(
+                    applicationContext, toast, android.widget.Toast.LENGTH_LONG
+                ).show()
+            }
         } else {
             setResult(Activity.RESULT_CANCELED)
         }

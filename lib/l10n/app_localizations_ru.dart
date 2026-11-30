@@ -1470,4 +1470,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
+
+  @override
+  String get afTotpCopied => 'Код 2FA скопирован в буфер обмена';
 }

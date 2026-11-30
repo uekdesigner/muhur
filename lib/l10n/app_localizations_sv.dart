@@ -1452,4 +1452,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get afSaveFailed => 'Det gick inte att spara. Försök igen.';
+
+  @override
+  String get afTotpCopied => '2FA-kod kopierad till urklipp';
 }

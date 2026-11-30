@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "비밀번호 업데이트",
   "afSaveOrNew": "또는 새 항목으로 추가:",
   "afSaveSame": "이 정보는 이미 저장되어 있습니다: {title}.",
-  "afSaveFailed": "저장하지 못했습니다. 다시 시도하세요."
+  "afSaveFailed": "저장하지 못했습니다. 다시 시도하세요.",
+  "afTotpCopied": "2FA 코드가 클립보드에 복사되었습니다"
 }

@@ -414,5 +414,6 @@
   "afSaveUpdateBtn": "Passwort aktualisieren",
   "afSaveOrNew": "Oder als neuen Eintrag hinzufügen:",
   "afSaveSame": "Diese Daten sind bereits gespeichert: {title}.",
-  "afSaveFailed": "Speichern fehlgeschlagen. Bitte erneut versuchen."
+  "afSaveFailed": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+  "afTotpCopied": "2FA-Code in die Zwischenablage kopiert"
 }
