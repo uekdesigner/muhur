@@ -415,5 +415,6 @@
   "afSaveOrNew": "Of voeg het toe als nieuw item:",
   "afSaveSame": "Deze gegevens zijn al opgeslagen: {title}.",
   "afSaveFailed": "Opslaan mislukt. Probeer het opnieuw.",
-  "afTotpCopied": "2FA-code gekopieerd naar klembord"
+  "afTotpCopied": "2FA-code gekopieerd naar klembord",
+  "rn110": "• Automatisch invullen (Pro): vul inloggegevens in apps en de browser in met één tik. Aanzetten: Instellingen → Beveiliging → Automatisch invullen.\n• Log je in op een account dat niet in MÜHÜR staat, dan wordt gevraagd ‘Opslaan in MÜHÜR?’; is het wachtwoord gewijzigd, dan werk je het item met één tik bij.\n• Heeft het item een 2FA-sleutel, dan wordt de code bij het invullen naar het klembord gekopieerd.\n• Eenvoudiger venster voor cadeaucodes."
 }

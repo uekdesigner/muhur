@@ -415,5 +415,6 @@
   "afSaveOrNew": "Ou adicione como novo registro:",
   "afSaveSame": "Estes dados já estão salvos: {title}.",
   "afSaveFailed": "Não foi possível salvar. Tente novamente.",
-  "afTotpCopied": "Código 2FA copiado para a área de transferência"
+  "afTotpCopied": "Código 2FA copiado para a área de transferência",
+  "rn110": "• Preenchimento automático (Pro): preencha seus dados de login em apps e no navegador com um toque. Para ativar: Configurações → Segurança → Preenchimento automático.\n• Ao entrar em uma conta que não está no MÜHÜR, aparece “Salvar no MÜHÜR?”; se a senha mudou, o registro é atualizado com um toque.\n• Se o registro tiver uma chave 2FA, o código é copiado para a área de transferência ao preencher.\n• Janela de códigos de presente mais simples."
 }

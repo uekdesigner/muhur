@@ -415,5 +415,6 @@
   "afSaveOrNew": "Eller lägg till som ny post:",
   "afSaveSame": "De här uppgifterna är redan sparade: {title}.",
   "afSaveFailed": "Det gick inte att spara. Försök igen.",
-  "afTotpCopied": "2FA-kod kopierad till urklipp"
+  "afTotpCopied": "2FA-kod kopierad till urklipp",
+  "rn110": "• Autofyll (Pro): fyll i inloggningsuppgifter i appar och webbläsaren med ett tryck. Slå på: Inställningar → Säkerhet → Autofyll.\n• När du loggar in på ett konto som inte finns i MÜHÜR får du frågan ”Spara i MÜHÜR?”; har lösenordet ändrats uppdateras posten med ett tryck.\n• Om posten har en 2FA-nyckel kopieras koden till urklipp vid ifyllning.\n• Enklare fönster för presentkoder."
 }

@@ -415,5 +415,6 @@
   "afSaveOrNew": "Lub dodaj jako nowy wpis:",
   "afSaveSame": "Te dane są już zapisane: {title}.",
   "afSaveFailed": "Nie udało się zapisać. Spróbuj ponownie.",
-  "afTotpCopied": "Kod 2FA skopiowany do schowka"
+  "afTotpCopied": "Kod 2FA skopiowany do schowka",
+  "rn110": "• Autouzupełnianie (Pro): wypełniaj dane logowania w aplikacjach i przeglądarce jednym dotknięciem. Włączanie: Ustawienia → Bezpieczeństwo → Autouzupełnianie.\n• Gdy logujesz się na konto, którego nie ma w MÜHÜR, pojawia się pytanie „Zapisać w MÜHÜR?”; jeśli hasło się zmieniło, wpis zaktualizujesz jednym dotknięciem.\n• Jeśli wpis ma klucz 2FA, kod jest kopiowany do schowka podczas wypełniania.\n• Prostsze okno kodów prezentowych."
 }
