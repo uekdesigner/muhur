@@ -1453,4 +1453,138 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get rn110 =>
       '• ऑटोफ़िल (Pro): ऐप्स और ब्राउज़र में लॉगिन जानकारी एक टैप में भरें। चालू करने के लिए: सेटिंग → सुरक्षा → ऑटोफ़िल।\n• MÜHÜR में न सहेजे गए खाते में लॉगिन करने पर “MÜHÜR में सहेजें?” पूछा जाता है; पासवर्ड बदला हो तो एंट्री एक टैप में अपडेट होती है।\n• एंट्री में 2FA कुंजी हो तो भरते समय कोड क्लिपबोर्ड पर कॉपी होता है।\n• गिफ़्ट कोड विंडो अब सरल है।';
+
+  @override
+  String get trustedTitle => 'भरोसेमंद लोग';
+
+  @override
+  String get trustedIntro =>
+      'अगर आप मास्टर पासवर्ड भूल जाएँ, तो कोई करीबी (पति/पत्नी या बच्चा) आपका वॉल्ट खोलने में मदद कर सकता है। दोनों फ़ोन पास रखें और QR कोड स्कैन करें; इंटरनेट इस्तेमाल नहीं होता और यह मुफ़्त है।\n\nउस व्यक्ति के पास अपना MÜHÜR वॉल्ट होना चाहिए। वह अकेले आपका वॉल्ट नहीं खोल सकता: आपका फ़ोन भी ज़रूरी है। सिर्फ़ उन्हीं लोगों को जोड़ें जिन पर आपको पूरा भरोसा है।\n\nयह सिर्फ़ इसी फ़ोन पर काम करता है। फ़ोन बदलने या ऐप दोबारा इंस्टॉल करने पर उन्हें फिर से जोड़ें।';
+
+  @override
+  String get trustedMine => 'जो आपकी मदद कर सकते हैं';
+
+  @override
+  String get trustedNoneMine => 'आपने अभी तक किसी को नहीं जोड़ा है।';
+
+  @override
+  String get trustedAdd => 'भरोसेमंद व्यक्ति जोड़ें';
+
+  @override
+  String get trustedTheirs => 'जिनकी आप मदद कर सकते हैं';
+
+  @override
+  String get trustedNoneTheirs => 'आपके पास किसी का रिकवरी हिस्सा नहीं है।';
+
+  @override
+  String get trustedBecome => 'भरोसेमंद व्यक्ति बनें';
+
+  @override
+  String get trustedHelp => 'रिकवरी में मदद करें';
+
+  @override
+  String get trustedRemove => 'हटाएँ';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name अब आपका वॉल्ट रिकवर करने में मदद नहीं कर पाएँगे। उनके फ़ोन पर रखा हिस्सा बेकार हो जाएगा।';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return '$name के लिए रखा गया रिकवरी हिस्सा मिटा दिया जाएगा। अगर $name पासवर्ड भूल जाएँ, तो आप मदद नहीं कर पाएँगे।';
+  }
+
+  @override
+  String get trustedGuardianName => 'भरोसेमंद व्यक्ति का नाम';
+
+  @override
+  String get trustedOwnerName => 'उनकी स्क्रीन पर दिखने वाला आपका नाम';
+
+  @override
+  String get trustedStep1 =>
+      'भरोसेमंद व्यक्ति अपने फ़ोन पर MÜHÜR → सेटिंग → सुरक्षा → भरोसेमंद लोग → “भरोसेमंद व्यक्ति बनें” खोलें और आपको QR कोड दिखाएँ। फिर नीचे वाले बटन से उसे स्कैन करें।';
+
+  @override
+  String get trustedScan => 'QR कोड स्कैन करें';
+
+  @override
+  String get trustedStep2 =>
+      'अब भरोसेमंद व्यक्ति अपने फ़ोन से यह QR कोड स्कैन करें। जब उनकी स्क्रीन पर “सेव हो गया” दिखे, तो नीचे वाला बटन दबाएँ।';
+
+  @override
+  String get trustedDoneBtn => 'हो गया, सेव हुआ';
+
+  @override
+  String trustedAdded(String name) {
+    return '$name को भरोसेमंद व्यक्ति के रूप में जोड़ा गया।';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'यह कोड पहचाना नहीं गया। पक्का करें कि आप सही स्क्रीन का QR कोड स्कैन कर रहे हैं, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get trustedBecomeStep =>
+      'यह QR कोड उस व्यक्ति को दिखाएँ जो आपको भरोसेमंद व्यक्ति के रूप में जोड़ रहे हैं। फिर वे आपको एक QR कोड दिखाएँगे; उसे नीचे वाले बटन से स्कैन करें।';
+
+  @override
+  String get trustedBecomeScanHint =>
+      'उनकी स्क्रीन पर दिख रहा QR कोड स्कैन करें';
+
+  @override
+  String trustedSaved(String name) {
+    return 'सेव हो गया। अगर $name पासवर्ड भूल जाएँ, तो अब आप मदद कर सकते हैं।';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'वे अपनी लॉक स्क्रीन पर “पासवर्ड भूल गए” दबाकर एक QR कोड दिखाएँगे। वह कोड स्कैन करें।';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name अपना वॉल्ट खोलना चाहते हैं। क्या $name इस समय आपके पास खुद यह अनुरोध कर रहे हैं? पक्का न हो तो आगे न बढ़ें।';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return '$name अपने फ़ोन से यह QR कोड स्कैन करें। यह सिर्फ़ उसी फ़ोन पर और सिर्फ़ इसी अनुरोध के लिए काम करता है।';
+  }
+
+  @override
+  String get recoverTitle => 'वॉल्ट रिकवर करें';
+
+  @override
+  String get recoverPick => 'कौन मदद करेगा?';
+
+  @override
+  String recoverStep1(String name) {
+    return '$name अपने फ़ोन पर MÜHÜR → सेटिंग → सुरक्षा → भरोसेमंद लोग → “रिकवरी में मदद करें” खोलकर यह QR कोड स्कैन करें। फिर नीचे वाले बटन से उनकी स्क्रीन का QR कोड स्कैन करें।';
+  }
+
+  @override
+  String get recoverScanHint => 'भरोसेमंद व्यक्ति का QR कोड स्कैन करें';
+
+  @override
+  String get recoverFailed =>
+      'रिकवरी नहीं हो सकी। यह कोड इस वॉल्ट का नहीं है या इसकी समय-सीमा खत्म हो गई है। फिर से शुरू करें।';
+
+  @override
+  String get recoverNewPassword =>
+      'आपका वॉल्ट खुल गया है। अब नया मास्टर पासवर्ड सेट करें।';
+
+  @override
+  String get forgotPassword => 'पासवर्ड भूल गए';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR आपका मास्टर पासवर्ड नहीं जानता और उसे रीसेट नहीं कर सकता। इस फ़ोन पर कोई भरोसेमंद व्यक्ति नहीं जोड़ा गया है, इसलिए पासवर्ड के बिना वॉल्ट नहीं खुल सकता।\n\nपासवर्ड याद आने पर सेटिंग → सुरक्षा → भरोसेमंद लोग में किसी करीबी को जोड़ लें, ताकि ऐसा दोबारा न हो।';
+
+  @override
+  String get recoverNoneBio =>
+      'इस फ़ोन पर कोई भरोसेमंद व्यक्ति नहीं जोड़ा गया है। फ़िंगरप्रिंट से लॉग इन करें और सेटिंग → सुरक्षा → मास्टर पासवर्ड बदलें में नया पासवर्ड सेट करें।';
+
+  @override
+  String get rn120 =>
+      '• भरोसेमंद लोग: मास्टर पासवर्ड भूलने पर कोई करीबी, जैसे पति/पत्नी या बच्चा, आपका वॉल्ट खोलने में मदद कर सकता है। दो फ़ोन साथ-साथ, QR कोड से; बिना इंटरनेट और मुफ़्त। सेटिंग → सुरक्षा → भरोसेमंद लोग।\n• लॉक स्क्रीन पर “पासवर्ड भूल गए” जोड़ा गया।';
 }

@@ -1465,4 +1465,139 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rn110 =>
       '• Autocompletar (Pro): rellena tus datos de acceso en apps y en el navegador con un toque. Para activarlo: Ajustes → Seguridad → Autocompletar.\n• Al iniciar sesión en una cuenta que no está en MÜHÜR, se pregunta «¿Guardar en MÜHÜR?»; si la contraseña cambió, la entrada se actualiza con un toque.\n• Si la entrada tiene una clave 2FA, el código se copia al portapapeles al rellenar.\n• Ventana de códigos de regalo más sencilla.';
+
+  @override
+  String get trustedTitle => 'Personas de confianza';
+
+  @override
+  String get trustedIntro =>
+      'Si olvidas tu contraseña maestra, alguien cercano (tu pareja o tu hijo) puede ayudarte a abrir tu bóveda. Pon los dos teléfonos juntos y escanea códigos QR; no se usa internet y es gratis.\n\nEsa persona necesita su propia bóveda de MÜHÜR. No puede abrir tu bóveda por sí sola: también hace falta tu teléfono. Añade solo a personas de total confianza.\n\nSolo funciona en este teléfono. Si cambias de teléfono o reinstalas la app, vuelve a añadirlas.';
+
+  @override
+  String get trustedMine => 'Quién puede ayudarme';
+
+  @override
+  String get trustedNoneMine => 'Aún no has añadido a nadie.';
+
+  @override
+  String get trustedAdd => 'Añadir persona de confianza';
+
+  @override
+  String get trustedTheirs => 'A quién puedo ayudar';
+
+  @override
+  String get trustedNoneTheirs =>
+      'No guardas la pieza de recuperación de nadie.';
+
+  @override
+  String get trustedBecome => 'Ser persona de confianza';
+
+  @override
+  String get trustedHelp => 'Ayudar a recuperar';
+
+  @override
+  String get trustedRemove => 'Quitar';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name ya no podrá ayudarte a recuperar tu bóveda. La pieza de su teléfono dejará de servir.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return 'Se borrará la pieza de recuperación que guardas para $name. Si $name olvida su contraseña, ya no podrás ayudar.';
+  }
+
+  @override
+  String get trustedGuardianName => 'Nombre de la persona de confianza';
+
+  @override
+  String get trustedOwnerName => 'Tu nombre, tal como aparecerá en su pantalla';
+
+  @override
+  String get trustedStep1 =>
+      'En su teléfono, la persona de confianza abre MÜHÜR → Ajustes → Seguridad → Personas de confianza → “Ser persona de confianza” y te muestra el código QR. Después escanéalo con el botón de abajo.';
+
+  @override
+  String get trustedScan => 'Escanear código QR';
+
+  @override
+  String get trustedStep2 =>
+      'Ahora la persona de confianza escanea este código QR con su teléfono. Cuando su pantalla diga “Guardado”, toca el botón de abajo.';
+
+  @override
+  String get trustedDoneBtn => 'Listo, guardado';
+
+  @override
+  String trustedAdded(String name) {
+    return '$name se añadió como persona de confianza.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'No se reconoció este código. Asegúrate de escanear el código QR de la pantalla correcta e inténtalo de nuevo.';
+
+  @override
+  String get trustedBecomeStep =>
+      'Muestra este código QR a la persona que te añade como persona de confianza. Después te mostrará un código QR; escanéalo con el botón de abajo.';
+
+  @override
+  String get trustedBecomeScanHint => 'Escanea el código QR de su pantalla';
+
+  @override
+  String trustedSaved(String name) {
+    return 'Guardado. Si $name olvida su contraseña, ahora puedes ayudar.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'En su pantalla de bloqueo, la persona toca “Olvidé mi contraseña” y muestra un código QR. Escanea ese código.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name quiere abrir su bóveda. ¿Está $name a tu lado haciendo esta solicitud ahora mismo? Si no estás seguro, no continúes.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return 'Que $name escanee este código QR con su propio teléfono. Solo funciona en ese teléfono y solo para esta solicitud.';
+  }
+
+  @override
+  String get recoverTitle => 'Recuperar bóveda';
+
+  @override
+  String get recoverPick => '¿Quién te ayudará?';
+
+  @override
+  String recoverStep1(String name) {
+    return 'En su teléfono, $name abre MÜHÜR → Ajustes → Seguridad → Personas de confianza → “Ayudar a recuperar” y escanea este código QR. Después escanea con el botón de abajo el código QR de su pantalla.';
+  }
+
+  @override
+  String get recoverScanHint =>
+      'Escanea el código QR de la persona de confianza';
+
+  @override
+  String get recoverFailed =>
+      'La recuperación falló. El código no pertenece a esta bóveda o ha caducado. Empieza de nuevo.';
+
+  @override
+  String get recoverNewPassword =>
+      'Tu bóveda está abierta. Ahora crea una nueva contraseña maestra.';
+
+  @override
+  String get forgotPassword => 'Olvidé mi contraseña';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR no conoce tu contraseña maestra y no puede restablecerla. No hay ninguna persona de confianza en este teléfono, así que la bóveda no se puede abrir sin la contraseña.\n\nSi la recuerdas, añade a alguien cercano en Ajustes → Seguridad → Personas de confianza para que no vuelva a pasar.';
+
+  @override
+  String get recoverNoneBio =>
+      'No hay ninguna persona de confianza en este teléfono. Entra con tu huella y crea una nueva contraseña en Ajustes → Seguridad → Cambiar contraseña maestra.';
+
+  @override
+  String get rn120 =>
+      '• Personas de confianza: si olvidas tu contraseña maestra, alguien cercano, como tu pareja o tu hijo, puede ayudarte a abrir tu bóveda. Dos teléfonos juntos, con códigos QR; sin internet y gratis. Ajustes → Seguridad → Personas de confianza.\n• Se añadió “Olvidé mi contraseña” a la pantalla de bloqueo.';
 }

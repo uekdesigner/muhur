@@ -2631,6 +2631,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'• Autofill (Pro): fill your sign-in details in apps and the browser with one tap. To turn it on: Settings → Security → Autofill.\n• When you sign in to an account that isn\'t in MÜHÜR, you\'re asked “Save to MÜHÜR?”; if the password changed, the entry is updated with one tap.\n• If the entry has a 2FA key, the code is copied to the clipboard while filling.\n• Simpler gift code window.'**
   String get rn110;
+
+  /// No description provided for @trustedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted people'**
+  String get trustedTitle;
+
+  /// No description provided for @trustedIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'If you forget your master password, someone close to you (your spouse or child) can help you open your vault. Bring the two phones together and scan QR codes; no internet is used and it\'s free.\n\nThey need their own MÜHÜR vault. They can\'t open your vault on their own: your phone is needed too. Add only people you fully trust.\n\nThis works only on this phone. If you change phones or reinstall the app, add them again.'**
+  String get trustedIntro;
+
+  /// No description provided for @trustedMine.
+  ///
+  /// In en, this message translates to:
+  /// **'People who can help me'**
+  String get trustedMine;
+
+  /// No description provided for @trustedNoneMine.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t added anyone yet.'**
+  String get trustedNoneMine;
+
+  /// No description provided for @trustedAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add trusted person'**
+  String get trustedAdd;
+
+  /// No description provided for @trustedTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'People I can help'**
+  String get trustedTheirs;
+
+  /// No description provided for @trustedNoneTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t keep anyone\'s recovery piece.'**
+  String get trustedNoneTheirs;
+
+  /// No description provided for @trustedBecome.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a trusted person'**
+  String get trustedBecome;
+
+  /// No description provided for @trustedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help with recovery'**
+  String get trustedHelp;
+
+  /// No description provided for @trustedRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get trustedRemove;
+
+  /// No description provided for @trustedRemoveMineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will no longer be able to help you recover your vault. The piece on their phone becomes useless.'**
+  String trustedRemoveMineBody(String name);
+
+  /// No description provided for @trustedRemoveTheirsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The recovery piece you keep for {name} will be deleted. If {name} forgets their password, you won\'t be able to help.'**
+  String trustedRemoveTheirsBody(String name);
+
+  /// No description provided for @trustedGuardianName.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted person\'s name'**
+  String get trustedGuardianName;
+
+  /// No description provided for @trustedOwnerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, as shown on their screen'**
+  String get trustedOwnerName;
+
+  /// No description provided for @trustedStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'On their phone, the trusted person opens MÜHÜR → Settings → Security → Trusted people → “Become a trusted person” and shows you the QR code. Then scan it with the button below.'**
+  String get trustedStep1;
+
+  /// No description provided for @trustedScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get trustedScan;
+
+  /// No description provided for @trustedStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Now the trusted person scans this QR code with their phone. When their screen says “Saved”, tap the button below.'**
+  String get trustedStep2;
+
+  /// No description provided for @trustedDoneBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, it\'s saved'**
+  String get trustedDoneBtn;
+
+  /// No description provided for @trustedAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was added as a trusted person.'**
+  String trustedAdded(String name);
+
+  /// No description provided for @trustedUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This code wasn\'t recognized. Make sure you\'re scanning the QR code on the right screen and try again.'**
+  String get trustedUnknown;
+
+  /// No description provided for @trustedBecomeStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this QR code to the person who is adding you as their trusted person. They will then show you a QR code; scan it with the button below.'**
+  String get trustedBecomeStep;
+
+  /// No description provided for @trustedBecomeScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code on their screen'**
+  String get trustedBecomeScanHint;
+
+  /// No description provided for @trustedSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. If {name} forgets their password, you can now help.'**
+  String trustedSaved(String name);
+
+  /// No description provided for @trustedHelpStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'On their lock screen, the person taps “Forgot password” and shows a QR code. Scan that code.'**
+  String get trustedHelpStep1;
+
+  /// No description provided for @trustedHelpConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to open their vault. Is {name} next to you, making this request right now? If you\'re not sure, don\'t continue.'**
+  String trustedHelpConfirm(String name);
+
+  /// No description provided for @trustedHelpStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Let {name} scan this QR code with their own phone. It works only on that phone and only for this request.'**
+  String trustedHelpStep2(String name);
+
+  /// No description provided for @recoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover vault'**
+  String get recoverTitle;
+
+  /// No description provided for @recoverPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Who will help you?'**
+  String get recoverPick;
+
+  /// No description provided for @recoverStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'On their phone, {name} opens MÜHÜR → Settings → Security → Trusted people → “Help with recovery” and scans this QR code. Then scan the QR code on their screen with the button below.'**
+  String recoverStep1(String name);
+
+  /// No description provided for @recoverScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the trusted person\'s QR code'**
+  String get recoverScanHint;
+
+  /// No description provided for @recoverFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery failed. The code doesn\'t belong to this vault or has expired. Please start again.'**
+  String get recoverFailed;
+
+  /// No description provided for @recoverNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vault is open. Now set a new master password.'**
+  String get recoverNewPassword;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password'**
+  String get forgotPassword;
+
+  /// No description provided for @recoverNone.
+  ///
+  /// In en, this message translates to:
+  /// **'MÜHÜR doesn\'t know your master password and can\'t reset it. No trusted person is set up on this phone, so the vault can\'t be opened without the password.\n\nIf you remember it, add someone close to you at Settings → Security → Trusted people so this doesn\'t happen again.'**
+  String get recoverNone;
+
+  /// No description provided for @recoverNoneBio.
+  ///
+  /// In en, this message translates to:
+  /// **'No trusted person is set up on this phone. Sign in with your fingerprint, then set a new password at Settings → Security → Change master password.'**
+  String get recoverNoneBio;
+
+  /// No description provided for @rn120.
+  ///
+  /// In en, this message translates to:
+  /// **'• Trusted people: if you forget your master password, someone close to you, like your spouse or child, can help you open your vault. Two phones side by side, with QR codes; no internet needed, and it\'s free. Settings → Security → Trusted people.\n• “Forgot password” was added to the lock screen.'**
+  String get rn120;
 }
 
 class _AppLocalizationsDelegate

@@ -32,6 +32,7 @@ import '../../core/entitlements/billing_service.dart';
 import '../vault/pro_dialog.dart';
 import '../pro/pro_screen.dart';
 import '../autofill/autofill_settings.dart';
+import '../recovery/trusted_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -607,6 +608,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
         ),
+        Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: () => TrustedScreen.open(context, widget.auth),
+            child: _row(
+              icon: Icons.group_outlined,
+              title: t.trustedTitle,
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _helpButton(t, t.trustedTitle, t.trustedIntro),
+                  Icon(
+                    Icons.chevron_right,
+                    color: MuhurColors.cream.withValues(alpha: 0.7),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ]),
       _trashPanel(t),
     ];
@@ -1011,6 +1032,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _aboutHeader(
         t,
         () => open(t.aboutReleaseNotes, [
+          AboutBlock(title: t.aboutVersionLine('1.2.0'), brief: t.rn120),
           AboutBlock(title: t.aboutVersionLine('1.1.0'), brief: t.rn110),
           AboutBlock(title: t.aboutVersionLine('1.0.3'), brief: t.rn103),
           AboutBlock(title: t.aboutVersionLine('1.0.2'), brief: t.rn102),

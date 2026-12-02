@@ -10,6 +10,7 @@ import '../../core/crypto/crypto_service.dart';
 import '../../core/storage/database_manager.dart';
 import '../../core/storage/vault_header_store.dart';
 import '../../core/utils/mono_clock.dart';
+import '../recovery/recovery_service.dart';
 
 class WrongPasswordException implements Exception {}
 
@@ -144,6 +145,7 @@ class AuthService {
       await _clearFailures();
       await _storage.delete(key: _kBioDek);
       await _storage.delete(key: _kBioEnabled);
+      await RecoveryService.instance.clearAll();
     } catch (_) {
       try {
         await _storage.deleteAll();
@@ -495,6 +497,31 @@ class AuthService {
     return true;
   }
 
+  /// Güvenilir kişiyle kurtarma: çözülen kasa anahtarıyla kasayı açar ve
+  /// yeni ana parolayı belirler. Parmak izi anahtarı geçerli kalır.
+  Future<void> recoverWithKey(SecretKey key, String newPassword) async {
+    await _openWith(key);
+    final m = await _crypto.rewrap(key, newPassword);
+    // Yazmadan önce yeni çiftin gerçekten açıldığını doğrula.
+    await _crypto.unlock(
+      newPassword,
+      m.salt,
+      m.wrappedDek,
+      wrapVersion: m.wrapVersion,
+      memoryKiB: m.memoryKiB,
+      iterations: m.iterations,
+    );
+    await _header.replace({
+      _kSalt: base64Encode(m.salt),
+      _kWrapped: base64Encode(m.wrappedDek),
+      _kKdfM: '${m.memoryKiB}',
+      _kKdfT: '${m.iterations}',
+      _kWrapV: '${m.wrapVersion}',
+      _kPendingSalt: null,
+      _kPendingWrapped: null,
+    });
+    await _clearFailures();
+  }
   // ---- Yanlış deneme sınırı ----
 
   Future<Duration> lockoutRemaining() async {

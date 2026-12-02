@@ -1443,4 +1443,137 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get rn110 =>
       '• Tự động điền (Pro): điền thông tin đăng nhập trong ứng dụng và trình duyệt chỉ với một chạm. Để bật: Cài đặt → Bảo mật → Tự động điền.\n• Khi đăng nhập vào tài khoản chưa có trong MÜHÜR, bạn sẽ được hỏi “Lưu vào MÜHÜR?”; nếu mật khẩu đã đổi, mục được cập nhật chỉ với một chạm.\n• Nếu mục có khóa 2FA, mã sẽ được sao chép vào bảng nhớ tạm khi điền.\n• Cửa sổ mã quà tặng gọn hơn.';
+
+  @override
+  String get trustedTitle => 'Người tin cậy';
+
+  @override
+  String get trustedIntro =>
+      'Nếu bạn quên mật khẩu chính, người thân (vợ/chồng hoặc con) có thể giúp bạn mở kho. Đặt hai điện thoại cạnh nhau và quét mã QR; không dùng internet và miễn phí.\n\nNgười đó cần có kho MÜHÜR riêng. Một mình họ không thể mở kho của bạn: cần cả điện thoại của bạn. Chỉ thêm những người bạn hoàn toàn tin tưởng.\n\nĐiều này chỉ áp dụng trên điện thoại này. Nếu đổi điện thoại hoặc cài lại ứng dụng, hãy thêm lại họ.';
+
+  @override
+  String get trustedMine => 'Người có thể giúp tôi';
+
+  @override
+  String get trustedNoneMine => 'Bạn chưa thêm ai.';
+
+  @override
+  String get trustedAdd => 'Thêm người tin cậy';
+
+  @override
+  String get trustedTheirs => 'Người tôi có thể giúp';
+
+  @override
+  String get trustedNoneTheirs => 'Bạn không giữ mảnh khôi phục của ai.';
+
+  @override
+  String get trustedBecome => 'Trở thành người tin cậy';
+
+  @override
+  String get trustedHelp => 'Giúp khôi phục';
+
+  @override
+  String get trustedRemove => 'Xóa';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name sẽ không thể giúp bạn khôi phục kho nữa. Mảnh trên điện thoại của họ sẽ trở nên vô dụng.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return 'Mảnh khôi phục bạn giữ cho $name sẽ bị xóa. Nếu $name quên mật khẩu, bạn sẽ không thể giúp nữa.';
+  }
+
+  @override
+  String get trustedGuardianName => 'Tên người tin cậy';
+
+  @override
+  String get trustedOwnerName => 'Tên của bạn hiển thị trên màn hình của họ';
+
+  @override
+  String get trustedStep1 =>
+      'Trên điện thoại của mình, người tin cậy mở MÜHÜR → Cài đặt → Bảo mật → Người tin cậy → “Trở thành người tin cậy” và cho bạn xem mã QR. Sau đó quét mã bằng nút bên dưới.';
+
+  @override
+  String get trustedScan => 'Quét mã QR';
+
+  @override
+  String get trustedStep2 =>
+      'Bây giờ người tin cậy quét mã QR này bằng điện thoại của họ. Khi màn hình của họ hiện “Đã lưu”, hãy chạm vào nút bên dưới.';
+
+  @override
+  String get trustedDoneBtn => 'Xong, đã lưu';
+
+  @override
+  String trustedAdded(String name) {
+    return 'Đã thêm $name làm người tin cậy.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'Không nhận ra mã này. Hãy chắc rằng bạn quét mã QR trên đúng màn hình rồi thử lại.';
+
+  @override
+  String get trustedBecomeStep =>
+      'Cho người đang thêm bạn làm người tin cậy xem mã QR này. Sau đó họ sẽ cho bạn xem một mã QR; quét mã đó bằng nút bên dưới.';
+
+  @override
+  String get trustedBecomeScanHint => 'Quét mã QR trên màn hình của họ';
+
+  @override
+  String trustedSaved(String name) {
+    return 'Đã lưu. Giờ đây nếu $name quên mật khẩu, bạn có thể giúp.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'Trên màn hình khóa, người đó chạm vào “Quên mật khẩu” và hiện một mã QR. Hãy quét mã đó.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name muốn mở kho của mình. Có phải chính $name đang ở cạnh bạn và yêu cầu ngay lúc này không? Nếu không chắc, đừng tiếp tục.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return 'Để $name quét mã QR này bằng điện thoại của họ. Mã chỉ dùng được trên điện thoại đó và chỉ cho yêu cầu này.';
+  }
+
+  @override
+  String get recoverTitle => 'Khôi phục kho';
+
+  @override
+  String get recoverPick => 'Ai sẽ giúp bạn?';
+
+  @override
+  String recoverStep1(String name) {
+    return 'Trên điện thoại của mình, $name mở MÜHÜR → Cài đặt → Bảo mật → Người tin cậy → “Giúp khôi phục” và quét mã QR này. Sau đó quét mã QR trên màn hình của họ bằng nút bên dưới.';
+  }
+
+  @override
+  String get recoverScanHint => 'Quét mã QR của người tin cậy';
+
+  @override
+  String get recoverFailed =>
+      'Khôi phục thất bại. Mã không thuộc kho này hoặc đã hết hạn. Hãy bắt đầu lại.';
+
+  @override
+  String get recoverNewPassword =>
+      'Kho của bạn đã mở. Bây giờ hãy đặt mật khẩu chính mới.';
+
+  @override
+  String get forgotPassword => 'Quên mật khẩu';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR không biết mật khẩu chính của bạn và không thể đặt lại. Điện thoại này chưa có người tin cậy nào, nên không thể mở kho khi không có mật khẩu.\n\nNếu nhớ ra, hãy thêm một người thân tại Cài đặt → Bảo mật → Người tin cậy để chuyện này không lặp lại.';
+
+  @override
+  String get recoverNoneBio =>
+      'Điện thoại này chưa có người tin cậy nào. Hãy đăng nhập bằng vân tay rồi đặt mật khẩu mới tại Cài đặt → Bảo mật → Đổi mật khẩu chính.';
+
+  @override
+  String get rn120 =>
+      '• Người tin cậy: nếu bạn quên mật khẩu chính, người thân như vợ/chồng hoặc con có thể giúp bạn mở kho. Hai điện thoại cạnh nhau, dùng mã QR; không cần internet và miễn phí. Cài đặt → Bảo mật → Người tin cậy.\n• Đã thêm “Quên mật khẩu” vào màn hình khóa.';
 }

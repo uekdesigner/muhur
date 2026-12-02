@@ -1461,4 +1461,137 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get rn110 =>
       '• Automatisch invullen (Pro): vul inloggegevens in apps en de browser in met één tik. Aanzetten: Instellingen → Beveiliging → Automatisch invullen.\n• Log je in op een account dat niet in MÜHÜR staat, dan wordt gevraagd ‘Opslaan in MÜHÜR?’; is het wachtwoord gewijzigd, dan werk je het item met één tik bij.\n• Heeft het item een 2FA-sleutel, dan wordt de code bij het invullen naar het klembord gekopieerd.\n• Eenvoudiger venster voor cadeaucodes.';
+
+  @override
+  String get trustedTitle => 'Vertrouwde personen';
+
+  @override
+  String get trustedIntro =>
+      'Als je je hoofdwachtwoord vergeet, kan iemand die dicht bij je staat (je partner of kind) je helpen je kluis te openen. Houd de twee telefoons naast elkaar en scan QR-codes; er wordt geen internet gebruikt en het is gratis.\n\nDie persoon heeft een eigen MÜHÜR-kluis nodig. Diegene kan je kluis niet alleen openen: jouw telefoon is ook nodig. Voeg alleen mensen toe die je volledig vertrouwt.\n\nDit geldt alleen op deze telefoon. Wissel je van telefoon of installeer je de app opnieuw, voeg ze dan opnieuw toe.';
+
+  @override
+  String get trustedMine => 'Wie mij kan helpen';
+
+  @override
+  String get trustedNoneMine => 'Je hebt nog niemand toegevoegd.';
+
+  @override
+  String get trustedAdd => 'Vertrouwde persoon toevoegen';
+
+  @override
+  String get trustedTheirs => 'Wie ik kan helpen';
+
+  @override
+  String get trustedNoneTheirs => 'Je bewaart voor niemand een herstelstuk.';
+
+  @override
+  String get trustedBecome => 'Vertrouwde persoon worden';
+
+  @override
+  String get trustedHelp => 'Helpen met herstel';
+
+  @override
+  String get trustedRemove => 'Verwijderen';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name kan je dan niet meer helpen je kluis te herstellen. Het stuk op de andere telefoon wordt nutteloos.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return 'Het herstelstuk dat je voor $name bewaart, wordt verwijderd. Als $name het wachtwoord vergeet, kun je niet meer helpen.';
+  }
+
+  @override
+  String get trustedGuardianName => 'Naam van de vertrouwde persoon';
+
+  @override
+  String get trustedOwnerName => 'Jouw naam op het andere scherm';
+
+  @override
+  String get trustedStep1 =>
+      'De vertrouwde persoon opent op de eigen telefoon MÜHÜR → Instellingen → Beveiliging → Vertrouwde personen → “Vertrouwde persoon worden” en laat je de QR-code zien. Scan die daarna met de knop hieronder.';
+
+  @override
+  String get trustedScan => 'QR-code scannen';
+
+  @override
+  String get trustedStep2 =>
+      'Laat de vertrouwde persoon nu deze QR-code scannen met de eigen telefoon. Zodra daar “Opgeslagen” staat, tik je op de knop hieronder.';
+
+  @override
+  String get trustedDoneBtn => 'Klaar, opgeslagen';
+
+  @override
+  String trustedAdded(String name) {
+    return '$name is toegevoegd als vertrouwde persoon.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'Deze code wordt niet herkend. Controleer of je de QR-code van het juiste scherm scant en probeer het opnieuw.';
+
+  @override
+  String get trustedBecomeStep =>
+      'Laat deze QR-code zien aan degene die je toevoegt als vertrouwde persoon. Daarna laat diegene jou een QR-code zien; scan die met de knop hieronder.';
+
+  @override
+  String get trustedBecomeScanHint => 'Scan de QR-code op het andere scherm';
+
+  @override
+  String trustedSaved(String name) {
+    return 'Opgeslagen. Als $name het wachtwoord vergeet, kun je nu helpen.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'Op het vergrendelscherm tikt de persoon op “Wachtwoord vergeten” en laat een QR-code zien. Scan die code.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name wil de eigen kluis openen. Doet $name dit verzoek nu zelf, naast je? Twijfel je, ga dan niet verder.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return 'Laat $name deze QR-code scannen met de eigen telefoon. Hij werkt alleen op die telefoon en alleen voor dit verzoek.';
+  }
+
+  @override
+  String get recoverTitle => 'Kluis herstellen';
+
+  @override
+  String get recoverPick => 'Wie helpt je?';
+
+  @override
+  String recoverStep1(String name) {
+    return '$name opent op de eigen telefoon MÜHÜR → Instellingen → Beveiliging → Vertrouwde personen → “Helpen met herstel” en scant deze QR-code. Scan daarna met de knop hieronder de QR-code op het andere scherm.';
+  }
+
+  @override
+  String get recoverScanHint => 'Scan de QR-code van de vertrouwde persoon';
+
+  @override
+  String get recoverFailed =>
+      'Herstel mislukt. De code hoort niet bij deze kluis of is verlopen. Begin opnieuw.';
+
+  @override
+  String get recoverNewPassword =>
+      'Je kluis is open. Stel nu een nieuw hoofdwachtwoord in.';
+
+  @override
+  String get forgotPassword => 'Wachtwoord vergeten';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR kent je hoofdwachtwoord niet en kan het niet resetten. Op deze telefoon is geen vertrouwde persoon ingesteld, dus de kluis gaat zonder wachtwoord niet open.\n\nWeet je het weer, voeg dan bij Instellingen → Beveiliging → Vertrouwde personen iemand toe die dicht bij je staat, zodat dit niet nog eens gebeurt.';
+
+  @override
+  String get recoverNoneBio =>
+      'Op deze telefoon is geen vertrouwde persoon ingesteld. Log in met je vingerafdruk en stel een nieuw wachtwoord in via Instellingen → Beveiliging → Hoofdwachtwoord wijzigen.';
+
+  @override
+  String get rn120 =>
+      '• Vertrouwde personen: als je je hoofdwachtwoord vergeet, kan iemand die dicht bij je staat, zoals je partner of kind, je helpen je kluis te openen. Twee telefoons naast elkaar, met QR-codes; zonder internet en gratis. Instellingen → Beveiliging → Vertrouwde personen.\n• “Wachtwoord vergeten” is toegevoegd aan het vergrendelscherm.';
 }

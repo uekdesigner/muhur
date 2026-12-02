@@ -1459,4 +1459,137 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get rn110 =>
       '• Autofyll (Pro): fyll i inloggningsuppgifter i appar och webbläsaren med ett tryck. Slå på: Inställningar → Säkerhet → Autofyll.\n• När du loggar in på ett konto som inte finns i MÜHÜR får du frågan ”Spara i MÜHÜR?”; har lösenordet ändrats uppdateras posten med ett tryck.\n• Om posten har en 2FA-nyckel kopieras koden till urklipp vid ifyllning.\n• Enklare fönster för presentkoder.';
+
+  @override
+  String get trustedTitle => 'Betrodda personer';
+
+  @override
+  String get trustedIntro =>
+      'Om du glömmer ditt huvudlösenord kan en närstående (din partner eller ditt barn) hjälpa dig att öppna valvet. Håll telefonerna bredvid varandra och skanna QR-koder; inget internet används och det är gratis.\n\nPersonen behöver ett eget MÜHÜR-valv. Hen kan inte öppna ditt valv ensam: din telefon behövs också. Lägg bara till personer du litar helt på.\n\nDet gäller bara på den här telefonen. Byter du telefon eller installerar om appen lägger du till dem igen.';
+
+  @override
+  String get trustedMine => 'Vem som kan hjälpa mig';
+
+  @override
+  String get trustedNoneMine => 'Du har inte lagt till någon än.';
+
+  @override
+  String get trustedAdd => 'Lägg till betrodd person';
+
+  @override
+  String get trustedTheirs => 'Vem jag kan hjälpa';
+
+  @override
+  String get trustedNoneTheirs => 'Du förvarar ingens återställningsdel.';
+
+  @override
+  String get trustedBecome => 'Bli betrodd person';
+
+  @override
+  String get trustedHelp => 'Hjälp till att återställa';
+
+  @override
+  String get trustedRemove => 'Ta bort';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name kan inte längre hjälpa dig att återställa valvet. Delen på hens telefon blir oanvändbar.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return 'Återställningsdelen du förvarar åt $name raderas. Om $name glömmer sitt lösenord kan du inte längre hjälpa till.';
+  }
+
+  @override
+  String get trustedGuardianName => 'Den betrodda personens namn';
+
+  @override
+  String get trustedOwnerName => 'Ditt namn som visas på hens skärm';
+
+  @override
+  String get trustedStep1 =>
+      'Den betrodda personen öppnar MÜHÜR → Inställningar → Säkerhet → Betrodda personer → ”Bli betrodd person” på sin telefon och visar QR-koden för dig. Skanna den sedan med knappen nedan.';
+
+  @override
+  String get trustedScan => 'Skanna QR-kod';
+
+  @override
+  String get trustedStep2 =>
+      'Nu skannar den betrodda personen den här QR-koden med sin telefon. När det står ”Sparat” på hens skärm trycker du på knappen nedan.';
+
+  @override
+  String get trustedDoneBtn => 'Klart, sparat';
+
+  @override
+  String trustedAdded(String name) {
+    return '$name har lagts till som betrodd person.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'Koden kändes inte igen. Kontrollera att du skannar QR-koden på rätt skärm och försök igen.';
+
+  @override
+  String get trustedBecomeStep =>
+      'Visa den här QR-koden för den som lägger till dig som betrodd person. Sedan visar hen en QR-kod för dig; skanna den med knappen nedan.';
+
+  @override
+  String get trustedBecomeScanHint => 'Skanna QR-koden på hens skärm';
+
+  @override
+  String trustedSaved(String name) {
+    return 'Sparat. Om $name glömmer sitt lösenord kan du nu hjälpa till.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'Personen trycker på ”Glömt lösenordet” på sin låsskärm och visar en QR-kod. Skanna den koden.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name vill öppna sitt valv. Är det $name själv som gör begäran just nu, bredvid dig? Om du är osäker, fortsätt inte.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return 'Låt $name skanna den här QR-koden med sin egen telefon. Den fungerar bara på den telefonen och bara för den här begäran.';
+  }
+
+  @override
+  String get recoverTitle => 'Återställ valvet';
+
+  @override
+  String get recoverPick => 'Vem hjälper dig?';
+
+  @override
+  String recoverStep1(String name) {
+    return '$name öppnar MÜHÜR → Inställningar → Säkerhet → Betrodda personer → ”Hjälp till att återställa” på sin telefon och skannar den här QR-koden. Skanna sedan QR-koden på hens skärm med knappen nedan.';
+  }
+
+  @override
+  String get recoverScanHint => 'Skanna den betrodda personens QR-kod';
+
+  @override
+  String get recoverFailed =>
+      'Återställningen misslyckades. Koden hör inte till det här valvet eller har gått ut. Börja om.';
+
+  @override
+  String get recoverNewPassword =>
+      'Valvet är öppet. Ange nu ett nytt huvudlösenord.';
+
+  @override
+  String get forgotPassword => 'Glömt lösenordet';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR känner inte till ditt huvudlösenord och kan inte återställa det. Ingen betrodd person är tillagd på den här telefonen, så valvet kan inte öppnas utan lösenordet.\n\nOm du kommer ihåg det, lägg till en närstående under Inställningar → Säkerhet → Betrodda personer så att det inte händer igen.';
+
+  @override
+  String get recoverNoneBio =>
+      'Ingen betrodd person är tillagd på den här telefonen. Logga in med fingeravtrycket och ange ett nytt lösenord under Inställningar → Säkerhet → Byt huvudlösenord.';
+
+  @override
+  String get rn120 =>
+      '• Betrodda personer: om du glömmer huvudlösenordet kan en närstående, som din partner eller ditt barn, hjälpa dig att öppna valvet. Två telefoner bredvid varandra, med QR-koder; utan internet och gratis. Inställningar → Säkerhet → Betrodda personer.\n• ”Glömt lösenordet” har lagts till på låsskärmen.';
 }

@@ -1468,4 +1468,139 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get rn110 =>
       '• Autofill (Pro): Anmeldedaten in Apps und im Browser mit einem Tipp ausfüllen. Aktivieren: Einstellungen → Sicherheit → Autofill.\n• Bei der Anmeldung in einem Konto, das nicht in MÜHÜR ist, werden Sie gefragt „In MÜHÜR speichern?“; hat sich das Passwort geändert, wird der Eintrag mit einem Tipp aktualisiert.\n• Hat der Eintrag einen 2FA-Schlüssel, wird der Code beim Ausfüllen in die Zwischenablage kopiert.\n• Einfacheres Fenster für Geschenkcodes.';
+
+  @override
+  String get trustedTitle => 'Vertrauenspersonen';
+
+  @override
+  String get trustedIntro =>
+      'Wenn du dein Master-Passwort vergisst, kann dir eine nahestehende Person (z. B. Partner oder Kind) helfen, deinen Tresor zu öffnen. Haltet die beiden Handys nebeneinander und scannt QR-Codes; es wird kein Internet genutzt und es ist kostenlos.\n\nDie Person braucht einen eigenen MÜHÜR-Tresor. Allein kann sie deinen Tresor nicht öffnen: Dein Handy wird ebenfalls benötigt. Füge nur Menschen hinzu, denen du voll vertraust.\n\nDas gilt nur auf diesem Handy. Nach einem Handywechsel oder einer Neuinstallation fügst du sie erneut hinzu.';
+
+  @override
+  String get trustedMine => 'Wer mir helfen kann';
+
+  @override
+  String get trustedNoneMine => 'Du hast noch niemanden hinzugefügt.';
+
+  @override
+  String get trustedAdd => 'Vertrauensperson hinzufügen';
+
+  @override
+  String get trustedTheirs => 'Wem ich helfen kann';
+
+  @override
+  String get trustedNoneTheirs =>
+      'Du bewahrst für niemanden ein Wiederherstellungsteil auf.';
+
+  @override
+  String get trustedBecome => 'Vertrauensperson werden';
+
+  @override
+  String get trustedHelp => 'Bei Wiederherstellung helfen';
+
+  @override
+  String get trustedRemove => 'Entfernen';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name kann dir dann nicht mehr helfen, deinen Tresor wiederherzustellen. Das Teil auf dem anderen Handy wird nutzlos.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return 'Das Wiederherstellungsteil, das du für $name aufbewahrst, wird gelöscht. Vergisst $name das Passwort, kannst du nicht mehr helfen.';
+  }
+
+  @override
+  String get trustedGuardianName => 'Name der Vertrauensperson';
+
+  @override
+  String get trustedOwnerName => 'Dein Name auf dem anderen Bildschirm';
+
+  @override
+  String get trustedStep1 =>
+      'Die Vertrauensperson öffnet auf ihrem Handy MÜHÜR → Einstellungen → Sicherheit → Vertrauenspersonen → „Vertrauensperson werden“ und zeigt dir den QR-Code. Scanne ihn dann mit der Schaltfläche unten.';
+
+  @override
+  String get trustedScan => 'QR-Code scannen';
+
+  @override
+  String get trustedStep2 =>
+      'Jetzt scannt die Vertrauensperson diesen QR-Code mit ihrem Handy. Sobald dort „Gespeichert“ steht, tippe unten auf die Schaltfläche.';
+
+  @override
+  String get trustedDoneBtn => 'Fertig, gespeichert';
+
+  @override
+  String trustedAdded(String name) {
+    return '$name wurde als Vertrauensperson hinzugefügt.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'Dieser Code wurde nicht erkannt. Prüfe, ob du den QR-Code auf dem richtigen Bildschirm scannst, und versuche es erneut.';
+
+  @override
+  String get trustedBecomeStep =>
+      'Zeige diesen QR-Code der Person, die dich als Vertrauensperson hinzufügt. Danach zeigt sie dir einen QR-Code; scanne ihn mit der Schaltfläche unten.';
+
+  @override
+  String get trustedBecomeScanHint =>
+      'Scanne den QR-Code auf dem anderen Bildschirm';
+
+  @override
+  String trustedSaved(String name) {
+    return 'Gespeichert. Wenn $name das Passwort vergisst, kannst du jetzt helfen.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'Die Person tippt auf ihrem Sperrbildschirm auf „Passwort vergessen“ und zeigt einen QR-Code. Scanne diesen Code.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name möchte den eigenen Tresor öffnen. Ist $name gerade bei dir und stellt diese Anfrage selbst? Wenn du unsicher bist, brich ab.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return '$name scannt diesen QR-Code mit dem eigenen Handy. Er funktioniert nur auf diesem Handy und nur für diese Anfrage.';
+  }
+
+  @override
+  String get recoverTitle => 'Tresor wiederherstellen';
+
+  @override
+  String get recoverPick => 'Wer hilft dir?';
+
+  @override
+  String recoverStep1(String name) {
+    return '$name öffnet auf dem eigenen Handy MÜHÜR → Einstellungen → Sicherheit → Vertrauenspersonen → „Bei Wiederherstellung helfen“ und scannt diesen QR-Code. Scanne dann den QR-Code auf dem anderen Bildschirm mit der Schaltfläche unten.';
+  }
+
+  @override
+  String get recoverScanHint => 'Scanne den QR-Code der Vertrauensperson';
+
+  @override
+  String get recoverFailed =>
+      'Wiederherstellung fehlgeschlagen. Der Code gehört nicht zu diesem Tresor oder ist abgelaufen. Bitte beginne von vorn.';
+
+  @override
+  String get recoverNewPassword =>
+      'Dein Tresor ist geöffnet. Lege jetzt ein neues Master-Passwort fest.';
+
+  @override
+  String get forgotPassword => 'Passwort vergessen';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR kennt dein Master-Passwort nicht und kann es nicht zurücksetzen. Auf diesem Handy ist keine Vertrauensperson eingerichtet, daher lässt sich der Tresor ohne Passwort nicht öffnen.\n\nWenn es dir wieder einfällt, füge unter Einstellungen → Sicherheit → Vertrauenspersonen eine nahestehende Person hinzu, damit das nicht noch einmal passiert.';
+
+  @override
+  String get recoverNoneBio =>
+      'Auf diesem Handy ist keine Vertrauensperson eingerichtet. Melde dich mit deinem Fingerabdruck an und lege unter Einstellungen → Sicherheit → Master-Passwort ändern ein neues Passwort fest.';
+
+  @override
+  String get rn120 =>
+      '• Vertrauenspersonen: Wenn du dein Master-Passwort vergisst, kann dir eine nahestehende Person wie Partner oder Kind helfen, den Tresor zu öffnen. Zwei Handys nebeneinander, per QR-Code; ohne Internet und kostenlos. Einstellungen → Sicherheit → Vertrauenspersonen.\n• Auf dem Sperrbildschirm gibt es jetzt „Passwort vergessen“.';
 }

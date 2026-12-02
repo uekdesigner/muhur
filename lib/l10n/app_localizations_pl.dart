@@ -1473,4 +1473,138 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get rn110 =>
       '• Autouzupełnianie (Pro): wypełniaj dane logowania w aplikacjach i przeglądarce jednym dotknięciem. Włączanie: Ustawienia → Bezpieczeństwo → Autouzupełnianie.\n• Gdy logujesz się na konto, którego nie ma w MÜHÜR, pojawia się pytanie „Zapisać w MÜHÜR?”; jeśli hasło się zmieniło, wpis zaktualizujesz jednym dotknięciem.\n• Jeśli wpis ma klucz 2FA, kod jest kopiowany do schowka podczas wypełniania.\n• Prostsze okno kodów prezentowych.';
+
+  @override
+  String get trustedTitle => 'Zaufane osoby';
+
+  @override
+  String get trustedIntro =>
+      'Jeśli zapomnisz hasła głównego, bliska osoba (partner lub dziecko) może pomóc Ci otworzyć sejf. Zbliż oba telefony i zeskanuj kody QR; internet nie jest używany i jest to bezpłatne.\n\nTa osoba musi mieć własny sejf MÜHÜR. Sama nie otworzy Twojego sejfu: potrzebny jest też Twój telefon. Dodawaj tylko osoby, którym w pełni ufasz.\n\nDziała to tylko na tym telefonie. Po zmianie telefonu lub ponownej instalacji aplikacji dodaj je jeszcze raz.';
+
+  @override
+  String get trustedMine => 'Kto może mi pomóc';
+
+  @override
+  String get trustedNoneMine => 'Nie dodano jeszcze nikogo.';
+
+  @override
+  String get trustedAdd => 'Dodaj zaufaną osobę';
+
+  @override
+  String get trustedTheirs => 'Komu mogę pomóc';
+
+  @override
+  String get trustedNoneTheirs =>
+      'Nie przechowujesz niczyjej części odzyskiwania.';
+
+  @override
+  String get trustedBecome => 'Zostań zaufaną osobą';
+
+  @override
+  String get trustedHelp => 'Pomóż w odzyskaniu';
+
+  @override
+  String get trustedRemove => 'Usuń';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return 'Osoba $name nie będzie już mogła pomóc Ci odzyskać sejfu. Część na jej telefonie stanie się bezużyteczna.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return 'Część odzyskiwania, którą przechowujesz dla osoby $name, zostanie usunięta. Jeśli $name zapomni hasła, nie będzie już można pomóc.';
+  }
+
+  @override
+  String get trustedGuardianName => 'Imię zaufanej osoby';
+
+  @override
+  String get trustedOwnerName => 'Twoje imię widoczne na jej ekranie';
+
+  @override
+  String get trustedStep1 =>
+      'Zaufana osoba otwiera na swoim telefonie MÜHÜR → Ustawienia → Ochrona → Zaufane osoby → „Zostań zaufaną osobą” i pokazuje Ci kod QR. Następnie zeskanuj go przyciskiem poniżej.';
+
+  @override
+  String get trustedScan => 'Skanuj kod QR';
+
+  @override
+  String get trustedStep2 =>
+      'Teraz zaufana osoba skanuje ten kod QR swoim telefonem. Gdy na jej ekranie pojawi się „Zapisano”, dotknij przycisku poniżej.';
+
+  @override
+  String get trustedDoneBtn => 'Gotowe, zapisano';
+
+  @override
+  String trustedAdded(String name) {
+    return 'Dodano zaufaną osobę: $name.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'Nie rozpoznano kodu. Upewnij się, że skanujesz kod QR z właściwego ekranu, i spróbuj ponownie.';
+
+  @override
+  String get trustedBecomeStep =>
+      'Pokaż ten kod QR osobie, która dodaje Cię jako zaufaną osobę. Potem pokaże Ci kod QR; zeskanuj go przyciskiem poniżej.';
+
+  @override
+  String get trustedBecomeScanHint => 'Zeskanuj kod QR z jej ekranu';
+
+  @override
+  String trustedSaved(String name) {
+    return 'Zapisano. Jeśli $name zapomni hasła, możesz teraz pomóc.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'Na ekranie blokady ta osoba dotyka „Nie pamiętam hasła” i pokazuje kod QR. Zeskanuj ten kod.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name chce otworzyć swój sejf. Czy to $name wysyła tę prośbę teraz, będąc obok Ciebie? Jeśli nie masz pewności, nie kontynuuj.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return 'Niech $name zeskanuje ten kod QR swoim telefonem. Działa tylko na tamtym telefonie i tylko dla tej prośby.';
+  }
+
+  @override
+  String get recoverTitle => 'Odzyskaj sejf';
+
+  @override
+  String get recoverPick => 'Kto pomoże?';
+
+  @override
+  String recoverStep1(String name) {
+    return '$name otwiera na swoim telefonie MÜHÜR → Ustawienia → Ochrona → Zaufane osoby → „Pomóż w odzyskaniu” i skanuje ten kod QR. Potem zeskanuj przyciskiem poniżej kod QR z ekranu tej osoby.';
+  }
+
+  @override
+  String get recoverScanHint => 'Zeskanuj kod QR zaufanej osoby';
+
+  @override
+  String get recoverFailed =>
+      'Odzyskiwanie nie powiodło się. Kod nie należy do tego sejfu lub wygasł. Zacznij od nowa.';
+
+  @override
+  String get recoverNewPassword =>
+      'Sejf jest otwarty. Ustaw teraz nowe hasło główne.';
+
+  @override
+  String get forgotPassword => 'Nie pamiętam hasła';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR nie zna Twojego hasła głównego i nie może go zresetować. Na tym telefonie nie ma zaufanej osoby, więc sejfu nie da się otworzyć bez hasła.\n\nJeśli je sobie przypomnisz, dodaj bliską osobę w Ustawienia → Ochrona → Zaufane osoby, aby to się nie powtórzyło.';
+
+  @override
+  String get recoverNoneBio =>
+      'Na tym telefonie nie ma zaufanej osoby. Zaloguj się odciskiem palca i ustaw nowe hasło w Ustawienia → Ochrona → Zmień hasło główne.';
+
+  @override
+  String get rn120 =>
+      '• Zaufane osoby: jeśli zapomnisz hasła głównego, bliska osoba, np. partner lub dziecko, pomoże Ci otworzyć sejf. Dwa telefony obok siebie, z kodami QR; bez internetu i za darmo. Ustawienia → Ochrona → Zaufane osoby.\n• Na ekranie blokady pojawiło się „Nie pamiętam hasła”.';
 }

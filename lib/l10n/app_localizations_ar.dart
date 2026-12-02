@@ -1470,4 +1470,137 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get rn110 =>
       '• الملء التلقائي (Pro): املأ بيانات تسجيل الدخول في التطبيقات والمتصفح بلمسة واحدة. للتفعيل: الإعدادات ← الأمان ← الملء التلقائي.\n• عند تسجيل الدخول إلى حساب غير موجود في MÜHÜR يُسأل «احفظ في MÜHÜR؟»؛ وإذا تغيّرت كلمة المرور يُحدَّث السجل بلمسة.\n• إذا كان للسجل مفتاح 2FA يُنسخ الرمز إلى الحافظة أثناء الملء.\n• نافذة أبسط لرموز الهدايا.';
+
+  @override
+  String get trustedTitle => 'الأشخاص الموثوقون';
+
+  @override
+  String get trustedIntro =>
+      'إذا نسيت كلمة المرور الرئيسية، يمكن لشخص قريب منك (زوجك أو ابنك) مساعدتك في فتح خزنتك. ضع الهاتفين جنبًا إلى جنب وامسح رموز QR؛ لا يُستخدم الإنترنت وهي مجانية.\n\nيجب أن تكون لدى هذا الشخص خزنة MÜHÜR خاصة به. لا يستطيع فتح خزنتك بمفرده: هاتفك مطلوب أيضًا. أضف فقط من تثق بهم تمامًا.\n\nيعمل هذا على هذا الهاتف فقط. إذا غيّرت هاتفك أو أعدت تثبيت التطبيق، فأضفهم من جديد.';
+
+  @override
+  String get trustedMine => 'من يمكنه مساعدتي';
+
+  @override
+  String get trustedNoneMine => 'لم تُضف أحدًا بعد.';
+
+  @override
+  String get trustedAdd => 'إضافة شخص موثوق';
+
+  @override
+  String get trustedTheirs => 'من يمكنني مساعدته';
+
+  @override
+  String get trustedNoneTheirs => 'لا تحتفظ بجزء استرداد لأي شخص.';
+
+  @override
+  String get trustedBecome => 'كن شخصًا موثوقًا';
+
+  @override
+  String get trustedHelp => 'المساعدة في الاسترداد';
+
+  @override
+  String get trustedRemove => 'إزالة';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return 'لن يتمكن $name بعد الآن من مساعدتك في استرداد خزنتك. يصبح الجزء الموجود على هاتفه بلا فائدة.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return 'سيُحذف جزء الاسترداد الذي تحتفظ به لـ $name. إذا نسي $name كلمة المرور، فلن تتمكن من المساعدة.';
+  }
+
+  @override
+  String get trustedGuardianName => 'اسم الشخص الموثوق';
+
+  @override
+  String get trustedOwnerName => 'اسمك كما سيظهر على شاشته';
+
+  @override
+  String get trustedStep1 =>
+      'يفتح الشخص الموثوق على هاتفه MÜHÜR ← الإعدادات ← الأمان ← الأشخاص الموثوقون ← «كن شخصًا موثوقًا» ويعرض لك رمز QR. ثم امسحه بالزر أدناه.';
+
+  @override
+  String get trustedScan => 'مسح رمز QR';
+
+  @override
+  String get trustedStep2 =>
+      'الآن يمسح الشخص الموثوق رمز QR هذا بهاتفه. عندما تظهر على شاشته عبارة «تم الحفظ»، اضغط الزر أدناه.';
+
+  @override
+  String get trustedDoneBtn => 'تم الحفظ';
+
+  @override
+  String trustedAdded(String name) {
+    return 'تمت إضافة $name كشخص موثوق.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'لم يتم التعرف على هذا الرمز. تأكد من مسح رمز QR من الشاشة الصحيحة ثم أعد المحاولة.';
+
+  @override
+  String get trustedBecomeStep =>
+      'اعرض رمز QR هذا على الشخص الذي يضيفك كشخص موثوق. بعد ذلك سيعرض لك رمز QR؛ امسحه بالزر أدناه.';
+
+  @override
+  String get trustedBecomeScanHint => 'امسح رمز QR الظاهر على شاشته';
+
+  @override
+  String trustedSaved(String name) {
+    return 'تم الحفظ. إذا نسي $name كلمة المرور، يمكنك الآن المساعدة.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'يضغط الشخص على «نسيت كلمة المرور» في شاشة القفل ويعرض رمز QR. امسح هذا الرمز.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return 'يريد $name فتح خزنته. هل $name بجانبك ويقدّم هذا الطلب بنفسه الآن؟ إذا لم تكن متأكدًا فلا تتابع.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return 'دع $name يمسح رمز QR هذا بهاتفه. يعمل فقط على ذلك الهاتف ولهذا الطلب فقط.';
+  }
+
+  @override
+  String get recoverTitle => 'استرداد الخزنة';
+
+  @override
+  String get recoverPick => 'من سيساعدك؟';
+
+  @override
+  String recoverStep1(String name) {
+    return 'يفتح $name على هاتفه MÜHÜR ← الإعدادات ← الأمان ← الأشخاص الموثوقون ← «المساعدة في الاسترداد» ويمسح رمز QR هذا. ثم امسح بالزر أدناه رمز QR الظاهر على شاشته.';
+  }
+
+  @override
+  String get recoverScanHint => 'امسح رمز QR الخاص بالشخص الموثوق';
+
+  @override
+  String get recoverFailed =>
+      'فشل الاسترداد. الرمز لا يخص هذه الخزنة أو انتهت صلاحيته. ابدأ من جديد.';
+
+  @override
+  String get recoverNewPassword =>
+      'خزنتك مفتوحة. عيّن الآن كلمة مرور رئيسية جديدة.';
+
+  @override
+  String get forgotPassword => 'نسيت كلمة المرور';
+
+  @override
+  String get recoverNone =>
+      'لا يعرف MÜHÜR كلمة مرورك الرئيسية ولا يمكنه إعادة تعيينها. لا يوجد شخص موثوق على هذا الهاتف، لذا لا يمكن فتح الخزنة دون كلمة المرور.\n\nإذا تذكرتها، فأضف شخصًا قريبًا منك من الإعدادات ← الأمان ← الأشخاص الموثوقون حتى لا يتكرر ذلك.';
+
+  @override
+  String get recoverNoneBio =>
+      'لا يوجد شخص موثوق على هذا الهاتف. ادخل ببصمتك ثم عيّن كلمة مرور جديدة من الإعدادات ← الأمان ← تغيير كلمة المرور الرئيسية.';
+
+  @override
+  String get rn120 =>
+      '• الأشخاص الموثوقون: إذا نسيت كلمة المرور الرئيسية، يمكن لشخص قريب مثل زوجك أو ابنك مساعدتك في فتح خزنتك. هاتفان جنبًا إلى جنب برموز QR؛ دون إنترنت ومجانًا. الإعدادات ← الأمان ← الأشخاص الموثوقون.\n• أُضيف «نسيت كلمة المرور» إلى شاشة القفل.';
 }

@@ -8,6 +8,8 @@ import '../../core/widgets/dialog_parts.dart';
 import '../../core/widgets/muhur_widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../password_gen/strength_bar.dart';
+import '../recovery/recover_screen.dart';
+import '../recovery/recovery_service.dart';
 import 'auth_service.dart';
 import 'password_policy.dart';
 import 'password_requirements.dart';
@@ -352,6 +354,36 @@ class _UnlockScreenState extends State<UnlockScreen> {
     }
   }
 
+  /// "Parolamı unuttum": güvenilir kişi tanımlıysa kurtarma ekranı,
+  /// değilse ne yapılabileceğini anlatan bilgi.
+  Future<void> _forgot() async {
+    final t = AppLocalizations.of(context)!;
+    final slots = await RecoveryService.instance.slots();
+    if (!mounted) return;
+    if (slots.isEmpty) {
+      await showDialog<void>(
+        context: context,
+        animationStyle: Motion.style,
+        builder: (c) => ScrollDialog(
+          title: Text(t.forgotPassword),
+          content: Text(_bioEnabled ? t.recoverNoneBio : t.recoverNone),
+          actions: [
+            RoundIconButton(
+              icon: Icons.close,
+              tooltip: t.close,
+              onPressed: () => Navigator.pop(c),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+    final ok = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => RecoverScreen(auth: widget.auth)),
+    );
+    if (ok == true && mounted) widget.onDone();
+  }
+
   void _showInfo() {
     final t = AppLocalizations.of(context)!;
     showDialog<void>(
@@ -460,6 +492,11 @@ class _UnlockScreenState extends State<UnlockScreen> {
                         ),
                       ],
                     ],
+                  ),
+                  const SizedBox(height: 4),
+                  TextButton(
+                    onPressed: _busy ? null : _forgot,
+                    child: Text(t.forgotPassword),
                   ),
                   if (_bioGraceDays != null) ...[
                     const SizedBox(height: 12),

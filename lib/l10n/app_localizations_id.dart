@@ -1446,4 +1446,138 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get rn110 =>
       '• Isi otomatis (Pro): isi info masuk di aplikasi dan browser dengan sekali ketuk. Untuk mengaktifkan: Setelan → Keamanan → Isi otomatis.\n• Saat masuk ke akun yang belum ada di MÜHÜR, Anda ditanya “Simpan ke MÜHÜR?”; jika sandi berubah, entri diperbarui dengan sekali ketuk.\n• Jika entri memiliki kunci 2FA, kodenya disalin ke papan klip saat mengisi.\n• Jendela kode hadiah lebih sederhana.';
+
+  @override
+  String get trustedTitle => 'Orang tepercaya';
+
+  @override
+  String get trustedIntro =>
+      'Jika Anda lupa kata sandi utama, orang terdekat (pasangan atau anak) dapat membantu membuka brankas Anda. Dekatkan kedua ponsel dan pindai kode QR; tidak memakai internet dan gratis.\n\nOrang tersebut perlu punya brankas MÜHÜR sendiri. Ia tidak bisa membuka brankas Anda sendirian: ponsel Anda juga diperlukan. Tambahkan hanya orang yang benar-benar Anda percayai.\n\nIni hanya berlaku di ponsel ini. Jika Anda ganti ponsel atau memasang ulang aplikasi, tambahkan mereka lagi.';
+
+  @override
+  String get trustedMine => 'Yang bisa membantu saya';
+
+  @override
+  String get trustedNoneMine => 'Anda belum menambahkan siapa pun.';
+
+  @override
+  String get trustedAdd => 'Tambah orang tepercaya';
+
+  @override
+  String get trustedTheirs => 'Yang bisa saya bantu';
+
+  @override
+  String get trustedNoneTheirs =>
+      'Anda tidak menyimpan bagian pemulihan siapa pun.';
+
+  @override
+  String get trustedBecome => 'Jadi orang tepercaya';
+
+  @override
+  String get trustedHelp => 'Bantu pemulihan';
+
+  @override
+  String get trustedRemove => 'Hapus';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name tidak akan bisa lagi membantu memulihkan brankas Anda. Bagian di ponselnya menjadi tidak berguna.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return 'Bagian pemulihan yang Anda simpan untuk $name akan dihapus. Jika $name lupa kata sandinya, Anda tidak bisa membantu lagi.';
+  }
+
+  @override
+  String get trustedGuardianName => 'Nama orang tepercaya';
+
+  @override
+  String get trustedOwnerName => 'Nama Anda yang tampil di layarnya';
+
+  @override
+  String get trustedStep1 =>
+      'Di ponselnya, orang tepercaya membuka MÜHÜR → Pengaturan → Keamanan → Orang tepercaya → “Jadi orang tepercaya” dan menunjukkan kode QR kepada Anda. Lalu pindai dengan tombol di bawah.';
+
+  @override
+  String get trustedScan => 'Pindai kode QR';
+
+  @override
+  String get trustedStep2 =>
+      'Sekarang orang tepercaya memindai kode QR ini dengan ponselnya. Saat layarnya menampilkan “Tersimpan”, ketuk tombol di bawah.';
+
+  @override
+  String get trustedDoneBtn => 'Selesai, tersimpan';
+
+  @override
+  String trustedAdded(String name) {
+    return '$name ditambahkan sebagai orang tepercaya.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'Kode ini tidak dikenali. Pastikan Anda memindai kode QR dari layar yang benar, lalu coba lagi.';
+
+  @override
+  String get trustedBecomeStep =>
+      'Tunjukkan kode QR ini kepada orang yang menambahkan Anda sebagai orang tepercaya. Setelah itu ia akan menunjukkan kode QR; pindai dengan tombol di bawah.';
+
+  @override
+  String get trustedBecomeScanHint => 'Pindai kode QR di layarnya';
+
+  @override
+  String trustedSaved(String name) {
+    return 'Tersimpan. Jika $name lupa kata sandinya, kini Anda bisa membantu.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'Di layar kunci, orang tersebut mengetuk “Lupa kata sandi” dan menunjukkan kode QR. Pindai kode itu.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name ingin membuka brankasnya. Apakah $name sendiri yang meminta ini sekarang, di samping Anda? Jika ragu, jangan lanjutkan.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return 'Minta $name memindai kode QR ini dengan ponselnya sendiri. Kode ini hanya berfungsi di ponsel itu dan hanya untuk permintaan ini.';
+  }
+
+  @override
+  String get recoverTitle => 'Pulihkan brankas';
+
+  @override
+  String get recoverPick => 'Siapa yang akan membantu?';
+
+  @override
+  String recoverStep1(String name) {
+    return 'Di ponselnya, $name membuka MÜHÜR → Pengaturan → Keamanan → Orang tepercaya → “Bantu pemulihan” dan memindai kode QR ini. Lalu pindai kode QR di layarnya dengan tombol di bawah.';
+  }
+
+  @override
+  String get recoverScanHint => 'Pindai kode QR orang tepercaya';
+
+  @override
+  String get recoverFailed =>
+      'Pemulihan gagal. Kode ini bukan milik brankas ini atau sudah kedaluwarsa. Mulai lagi dari awal.';
+
+  @override
+  String get recoverNewPassword =>
+      'Brankas Anda terbuka. Sekarang tetapkan kata sandi utama baru.';
+
+  @override
+  String get forgotPassword => 'Lupa kata sandi';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR tidak tahu kata sandi utama Anda dan tidak bisa mengatur ulangnya. Tidak ada orang tepercaya di ponsel ini, jadi brankas tidak bisa dibuka tanpa kata sandi.\n\nJika Anda ingat, tambahkan orang terdekat di Pengaturan → Keamanan → Orang tepercaya agar ini tidak terulang.';
+
+  @override
+  String get recoverNoneBio =>
+      'Tidak ada orang tepercaya di ponsel ini. Masuk dengan sidik jari, lalu tetapkan kata sandi baru di Pengaturan → Keamanan → Ubah kata sandi utama.';
+
+  @override
+  String get rn120 =>
+      '• Orang tepercaya: jika Anda lupa kata sandi utama, orang terdekat seperti pasangan atau anak dapat membantu membuka brankas Anda. Dua ponsel berdampingan, dengan kode QR; tanpa internet dan gratis. Pengaturan → Keamanan → Orang tepercaya.\n• “Lupa kata sandi” ditambahkan ke layar kunci.';
 }

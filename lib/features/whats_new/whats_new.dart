@@ -19,6 +19,7 @@ class WhatsNew {
   /// fark etmesi gereken sürümler eklenir; ör. sadece tablet düzeltmesi
   /// içeren 1.0.2 burada yok, notu yalnızca Hakkında'da durur.
   static List<(String, String)> _notes(AppLocalizations t) => [
+    ('1.2.0', t.rn120),
     ('1.1.0', t.rn110),
     ('1.0.1', t.rn101),
   ];

@@ -15,7 +15,13 @@ enum _Warn { none, notTotp, migration }
 /// döndürür (iptalde null). Canlı kamera akışı cihazda taranır; fotoğraf
 /// kaydedilmez, internet kullanılmaz.
 class QrScanScreen extends StatefulWidget {
-  const QrScanScreen({super.key});
+  const QrScanScreen({super.key, this.prefix, this.title, this.hint});
+
+  /// Verilirse 2FA yerine yalnızca bu önekle başlayan QR okunur
+  /// (ör. güvenilir kişi kurtarma kodları).
+  final String? prefix;
+  final String? title;
+  final String? hint;
 
   @override
   State<QrScanScreen> createState() => _QrScanScreenState();
@@ -114,9 +120,20 @@ class _QrScanScreenState extends State<QrScanScreen> {
       final codes = await _scanner.processImage(input);
       if (!mounted || _done || codes.isEmpty) return;
 
-      var warn = _Warn.notTotp;
+      var warn = widget.prefix == null ? _Warn.notTotp : _Warn.none;
       for (final b in codes) {
         final raw = (b.rawValue ?? '').trim();
+        // Önek modu (ör. kurtarma kodları): yalnızca o önekle başlayan kod.
+        final want = widget.prefix;
+        if (want != null) {
+          if (raw.startsWith(want)) {
+            _done = true;
+            Haptics.medium();
+            Navigator.pop(context, raw);
+            return;
+          }
+          continue;
+        }
         final low = raw.toLowerCase();
         if (low.startsWith('otpauth://') && Totp.parse(raw) != null) {
           _done = true;
@@ -153,7 +170,7 @@ class _QrScanScreenState extends State<QrScanScreen> {
 
   Widget _hint(AppLocalizations t) {
     final text = switch (_warn) {
-      _Warn.none => t.qrScanHint,
+      _Warn.none => widget.hint ?? t.qrScanHint,
       _Warn.notTotp => t.qrNot2fa,
       _Warn.migration => t.qrMigration,
     };
@@ -214,7 +231,7 @@ class _QrScanScreenState extends State<QrScanScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.qrScan)),
+      appBar: AppBar(title: Text(widget.title ?? t.qrScan)),
       body: body,
     );
   }

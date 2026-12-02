@@ -1445,4 +1445,137 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get rn110 =>
       '• Otomatik doldurma (Pro): uygulamalarda ve tarayıcıda giriş bilgileriniz tek dokunuşla dolar. Açmak için: Ayarlar → Güvenlik → Otomatik doldurma.\n• MÜHÜR\'de olmayan bir hesaba elle girdiğinizde “MÜHÜR\'e kaydedilsin mi?” diye sorulur; şifre değiştiyse kayıt tek dokunuşla güncellenir.\n• Kayıtta 2FA anahtarı varsa kod, doldurma sırasında panoya kopyalanır.\n• Hediye kodu penceresi sadeleşti.';
+
+  @override
+  String get trustedTitle => 'Güvenilir kişiler';
+
+  @override
+  String get trustedIntro =>
+      'Ana parolanızı unutursanız bir yakınınız (eşiniz, çocuğunuz) kasanızı açmanıza yardım edebilir. İki telefon yan yana getirilir ve QR kodlar okutulur; internet kullanılmaz, ücretsizdir.\n\nYakınınızın telefonunda da MÜHÜR kasası olmalıdır. O, sizin kasanızı tek başına açamaz: sizin telefonunuz da gerekir. Yalnızca tamamen güvendiğiniz kişileri ekleyin.\n\nBu yalnızca bu telefonda geçerlidir. Telefon değiştirirseniz veya uygulamayı yeniden kurarsanız yeniden ekleyin.';
+
+  @override
+  String get trustedMine => 'Bana yardım edecek kişiler';
+
+  @override
+  String get trustedNoneMine => 'Henüz kimseyi eklemediniz.';
+
+  @override
+  String get trustedAdd => 'Güvenilir kişi ekle';
+
+  @override
+  String get trustedTheirs => 'Yardım edebileceğim kişiler';
+
+  @override
+  String get trustedNoneTheirs => 'Sizde kimsenin kurtarma parçası yok.';
+
+  @override
+  String get trustedBecome => 'Güvenilir kişi ol';
+
+  @override
+  String get trustedHelp => 'Kurtarmaya yardım et';
+
+  @override
+  String get trustedRemove => 'Kaldır';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name artık kasanızı kurtarmanıza yardım edemeyecek. Onun telefonundaki parça işe yaramaz hâle gelir.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return '$name için sakladığınız kurtarma parçası silinecek. $name parolasını unutursa artık yardım edemezsiniz.';
+  }
+
+  @override
+  String get trustedGuardianName => 'Güvenilir kişinin adı';
+
+  @override
+  String get trustedOwnerName => 'Onun ekranında görünecek adınız';
+
+  @override
+  String get trustedStep1 =>
+      'Güvenilir kişi kendi telefonunda MÜHÜR → Ayarlar → Güvenlik → Güvenilir kişiler → “Güvenilir kişi ol” adımlarını izleyip çıkan QR kodu size göstersin. Sonra aşağıdaki düğmeyle o kodu okutun.';
+
+  @override
+  String get trustedScan => 'QR kodu okut';
+
+  @override
+  String get trustedStep2 =>
+      'Şimdi güvenilir kişi bu QR kodu kendi telefonuyla okutsun. Onun ekranında “Kaydedildi” yazısını görünce aşağıdaki düğmeye dokunun.';
+
+  @override
+  String get trustedDoneBtn => 'Tamam, kaydedildi';
+
+  @override
+  String trustedAdded(String name) {
+    return '$name güvenilir kişi olarak eklendi.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'Bu kod tanınmadı. Doğru ekrandaki QR kodu okuttuğunuzdan emin olup tekrar deneyin.';
+
+  @override
+  String get trustedBecomeStep =>
+      'Bu QR kodu, sizi güvenilir kişi olarak ekleyen yakınınıza gösterin. Ardından o size bir QR kod gösterecek; aşağıdaki düğmeyle onu okutun.';
+
+  @override
+  String get trustedBecomeScanHint => 'Yakınınızın ekranındaki QR kodu okutun';
+
+  @override
+  String trustedSaved(String name) {
+    return 'Kaydedildi. $name parolasını unutursa artık ona yardım edebilirsiniz.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'Yakınınız kilit ekranında “Parolamı unuttum” düğmesine dokunup bir QR kod gösterecek. O kodu okutun.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name kasasını açmak istiyor. Bu isteği şu anda yanınızda, kendisi mi yapıyor? Emin değilseniz devam etmeyin.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return 'Bu QR kodu $name kendi telefonuyla okutsun. Kod yalnızca o telefonda ve yalnızca bu istek için çalışır.';
+  }
+
+  @override
+  String get recoverTitle => 'Kasayı kurtar';
+
+  @override
+  String get recoverPick => 'Kim yardım edecek?';
+
+  @override
+  String recoverStep1(String name) {
+    return '$name kendi telefonunda MÜHÜR → Ayarlar → Güvenlik → Güvenilir kişiler → “Kurtarmaya yardım et” adımlarını izleyip bu QR kodu okutsun. Sonra onun ekranındaki QR kodu aşağıdaki düğmeyle okutun.';
+  }
+
+  @override
+  String get recoverScanHint => 'Güvenilir kişinin ekranındaki QR kodu okutun';
+
+  @override
+  String get recoverFailed =>
+      'Kurtarma başarısız. Kod bu kasaya ait değil ya da süresi geçmiş. Lütfen baştan deneyin.';
+
+  @override
+  String get recoverNewPassword =>
+      'Kasanız açıldı. Şimdi yeni bir ana parola belirleyin.';
+
+  @override
+  String get forgotPassword => 'Parolamı unuttum';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR ana parolanızı bilmez ve sıfırlayamaz. Bu telefonda tanımlı güvenilir kişi olmadığı için kasa parola olmadan açılamaz.\n\nParolayı hatırlarsanız, bir daha yaşanmaması için Ayarlar → Güvenlik → Güvenilir kişiler bölümünden bir yakınınızı ekleyin.';
+
+  @override
+  String get recoverNoneBio =>
+      'Bu telefonda tanımlı güvenilir kişi yok. Parmak izinizle giriş yapıp Ayarlar → Güvenlik → Ana parolayı değiştir bölümünden yeni bir parola belirleyebilirsiniz.';
+
+  @override
+  String get rn120 =>
+      '• Güvenilir kişiler: ana parolanızı unutursanız eşiniz, çocuğunuz gibi bir yakınınız kasanızı açmanıza yardım edebilir. İki telefon yan yana, QR kodla; internet gerekmez, ücretsizdir. Ayarlar → Güvenlik → Güvenilir kişiler.\n• Kilit ekranına “Parolamı unuttum” eklendi.';
 }

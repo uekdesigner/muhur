@@ -1465,4 +1465,140 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rn110 =>
       '• Remplissage automatique (Pro) : remplissez vos identifiants dans les applis et le navigateur en un geste. Pour l\'activer : Réglages → Sécurité → Remplissage automatique.\n• Quand vous vous connectez à un compte absent de MÜHÜR, on vous demande « Enregistrer dans MÜHÜR ? » ; si le mot de passe a changé, l\'entrée est mise à jour en un geste.\n• Si l\'entrée contient une clé 2FA, le code est copié dans le presse-papiers lors du remplissage.\n• Fenêtre des codes cadeaux simplifiée.';
+
+  @override
+  String get trustedTitle => 'Personnes de confiance';
+
+  @override
+  String get trustedIntro =>
+      'Si vous oubliez votre mot de passe principal, un proche (votre conjoint ou votre enfant) peut vous aider à ouvrir votre coffre. Rapprochez les deux téléphones et scannez des codes QR ; aucune connexion Internet n\'est utilisée et c\'est gratuit.\n\nCette personne doit avoir son propre coffre MÜHÜR. Elle ne peut pas ouvrir votre coffre seule : votre téléphone est aussi nécessaire. N\'ajoutez que des personnes en qui vous avez entièrement confiance.\n\nCela ne vaut que sur ce téléphone. Si vous changez de téléphone ou réinstallez l\'appli, ajoutez-les de nouveau.';
+
+  @override
+  String get trustedMine => 'Qui peut m\'aider';
+
+  @override
+  String get trustedNoneMine => 'Vous n\'avez encore ajouté personne.';
+
+  @override
+  String get trustedAdd => 'Ajouter une personne de confiance';
+
+  @override
+  String get trustedTheirs => 'Qui je peux aider';
+
+  @override
+  String get trustedNoneTheirs =>
+      'Vous ne gardez la pièce de récupération de personne.';
+
+  @override
+  String get trustedBecome => 'Devenir personne de confiance';
+
+  @override
+  String get trustedHelp => 'Aider à récupérer';
+
+  @override
+  String get trustedRemove => 'Retirer';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name ne pourra plus vous aider à récupérer votre coffre. La pièce sur son téléphone devient inutile.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return 'La pièce de récupération que vous gardez pour $name sera supprimée. Si $name oublie son mot de passe, vous ne pourrez plus aider.';
+  }
+
+  @override
+  String get trustedGuardianName => 'Nom de la personne de confiance';
+
+  @override
+  String get trustedOwnerName => 'Votre nom, affiché sur son écran';
+
+  @override
+  String get trustedStep1 =>
+      'Sur son téléphone, la personne de confiance ouvre MÜHÜR → Réglages → Sécurité → Personnes de confiance → « Devenir personne de confiance » et vous montre le code QR. Scannez-le ensuite avec le bouton ci-dessous.';
+
+  @override
+  String get trustedScan => 'Scanner le code QR';
+
+  @override
+  String get trustedStep2 =>
+      'La personne de confiance scanne maintenant ce code QR avec son téléphone. Quand son écran affiche « Enregistré », touchez le bouton ci-dessous.';
+
+  @override
+  String get trustedDoneBtn => 'C\'est enregistré';
+
+  @override
+  String trustedAdded(String name) {
+    return '$name fait désormais partie de vos personnes de confiance.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'Ce code n\'a pas été reconnu. Vérifiez que vous scannez le code QR du bon écran, puis réessayez.';
+
+  @override
+  String get trustedBecomeStep =>
+      'Montrez ce code QR à la personne qui vous ajoute comme personne de confiance. Elle vous montrera ensuite un code QR ; scannez-le avec le bouton ci-dessous.';
+
+  @override
+  String get trustedBecomeScanHint =>
+      'Scannez le code QR affiché sur son écran';
+
+  @override
+  String trustedSaved(String name) {
+    return 'Enregistré. Si $name oublie son mot de passe, vous pouvez désormais aider.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'Sur son écran de verrouillage, la personne touche « Mot de passe oublié » et affiche un code QR. Scannez ce code.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name veut ouvrir son coffre. Cette demande vient-elle bien de $name, à côté de vous, en ce moment ? En cas de doute, ne continuez pas.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return 'Demandez à $name de scanner ce code QR avec son propre téléphone. Il ne fonctionne que sur ce téléphone et pour cette demande.';
+  }
+
+  @override
+  String get recoverTitle => 'Récupérer le coffre';
+
+  @override
+  String get recoverPick => 'Qui va vous aider ?';
+
+  @override
+  String recoverStep1(String name) {
+    return 'Sur son téléphone, $name ouvre MÜHÜR → Réglages → Sécurité → Personnes de confiance → « Aider à récupérer » et scanne ce code QR. Scannez ensuite le code QR de son écran avec le bouton ci-dessous.';
+  }
+
+  @override
+  String get recoverScanHint =>
+      'Scannez le code QR de la personne de confiance';
+
+  @override
+  String get recoverFailed =>
+      'Échec de la récupération. Ce code n\'appartient pas à ce coffre ou a expiré. Recommencez.';
+
+  @override
+  String get recoverNewPassword =>
+      'Votre coffre est ouvert. Définissez maintenant un nouveau mot de passe principal.';
+
+  @override
+  String get forgotPassword => 'Mot de passe oublié';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR ne connaît pas votre mot de passe principal et ne peut pas le réinitialiser. Aucune personne de confiance n\'est définie sur ce téléphone : le coffre ne peut donc pas s\'ouvrir sans le mot de passe.\n\nSi vous vous en souvenez, ajoutez un proche dans Réglages → Sécurité → Personnes de confiance pour que cela ne se reproduise pas.';
+
+  @override
+  String get recoverNoneBio =>
+      'Aucune personne de confiance n\'est définie sur ce téléphone. Connectez-vous avec votre empreinte, puis définissez un nouveau mot de passe dans Réglages → Sécurité → Changer le mot de passe principal.';
+
+  @override
+  String get rn120 =>
+      '• Personnes de confiance : si vous oubliez votre mot de passe principal, un proche, comme votre conjoint ou votre enfant, peut vous aider à ouvrir votre coffre. Deux téléphones côte à côte, avec des codes QR ; sans Internet et gratuit. Réglages → Sécurité → Personnes de confiance.\n• « Mot de passe oublié » a été ajouté à l\'écran de verrouillage.';
 }

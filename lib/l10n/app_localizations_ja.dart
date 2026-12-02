@@ -1394,4 +1394,136 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get rn110 =>
       '• 自動入力（Pro）：アプリやブラウザでログイン情報をワンタップで入力。オンにするには：設定 → セキュリティ → 自動入力。\n• MÜHÜR にないアカウントにログインすると「MÜHÜR に保存しますか？」と表示され、パスワードが変わっていればワンタップで更新できます。\n• 項目に 2FA キーがあれば、入力時にコードがクリップボードにコピーされます。\n• ギフトコードの画面がシンプルになりました。';
+
+  @override
+  String get trustedTitle => '信頼できる人';
+
+  @override
+  String get trustedIntro =>
+      'マスターパスワードを忘れても、身近な人（配偶者やお子さんなど）が保管庫を開く手助けをしてくれます。2台のスマホを並べて QR コードを読み取るだけで、インターネットは使わず、無料です。\n\nその人にも MÜHÜR の保管庫が必要です。その人だけではあなたの保管庫は開けません。あなたのスマホも必要です。心から信頼できる人だけを追加してください。\n\nこの設定はこのスマホでのみ有効です。機種変更やアプリの再インストール後は、もう一度追加してください。';
+
+  @override
+  String get trustedMine => '私を助けてくれる人';
+
+  @override
+  String get trustedNoneMine => 'まだ誰も追加していません。';
+
+  @override
+  String get trustedAdd => '信頼できる人を追加';
+
+  @override
+  String get trustedTheirs => '私が助けられる人';
+
+  @override
+  String get trustedNoneTheirs => '誰の復元用データも預かっていません。';
+
+  @override
+  String get trustedBecome => '信頼できる人になる';
+
+  @override
+  String get trustedHelp => '復元を手伝う';
+
+  @override
+  String get trustedRemove => '削除';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name さんは今後、保管庫の復元を手伝えなくなります。相手のスマホにあるデータは使えなくなります。';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return '$name さんのために預かっている復元用データが削除されます。$name さんがパスワードを忘れても、手伝えなくなります。';
+  }
+
+  @override
+  String get trustedGuardianName => '信頼できる人の名前';
+
+  @override
+  String get trustedOwnerName => '相手の画面に表示されるあなたの名前';
+
+  @override
+  String get trustedStep1 =>
+      '信頼できる人が自分のスマホで MÜHÜR → 設定 → セキュリティ → 信頼できる人 → 「信頼できる人になる」を開き、QR コードを見せます。下のボタンでそのコードを読み取ってください。';
+
+  @override
+  String get trustedScan => 'QR コードを読み取る';
+
+  @override
+  String get trustedStep2 =>
+      '次に、信頼できる人が自分のスマホでこの QR コードを読み取ります。相手の画面に「保存しました」と表示されたら、下のボタンをタップしてください。';
+
+  @override
+  String get trustedDoneBtn => '完了（保存済み）';
+
+  @override
+  String trustedAdded(String name) {
+    return '$name さんを信頼できる人として追加しました。';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'このコードは認識できませんでした。正しい画面の QR コードを読み取っているか確認して、もう一度お試しください。';
+
+  @override
+  String get trustedBecomeStep =>
+      'あなたを信頼できる人として追加する相手に、この QR コードを見せてください。次に相手が QR コードを表示するので、下のボタンで読み取ってください。';
+
+  @override
+  String get trustedBecomeScanHint => '相手の画面の QR コードを読み取ってください';
+
+  @override
+  String trustedSaved(String name) {
+    return '保存しました。$name さんがパスワードを忘れたときに手伝えます。';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      '相手がロック画面で「パスワードを忘れた」をタップし、QR コードを表示します。そのコードを読み取ってください。';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name さんが保管庫を開こうとしています。今あなたのそばで、$name さん本人がこの依頼をしていますか？確信が持てない場合は続けないでください。';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return '$name さんに自分のスマホでこの QR コードを読み取ってもらってください。このコードはそのスマホで、今回の依頼にのみ使えます。';
+  }
+
+  @override
+  String get recoverTitle => '保管庫を復元';
+
+  @override
+  String get recoverPick => '誰に手伝ってもらいますか？';
+
+  @override
+  String recoverStep1(String name) {
+    return '$name さんが自分のスマホで MÜHÜR → 設定 → セキュリティ → 信頼できる人 → 「復元を手伝う」を開き、この QR コードを読み取ります。次に、相手の画面の QR コードを下のボタンで読み取ってください。';
+  }
+
+  @override
+  String get recoverScanHint => '信頼できる人の QR コードを読み取ってください';
+
+  @override
+  String get recoverFailed =>
+      '復元できませんでした。このコードはこの保管庫のものではないか、期限が切れています。最初からやり直してください。';
+
+  @override
+  String get recoverNewPassword => '保管庫が開きました。新しいマスターパスワードを設定してください。';
+
+  @override
+  String get forgotPassword => 'パスワードを忘れた';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR はあなたのマスターパスワードを知らず、リセットもできません。このスマホには信頼できる人が登録されていないため、パスワードなしでは保管庫を開けません。\n\n思い出したら、同じことが起きないよう 設定 → セキュリティ → 信頼できる人 で身近な人を追加してください。';
+
+  @override
+  String get recoverNoneBio =>
+      'このスマホには信頼できる人が登録されていません。指紋でログインし、設定 → セキュリティ → マスターパスワードを変更 で新しいパスワードを設定してください。';
+
+  @override
+  String get rn120 =>
+      '• 信頼できる人：マスターパスワードを忘れても、配偶者やお子さんなど身近な人が保管庫を開く手助けをしてくれます。2台のスマホを並べて QR コードで。インターネット不要、無料です。設定 → セキュリティ → 信頼できる人。\n• ロック画面に「パスワードを忘れた」を追加しました。';
 }

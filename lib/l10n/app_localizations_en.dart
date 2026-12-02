@@ -1459,4 +1459,137 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rn110 =>
       '• Autofill (Pro): fill your sign-in details in apps and the browser with one tap. To turn it on: Settings → Security → Autofill.\n• When you sign in to an account that isn\'t in MÜHÜR, you\'re asked “Save to MÜHÜR?”; if the password changed, the entry is updated with one tap.\n• If the entry has a 2FA key, the code is copied to the clipboard while filling.\n• Simpler gift code window.';
+
+  @override
+  String get trustedTitle => 'Trusted people';
+
+  @override
+  String get trustedIntro =>
+      'If you forget your master password, someone close to you (your spouse or child) can help you open your vault. Bring the two phones together and scan QR codes; no internet is used and it\'s free.\n\nThey need their own MÜHÜR vault. They can\'t open your vault on their own: your phone is needed too. Add only people you fully trust.\n\nThis works only on this phone. If you change phones or reinstall the app, add them again.';
+
+  @override
+  String get trustedMine => 'People who can help me';
+
+  @override
+  String get trustedNoneMine => 'You haven\'t added anyone yet.';
+
+  @override
+  String get trustedAdd => 'Add trusted person';
+
+  @override
+  String get trustedTheirs => 'People I can help';
+
+  @override
+  String get trustedNoneTheirs => 'You don\'t keep anyone\'s recovery piece.';
+
+  @override
+  String get trustedBecome => 'Become a trusted person';
+
+  @override
+  String get trustedHelp => 'Help with recovery';
+
+  @override
+  String get trustedRemove => 'Remove';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name will no longer be able to help you recover your vault. The piece on their phone becomes useless.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return 'The recovery piece you keep for $name will be deleted. If $name forgets their password, you won\'t be able to help.';
+  }
+
+  @override
+  String get trustedGuardianName => 'Trusted person\'s name';
+
+  @override
+  String get trustedOwnerName => 'Your name, as shown on their screen';
+
+  @override
+  String get trustedStep1 =>
+      'On their phone, the trusted person opens MÜHÜR → Settings → Security → Trusted people → “Become a trusted person” and shows you the QR code. Then scan it with the button below.';
+
+  @override
+  String get trustedScan => 'Scan QR code';
+
+  @override
+  String get trustedStep2 =>
+      'Now the trusted person scans this QR code with their phone. When their screen says “Saved”, tap the button below.';
+
+  @override
+  String get trustedDoneBtn => 'Done, it\'s saved';
+
+  @override
+  String trustedAdded(String name) {
+    return '$name was added as a trusted person.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'This code wasn\'t recognized. Make sure you\'re scanning the QR code on the right screen and try again.';
+
+  @override
+  String get trustedBecomeStep =>
+      'Show this QR code to the person who is adding you as their trusted person. They will then show you a QR code; scan it with the button below.';
+
+  @override
+  String get trustedBecomeScanHint => 'Scan the QR code on their screen';
+
+  @override
+  String trustedSaved(String name) {
+    return 'Saved. If $name forgets their password, you can now help.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'On their lock screen, the person taps “Forgot password” and shows a QR code. Scan that code.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name wants to open their vault. Is $name next to you, making this request right now? If you\'re not sure, don\'t continue.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return 'Let $name scan this QR code with their own phone. It works only on that phone and only for this request.';
+  }
+
+  @override
+  String get recoverTitle => 'Recover vault';
+
+  @override
+  String get recoverPick => 'Who will help you?';
+
+  @override
+  String recoverStep1(String name) {
+    return 'On their phone, $name opens MÜHÜR → Settings → Security → Trusted people → “Help with recovery” and scans this QR code. Then scan the QR code on their screen with the button below.';
+  }
+
+  @override
+  String get recoverScanHint => 'Scan the trusted person\'s QR code';
+
+  @override
+  String get recoverFailed =>
+      'Recovery failed. The code doesn\'t belong to this vault or has expired. Please start again.';
+
+  @override
+  String get recoverNewPassword =>
+      'Your vault is open. Now set a new master password.';
+
+  @override
+  String get forgotPassword => 'Forgot password';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR doesn\'t know your master password and can\'t reset it. No trusted person is set up on this phone, so the vault can\'t be opened without the password.\n\nIf you remember it, add someone close to you at Settings → Security → Trusted people so this doesn\'t happen again.';
+
+  @override
+  String get recoverNoneBio =>
+      'No trusted person is set up on this phone. Sign in with your fingerprint, then set a new password at Settings → Security → Change master password.';
+
+  @override
+  String get rn120 =>
+      '• Trusted people: if you forget your master password, someone close to you, like your spouse or child, can help you open your vault. Two phones side by side, with QR codes; no internet needed, and it\'s free. Settings → Security → Trusted people.\n• “Forgot password” was added to the lock screen.';
 }

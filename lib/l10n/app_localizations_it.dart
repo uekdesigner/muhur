@@ -1465,4 +1465,139 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get rn110 =>
       '• Compilazione automatica (Pro): compila i dati di accesso nelle app e nel browser con un tocco. Per attivarla: Impostazioni → Sicurezza → Compilazione automatica.\n• Quando accedi a un account non presente in MÜHÜR ti viene chiesto «Salvare in MÜHÜR?»; se la password è cambiata, la voce si aggiorna con un tocco.\n• Se la voce ha una chiave 2FA, il codice viene copiato negli appunti durante la compilazione.\n• Finestra dei codici regalo più semplice.';
+
+  @override
+  String get trustedTitle => 'Persone di fiducia';
+
+  @override
+  String get trustedIntro =>
+      'Se dimentichi la password principale, una persona cara (il partner o un figlio) può aiutarti ad aprire la cassaforte. Avvicina i due telefoni e scansiona i codici QR; non si usa Internet ed è gratis.\n\nQuesta persona deve avere una propria cassaforte MÜHÜR. Da sola non può aprire la tua cassaforte: serve anche il tuo telefono. Aggiungi solo persone di cui ti fidi completamente.\n\nVale solo su questo telefono. Se cambi telefono o reinstalli l\'app, aggiungile di nuovo.';
+
+  @override
+  String get trustedMine => 'Chi può aiutarmi';
+
+  @override
+  String get trustedNoneMine => 'Non hai ancora aggiunto nessuno.';
+
+  @override
+  String get trustedAdd => 'Aggiungi persona di fiducia';
+
+  @override
+  String get trustedTheirs => 'Chi posso aiutare';
+
+  @override
+  String get trustedNoneTheirs =>
+      'Non custodisci il pezzo di recupero di nessuno.';
+
+  @override
+  String get trustedBecome => 'Diventa persona di fiducia';
+
+  @override
+  String get trustedHelp => 'Aiuta a recuperare';
+
+  @override
+  String get trustedRemove => 'Rimuovi';
+
+  @override
+  String trustedRemoveMineBody(String name) {
+    return '$name non potrà più aiutarti a recuperare la cassaforte. Il pezzo sul suo telefono diventa inutile.';
+  }
+
+  @override
+  String trustedRemoveTheirsBody(String name) {
+    return 'Il pezzo di recupero che custodisci per $name verrà eliminato. Se $name dimentica la password, non potrai più aiutare.';
+  }
+
+  @override
+  String get trustedGuardianName => 'Nome della persona di fiducia';
+
+  @override
+  String get trustedOwnerName => 'Il tuo nome, come apparirà sul suo schermo';
+
+  @override
+  String get trustedStep1 =>
+      'Sul suo telefono, la persona di fiducia apre MÜHÜR → Impostazioni → Sicurezza → Persone di fiducia → “Diventa persona di fiducia” e ti mostra il codice QR. Poi scansionalo con il pulsante qui sotto.';
+
+  @override
+  String get trustedScan => 'Scansiona codice QR';
+
+  @override
+  String get trustedStep2 =>
+      'Ora la persona di fiducia scansiona questo codice QR con il suo telefono. Quando sul suo schermo appare “Salvato”, tocca il pulsante qui sotto.';
+
+  @override
+  String get trustedDoneBtn => 'Fatto, salvato';
+
+  @override
+  String trustedAdded(String name) {
+    return '$name ora è una persona di fiducia.';
+  }
+
+  @override
+  String get trustedUnknown =>
+      'Codice non riconosciuto. Assicurati di scansionare il codice QR dello schermo giusto e riprova.';
+
+  @override
+  String get trustedBecomeStep =>
+      'Mostra questo codice QR alla persona che ti aggiunge come persona di fiducia. Poi ti mostrerà un codice QR; scansionalo con il pulsante qui sotto.';
+
+  @override
+  String get trustedBecomeScanHint => 'Scansiona il codice QR sul suo schermo';
+
+  @override
+  String trustedSaved(String name) {
+    return 'Salvato. Se $name dimentica la password, ora puoi aiutare.';
+  }
+
+  @override
+  String get trustedHelpStep1 =>
+      'Sulla schermata di blocco, la persona tocca “Password dimenticata” e mostra un codice QR. Scansiona quel codice.';
+
+  @override
+  String trustedHelpConfirm(String name) {
+    return '$name vuole aprire la sua cassaforte. La richiesta arriva davvero da $name, accanto a te, in questo momento? Se hai dubbi, non continuare.';
+  }
+
+  @override
+  String trustedHelpStep2(String name) {
+    return 'Fai scansionare questo codice QR a $name con il proprio telefono. Funziona solo su quel telefono e solo per questa richiesta.';
+  }
+
+  @override
+  String get recoverTitle => 'Recupera cassaforte';
+
+  @override
+  String get recoverPick => 'Chi ti aiuterà?';
+
+  @override
+  String recoverStep1(String name) {
+    return 'Sul suo telefono, $name apre MÜHÜR → Impostazioni → Sicurezza → Persone di fiducia → “Aiuta a recuperare” e scansiona questo codice QR. Poi scansiona con il pulsante qui sotto il codice QR sul suo schermo.';
+  }
+
+  @override
+  String get recoverScanHint =>
+      'Scansiona il codice QR della persona di fiducia';
+
+  @override
+  String get recoverFailed =>
+      'Recupero non riuscito. Il codice non appartiene a questa cassaforte o è scaduto. Ricomincia.';
+
+  @override
+  String get recoverNewPassword =>
+      'La cassaforte è aperta. Ora imposta una nuova password principale.';
+
+  @override
+  String get forgotPassword => 'Password dimenticata';
+
+  @override
+  String get recoverNone =>
+      'MÜHÜR non conosce la tua password principale e non può reimpostarla. Su questo telefono non c\'è nessuna persona di fiducia, quindi la cassaforte non si apre senza password.\n\nSe te la ricordi, aggiungi una persona cara in Impostazioni → Sicurezza → Persone di fiducia perché non succeda di nuovo.';
+
+  @override
+  String get recoverNoneBio =>
+      'Su questo telefono non c\'è nessuna persona di fiducia. Accedi con l\'impronta e imposta una nuova password in Impostazioni → Sicurezza → Cambia password principale.';
+
+  @override
+  String get rn120 =>
+      '• Persone di fiducia: se dimentichi la password principale, una persona cara, come il partner o un figlio, può aiutarti ad aprire la cassaforte. Due telefoni vicini, con codici QR; senza Internet e gratis. Impostazioni → Sicurezza → Persone di fiducia.\n• Aggiunto “Password dimenticata” alla schermata di blocco.';
 }
