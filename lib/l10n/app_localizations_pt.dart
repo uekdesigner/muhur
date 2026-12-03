@@ -1521,10 +1521,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'Agora a pessoa de confiança lê este código QR com o próprio telefone. Quando a tela dela mostrar “Salvo”, toque no botão abaixo.';
-
-  @override
-  String get trustedDoneBtn => 'Pronto, salvo';
+      'Agora a pessoa de confiança lê este código QR com o próprio telefone. Depois a tela dela mostrará um código de confirmação; leia-o com o botão abaixo para concluir.';
 
   @override
   String trustedAdded(String name) {
@@ -1597,4 +1594,219 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get rn120 =>
       '• Pessoas de confiança: se você esquecer a senha mestra, alguém próximo, como seu cônjuge ou filho, pode ajudar a abrir o cofre. Dois telefones lado a lado, com códigos QR; sem internet e grátis. Ajustes → Segurança → Pessoas de confiança.\n• “Esqueci a senha” foi adicionado à tela de bloqueio.';
+
+  @override
+  String get importTitle => 'Importar de outro app';
+
+  @override
+  String get importDesc =>
+      'Gerenciador de senhas do Google, Samsung Pass, Bitwarden, Proton Pass, 1Password e outros, ou uma lista das suas notas.';
+
+  @override
+  String get importProBody =>
+      'Trazer de uma vez para o MÜHÜR seus itens de outro gerenciador de senhas ou da sua própria lista é um recurso Pro.';
+
+  @override
+  String get importIntro =>
+      'Escolha um arquivo exportado de outro app ou cole sua lista de senhas como texto. Arquivos e texto são lidos só neste telefone; a internet não é usada. Você revisa os itens antes, e nada é adicionado sem a sua confirmação.';
+
+  @override
+  String get importPick => 'Escolher arquivo';
+
+  @override
+  String get importHowTitle => 'Como consigo o arquivo?';
+
+  @override
+  String get importHowGoogle =>
+      'Gerenciador de senhas do Google: abra o Gerenciador de senhas → Configurações → Exportar senhas.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Senhas da Apple, Firefox, Edge: use “Exportar” nas configurações do app e escolha CSV.';
+
+  @override
+  String get importHowExcel =>
+      'Sua própria lista: salve no Excel como “CSV”. Nomes de coluna como Site, Usuário e Senha na primeira linha são reconhecidos automaticamente.';
+
+  @override
+  String get importBadFile =>
+      'Não foi possível ler este arquivo. Escolha um arquivo CSV, de texto ou do Samsung Pass (.spass).';
+
+  @override
+  String get importEmpty =>
+      'Nenhum item para importar foi encontrado no arquivo.';
+
+  @override
+  String importDetected(String source) {
+    return 'Formato reconhecido: $source';
+  }
+
+  @override
+  String get importMapTitle => 'Associar colunas';
+
+  @override
+  String get importMapHint =>
+      'Os nomes das colunas não foram reconhecidos. Escolha o que cada coluna contém; abaixo aparece um valor de exemplo do arquivo.';
+
+  @override
+  String get importHasHeader => 'A primeira linha tem os nomes das colunas';
+
+  @override
+  String importColumnN(int n) {
+    return 'Coluna $n';
+  }
+
+  @override
+  String get importColIgnore => 'Não usar';
+
+  @override
+  String get importColTitle => 'Título';
+
+  @override
+  String get importColUrl => 'Endereço web';
+
+  @override
+  String get importColUser => 'Usuário / e-mail';
+
+  @override
+  String get importColPassword => 'Senha';
+
+  @override
+  String get importColTotp => 'Chave 2FA';
+
+  @override
+  String get importColNotes => 'Nota';
+
+  @override
+  String get importNext => 'Continuar';
+
+  @override
+  String get importNeedPassword =>
+      'Escolha uma coluna de Senha, ou uma de Usuário junto com uma de Título ou Endereço web.';
+
+  @override
+  String get importReviewTitle => 'Revisar itens';
+
+  @override
+  String get importReviewHint =>
+      'Desmarque o que você não quer adicionar. Para mudar a categoria de um item, toque no ícone à direita.';
+
+  @override
+  String get importNew => 'Novos';
+
+  @override
+  String get importChanged => 'Senha diferente';
+
+  @override
+  String get importChangedHint =>
+      'Já está no MÜHÜR com o mesmo site e usuário, mas a senha é diferente. Se marcado, a senha é atualizada; a antiga fica no histórico de senhas.';
+
+  @override
+  String get importSame => 'Já estão no MÜHÜR';
+
+  @override
+  String get importSameHint =>
+      'Estes itens já estão no MÜHÜR e não serão importados.';
+
+  @override
+  String get importChangeCategory => 'Mudar categoria';
+
+  @override
+  String importGo(int n) {
+    return 'Importar ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'Importando… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'Importação concluída';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'Adicionados: $added · Senha atualizada: $updated · Ignorados: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'Importante: o arquivo escolhido contém suas senhas em texto aberto. Apague-o do telefone (por exemplo, da pasta Downloads) e do computador, se estiver lá também.';
+
+  @override
+  String get importUntitled => 'Item sem título';
+
+  @override
+  String get trustedConfirmScan => 'Ler código de confirmação';
+
+  @override
+  String get trustedConfirmHint =>
+      'Leia o código de confirmação do outro telefone';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'Último passo: peça para $name ler este código de confirmação com o próprio telefone. Sem isso, a adição não é concluída.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'Este código de confirmação não pertence a esta adição. Leia o código que aparece agora no outro telefone.';
+
+  @override
+  String get trustedHelpNone =>
+      'Você ainda não guarda a parte de recuperação de ninguém. Quando alguém próximo adicionar você como pessoa de confiança, toque em “Ser pessoa de confiança” nesta tela e siga os passos.';
+
+  @override
+  String get importPaste => 'Colar texto';
+
+  @override
+  String get importPasteTitle => 'Importar de texto';
+
+  @override
+  String get importPasteHint =>
+      'Cole aqui sua lista de senhas do Notas, WhatsApp ou de outro lugar. Os itens são reconhecidos melhor quando separados por uma linha vazia; rótulos como “Usuário:” e “Senha:” também são entendidos.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nUsuário: ali@gmail.com\nSenha: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'Colar da área de transferência';
+
+  @override
+  String get importNothingFound =>
+      'Nenhum item com senha ou usuário foi encontrado no texto.';
+
+  @override
+  String get importDeleteText =>
+      'Importante: o texto colado continua aberto no lugar de onde você o copiou (Notas, WhatsApp etc.). Se a importação estiver certa, recomendamos apagá-lo lá. A área de transferência foi limpa.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: nas configurações do Samsung Pass, use “Exportar dados” e defina uma senha; um arquivo .spass é criado. Escolha esse arquivo aqui e digite a mesma senha.';
+
+  @override
+  String get importHowText =>
+      'Uma lista no Notas ou WhatsApp: copie o texto e toque em “Colar texto”.';
+
+  @override
+  String get importSpassTitle => 'Arquivo do Samsung Pass';
+
+  @override
+  String get importSpassBody =>
+      'Este arquivo é criptografado. Digite a senha definida ao exportar do Samsung Pass.';
+
+  @override
+  String get importSpassPassword => 'Senha de exportação';
+
+  @override
+  String get importSpassOpen => 'Abrir';
+
+  @override
+  String get importSpassWrong => 'Senha incorreta ou arquivo danificado.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'O Samsung Pass não exporta o número completo do cartão. Primeiros 6 dígitos: $first, últimos 4 dígitos: $last.';
+  }
 }

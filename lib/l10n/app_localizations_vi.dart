@@ -1500,10 +1500,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'Bây giờ người tin cậy quét mã QR này bằng điện thoại của họ. Khi màn hình của họ hiện “Đã lưu”, hãy chạm vào nút bên dưới.';
-
-  @override
-  String get trustedDoneBtn => 'Xong, đã lưu';
+      'Bây giờ người tin cậy quét mã QR này bằng điện thoại của họ. Sau đó màn hình của họ sẽ hiện một mã xác nhận; hãy quét mã đó bằng nút bên dưới để hoàn tất.';
 
   @override
   String trustedAdded(String name) {
@@ -1576,4 +1573,217 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get rn120 =>
       '• Người tin cậy: nếu bạn quên mật khẩu chính, người thân như vợ/chồng hoặc con có thể giúp bạn mở kho. Hai điện thoại cạnh nhau, dùng mã QR; không cần internet và miễn phí. Cài đặt → Bảo mật → Người tin cậy.\n• Đã thêm “Quên mật khẩu” vào màn hình khóa.';
+
+  @override
+  String get importTitle => 'Nhập từ ứng dụng khác';
+
+  @override
+  String get importDesc =>
+      'Trình quản lý mật khẩu của Google, Samsung Pass, Bitwarden, Proton Pass, 1Password và các ứng dụng khác, hoặc danh sách trong ghi chú của bạn.';
+
+  @override
+  String get importProBody =>
+      'Chuyển một lần toàn bộ mục từ trình quản lý mật khẩu khác hoặc danh sách của riêng bạn vào MÜHÜR là tính năng Pro.';
+
+  @override
+  String get importIntro =>
+      'Chọn tệp đã xuất từ ứng dụng khác, hoặc dán danh sách mật khẩu dưới dạng văn bản. Tệp và văn bản chỉ được đọc trên điện thoại này; không dùng internet. Bạn xem lại các mục trước, và không có gì được thêm cho đến khi bạn xác nhận.';
+
+  @override
+  String get importPick => 'Chọn tệp';
+
+  @override
+  String get importHowTitle => 'Làm sao để có tệp?';
+
+  @override
+  String get importHowGoogle =>
+      'Trình quản lý mật khẩu của Google: mở Trình quản lý mật khẩu → Cài đặt → Xuất mật khẩu.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Mật khẩu của Apple, Firefox, Edge: dùng “Xuất” trong cài đặt của ứng dụng và chọn CSV.';
+
+  @override
+  String get importHowExcel =>
+      'Danh sách của bạn: lưu từ Excel dưới dạng “CSV”. Tên cột như Trang web, Tên người dùng và Mật khẩu ở hàng đầu tiên được nhận diện tự động.';
+
+  @override
+  String get importBadFile =>
+      'Không đọc được tệp này. Hãy chọn tệp CSV, tệp văn bản hoặc tệp Samsung Pass (.spass).';
+
+  @override
+  String get importEmpty => 'Không tìm thấy mục nào để nhập trong tệp.';
+
+  @override
+  String importDetected(String source) {
+    return 'Định dạng nhận diện được: $source';
+  }
+
+  @override
+  String get importMapTitle => 'Ghép cột';
+
+  @override
+  String get importMapHint =>
+      'Không nhận diện được tên cột. Hãy chọn nội dung của từng cột; bên dưới là giá trị mẫu từ tệp.';
+
+  @override
+  String get importHasHeader => 'Hàng đầu tiên là tên cột';
+
+  @override
+  String importColumnN(int n) {
+    return 'Cột $n';
+  }
+
+  @override
+  String get importColIgnore => 'Không dùng';
+
+  @override
+  String get importColTitle => 'Tiêu đề';
+
+  @override
+  String get importColUrl => 'Địa chỉ web';
+
+  @override
+  String get importColUser => 'Tên người dùng / email';
+
+  @override
+  String get importColPassword => 'Mật khẩu';
+
+  @override
+  String get importColTotp => 'Khóa 2FA';
+
+  @override
+  String get importColNotes => 'Ghi chú';
+
+  @override
+  String get importNext => 'Tiếp tục';
+
+  @override
+  String get importNeedPassword =>
+      'Chọn một cột Mật khẩu, hoặc một cột Tên người dùng cùng với một cột Tiêu đề hoặc Địa chỉ web.';
+
+  @override
+  String get importReviewTitle => 'Xem lại các mục';
+
+  @override
+  String get importReviewHint =>
+      'Bỏ chọn những gì bạn không muốn thêm. Để đổi danh mục của một mục, chạm vào biểu tượng bên phải.';
+
+  @override
+  String get importNew => 'Mới';
+
+  @override
+  String get importChanged => 'Mật khẩu khác';
+
+  @override
+  String get importChangedHint =>
+      'Đã có trong MÜHÜR với cùng trang web và tên người dùng nhưng mật khẩu khác. Nếu chọn, mật khẩu sẽ được cập nhật; mật khẩu cũ vẫn nằm trong lịch sử mật khẩu.';
+
+  @override
+  String get importSame => 'Đã có trong MÜHÜR';
+
+  @override
+  String get importSameHint =>
+      'Các mục này đã có trong MÜHÜR và sẽ không được nhập.';
+
+  @override
+  String get importChangeCategory => 'Đổi danh mục';
+
+  @override
+  String importGo(int n) {
+    return 'Nhập ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'Đang nhập… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'Đã nhập xong';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'Đã thêm: $added · Cập nhật mật khẩu: $updated · Bỏ qua: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'Quan trọng: tệp bạn chọn chứa mật khẩu dưới dạng văn bản thường. Hãy xóa tệp khỏi điện thoại (ví dụ thư mục Tải xuống) và khỏi máy tính nếu có ở đó.';
+
+  @override
+  String get importUntitled => 'Mục không có tiêu đề';
+
+  @override
+  String get trustedConfirmScan => 'Quét mã xác nhận';
+
+  @override
+  String get trustedConfirmHint => 'Quét mã xác nhận trên điện thoại kia';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'Bước cuối: để $name quét mã xác nhận này bằng điện thoại của họ. Việc thêm chưa hoàn tất cho đến khi họ quét.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'Mã xác nhận này không thuộc lần thêm này. Hãy quét mã đang hiện trên điện thoại kia.';
+
+  @override
+  String get trustedHelpNone =>
+      'Bạn chưa giữ mảnh khôi phục của ai. Khi người thân thêm bạn làm người tin cậy, hãy chạm vào “Trở thành người tin cậy” trên màn hình này và làm theo các bước.';
+
+  @override
+  String get importPaste => 'Dán văn bản';
+
+  @override
+  String get importPasteTitle => 'Nhập từ văn bản';
+
+  @override
+  String get importPasteHint =>
+      'Dán danh sách mật khẩu từ Ghi chú, WhatsApp hoặc nơi khác vào đây. Các mục được nhận diện tốt hơn khi cách nhau bằng một dòng trống; các nhãn như “Tên đăng nhập:” và “Mật khẩu:” cũng được hiểu.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nTên đăng nhập: ali@gmail.com\nMật khẩu: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'Dán từ bộ nhớ tạm';
+
+  @override
+  String get importNothingFound =>
+      'Không tìm thấy mục nào có mật khẩu hoặc tên người dùng trong văn bản.';
+
+  @override
+  String get importDeleteText =>
+      'Quan trọng: văn bản bạn dán vẫn còn nguyên ở nơi bạn sao chép (Ghi chú, WhatsApp, v.v.). Nếu nhập đúng, bạn nên xóa nó ở đó. Bộ nhớ tạm đã được xóa.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: dùng “Xuất dữ liệu” trong cài đặt Samsung Pass và đặt mật khẩu; một tệp .spass sẽ được tạo. Chọn tệp đó ở đây và nhập cùng mật khẩu.';
+
+  @override
+  String get importHowText =>
+      'Danh sách trong Ghi chú hoặc WhatsApp: sao chép văn bản rồi chạm vào “Dán văn bản”.';
+
+  @override
+  String get importSpassTitle => 'Tệp Samsung Pass';
+
+  @override
+  String get importSpassBody =>
+      'Tệp này được mã hóa. Nhập mật khẩu bạn đã đặt khi xuất từ Samsung Pass.';
+
+  @override
+  String get importSpassPassword => 'Mật khẩu xuất';
+
+  @override
+  String get importSpassOpen => 'Mở';
+
+  @override
+  String get importSpassWrong => 'Sai mật khẩu hoặc tệp bị hỏng.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass không xuất số thẻ đầy đủ. 6 chữ số đầu: $first, 4 chữ số cuối: $last.';
+  }
 }

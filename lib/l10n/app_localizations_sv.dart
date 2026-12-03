@@ -1516,10 +1516,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'Nu skannar den betrodda personen den här QR-koden med sin telefon. När det står ”Sparat” på hens skärm trycker du på knappen nedan.';
-
-  @override
-  String get trustedDoneBtn => 'Klart, sparat';
+      'Nu skannar den betrodda personen den här QR-koden med sin telefon. Sedan visas en bekräftelsekod på hens skärm; skanna den med knappen nedan för att slutföra.';
 
   @override
   String trustedAdded(String name) {
@@ -1592,4 +1589,218 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get rn120 =>
       '• Betrodda personer: om du glömmer huvudlösenordet kan en närstående, som din partner eller ditt barn, hjälpa dig att öppna valvet. Två telefoner bredvid varandra, med QR-koder; utan internet och gratis. Inställningar → Säkerhet → Betrodda personer.\n• ”Glömt lösenordet” har lagts till på låsskärmen.';
+
+  @override
+  String get importTitle => 'Importera från annan app';
+
+  @override
+  String get importDesc =>
+      'Googles lösenordshanterare, Samsung Pass, Bitwarden, Proton Pass, 1Password med flera, eller en lista från dina anteckningar.';
+
+  @override
+  String get importProBody =>
+      'Att flytta dina poster från en annan lösenordshanterare eller din egen lista till MÜHÜR i ett svep är en Pro-funktion.';
+
+  @override
+  String get importIntro =>
+      'Välj en fil som exporterats från en annan app, eller klistra in din lösenordslista som text. Filer och text läses bara på den här telefonen; inget internet används. Du granskar posterna först, och inget läggs till förrän du bekräftar.';
+
+  @override
+  String get importPick => 'Välj fil';
+
+  @override
+  String get importHowTitle => 'Hur får jag filen?';
+
+  @override
+  String get importHowGoogle =>
+      'Googles lösenordshanterare: öppna Lösenordshanteraren → Inställningar → Exportera lösenord.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Apples Lösenord, Firefox, Edge: använd ”Exportera” i appens inställningar och välj CSV.';
+
+  @override
+  String get importHowExcel =>
+      'Din egen lista: spara den från Excel som ”CSV”. Kolumnnamn som Webbplats, Användarnamn och Lösenord på första raden känns igen automatiskt.';
+
+  @override
+  String get importBadFile =>
+      'Filen kunde inte läsas. Välj en CSV-, text- eller Samsung Pass-fil (.spass).';
+
+  @override
+  String get importEmpty => 'Inga poster att importera hittades i filen.';
+
+  @override
+  String importDetected(String source) {
+    return 'Igenkänt format: $source';
+  }
+
+  @override
+  String get importMapTitle => 'Koppla kolumner';
+
+  @override
+  String get importMapHint =>
+      'Kolumnnamnen kändes inte igen. Välj vad varje kolumn innehåller; ett exempelvärde från filen visas under varje kolumn.';
+
+  @override
+  String get importHasHeader => 'Första raden innehåller kolumnnamn';
+
+  @override
+  String importColumnN(int n) {
+    return 'Kolumn $n';
+  }
+
+  @override
+  String get importColIgnore => 'Använd inte';
+
+  @override
+  String get importColTitle => 'Titel';
+
+  @override
+  String get importColUrl => 'Webbadress';
+
+  @override
+  String get importColUser => 'Användarnamn / e-post';
+
+  @override
+  String get importColPassword => 'Lösenord';
+
+  @override
+  String get importColTotp => '2FA-nyckel';
+
+  @override
+  String get importColNotes => 'Anteckning';
+
+  @override
+  String get importNext => 'Fortsätt';
+
+  @override
+  String get importNeedPassword =>
+      'Välj en kolumn för Lösenord, eller en för Användarnamn tillsammans med en för Titel eller Webbadress.';
+
+  @override
+  String get importReviewTitle => 'Granska poster';
+
+  @override
+  String get importReviewHint =>
+      'Avmarkera det du inte vill lägga till. Tryck på ikonen till höger för att byta kategori för en post.';
+
+  @override
+  String get importNew => 'Nya';
+
+  @override
+  String get importChanged => 'Annat lösenord';
+
+  @override
+  String get importChangedHint =>
+      'Finns redan i MÜHÜR med samma webbplats och användarnamn, men lösenordet är annorlunda. Om den är markerad uppdateras lösenordet; det gamla ligger kvar i lösenordshistoriken.';
+
+  @override
+  String get importSame => 'Finns redan i MÜHÜR';
+
+  @override
+  String get importSameHint =>
+      'De här posterna finns redan i MÜHÜR och importeras inte.';
+
+  @override
+  String get importChangeCategory => 'Byt kategori';
+
+  @override
+  String importGo(int n) {
+    return 'Importera ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'Importerar… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'Importen är klar';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'Tillagda: $added · Lösenord uppdaterat: $updated · Överhoppade: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'Viktigt: filen du valde innehåller dina lösenord i klartext. Radera den från telefonen (till exempel från mappen Nedladdningar) och från datorn om den finns där också.';
+
+  @override
+  String get importUntitled => 'Namnlös post';
+
+  @override
+  String get trustedConfirmScan => 'Skanna bekräftelsekod';
+
+  @override
+  String get trustedConfirmHint =>
+      'Skanna bekräftelsekoden på den andra telefonen';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'Sista steget: låt $name skanna den här bekräftelsekoden med sin egen telefon. Först då är tillägget klart.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'Den här bekräftelsekoden hör inte till det här tillägget. Skanna koden som visas just nu på den andra telefonen.';
+
+  @override
+  String get trustedHelpNone =>
+      'Du förvarar ännu ingens återställningsdel. När en närstående lägger till dig som betrodd person trycker du på ”Bli betrodd person” här och följer stegen.';
+
+  @override
+  String get importPaste => 'Klistra in text';
+
+  @override
+  String get importPasteTitle => 'Importera från text';
+
+  @override
+  String get importPasteHint =>
+      'Klistra in din lösenordslista från Anteckningar, WhatsApp eller någon annanstans här. Poster känns bäst igen om en tom rad skiljer dem åt; etiketter som ”Användarnamn:” och ”Lösenord:” förstås också.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nAnvändarnamn: ali@gmail.com\nLösenord: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'Klistra in från urklipp';
+
+  @override
+  String get importNothingFound =>
+      'Inga poster med lösenord eller användarnamn hittades i texten.';
+
+  @override
+  String get importDeleteText =>
+      'Viktigt: texten du klistrade in finns kvar i klartext där du kopierade den (Anteckningar, WhatsApp osv.). Om importen ser rätt ut rekommenderar vi att du raderar den där. Urklippet har tömts.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: använd ”Exportera data” i Samsung Pass inställningar och ange ett lösenord; en .spass-fil skapas. Välj filen här och ange samma lösenord.';
+
+  @override
+  String get importHowText =>
+      'En lista i Anteckningar eller WhatsApp: kopiera texten och tryck på ”Klistra in text”.';
+
+  @override
+  String get importSpassTitle => 'Samsung Pass-fil';
+
+  @override
+  String get importSpassBody =>
+      'Filen är krypterad. Ange lösenordet du valde när du exporterade från Samsung Pass.';
+
+  @override
+  String get importSpassPassword => 'Exportlösenord';
+
+  @override
+  String get importSpassOpen => 'Öppna';
+
+  @override
+  String get importSpassWrong => 'Fel lösenord eller skadad fil.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass exporterar inte hela kortnumret. Första 6 siffrorna: $first, sista 4 siffrorna: $last.';
+  }
 }

@@ -11,19 +11,24 @@ class RecoveryQr extends StatelessWidget {
   final String data;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: QrImageView(
-        data: data,
-        size: 250,
-        backgroundColor: Colors.white,
-      ),
-    ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, c) {
+      final size = (c.maxWidth - 28).clamp(200.0, 320.0).toDouble();
+      return Center(
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: QrImageView(
+            data: data,
+            size: size,
+            backgroundColor: Colors.white,
+          ),
+        ),
+      );
+    },
   );
 }
 

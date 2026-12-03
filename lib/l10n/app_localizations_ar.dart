@@ -1527,10 +1527,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'الآن يمسح الشخص الموثوق رمز QR هذا بهاتفه. عندما تظهر على شاشته عبارة «تم الحفظ»، اضغط الزر أدناه.';
-
-  @override
-  String get trustedDoneBtn => 'تم الحفظ';
+      'الآن يمسح الشخص الموثوق رمز QR هذا بهاتفه. بعد ذلك يظهر على شاشته رمز تأكيد؛ امسحه بالزر أدناه لإنهاء الإضافة.';
 
   @override
   String trustedAdded(String name) {
@@ -1603,4 +1600,217 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get rn120 =>
       '• الأشخاص الموثوقون: إذا نسيت كلمة المرور الرئيسية، يمكن لشخص قريب مثل زوجك أو ابنك مساعدتك في فتح خزنتك. هاتفان جنبًا إلى جنب برموز QR؛ دون إنترنت ومجانًا. الإعدادات ← الأمان ← الأشخاص الموثوقون.\n• أُضيف «نسيت كلمة المرور» إلى شاشة القفل.';
+
+  @override
+  String get importTitle => 'استيراد من تطبيق آخر';
+
+  @override
+  String get importDesc =>
+      'مدير كلمات مرور Google وSamsung Pass وBitwarden وProton Pass و1Password وغيرها، أو قائمة من ملاحظاتك.';
+
+  @override
+  String get importProBody =>
+      'نقل عناصرك من مدير كلمات مرور آخر أو من قائمتك الخاصة إلى MÜHÜR دفعة واحدة ميزة من Pro.';
+
+  @override
+  String get importIntro =>
+      'اختر ملفًا صدّرته من تطبيق آخر، أو الصق قائمة كلمات مرورك كنص. تُقرأ الملفات والنصوص على هذا الهاتف فقط ولا يُستخدم الإنترنت. ستراجع العناصر أولًا، ولن يُضاف شيء دون تأكيدك.';
+
+  @override
+  String get importPick => 'اختيار ملف';
+
+  @override
+  String get importHowTitle => 'كيف أحصل على الملف؟';
+
+  @override
+  String get importHowGoogle =>
+      'مدير كلمات مرور Google: افتح مدير كلمات المرور ← الإعدادات ← تصدير كلمات المرور.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden وProton Pass و1Password وLastPass وDashlane وNordPass وKeeper وكلمات سر Apple وFirefox وEdge: استخدم «تصدير» في إعدادات التطبيق واختر CSV.';
+
+  @override
+  String get importHowExcel =>
+      'قائمتك الخاصة: احفظها من Excel بصيغة «CSV». تُعرف أسماء الأعمدة مثل الموقع واسم المستخدم وكلمة المرور في الصف الأول تلقائيًا.';
+
+  @override
+  String get importBadFile =>
+      'تعذّرت قراءة هذا الملف. اختر ملف CSV أو ملفًا نصيًا أو ملف Samsung Pass (.spass).';
+
+  @override
+  String get importEmpty => 'لم يُعثر في الملف على عناصر للاستيراد.';
+
+  @override
+  String importDetected(String source) {
+    return 'الصيغة المعروفة: $source';
+  }
+
+  @override
+  String get importMapTitle => 'مطابقة الأعمدة';
+
+  @override
+  String get importMapHint =>
+      'لم يتم التعرف على أسماء الأعمدة. اختر ما يحتويه كل عمود؛ تظهر تحته قيمة مثال من الملف.';
+
+  @override
+  String get importHasHeader => 'الصف الأول يحتوي أسماء الأعمدة';
+
+  @override
+  String importColumnN(int n) {
+    return 'العمود $n';
+  }
+
+  @override
+  String get importColIgnore => 'عدم الاستخدام';
+
+  @override
+  String get importColTitle => 'العنوان';
+
+  @override
+  String get importColUrl => 'عنوان الويب';
+
+  @override
+  String get importColUser => 'اسم المستخدم / البريد';
+
+  @override
+  String get importColPassword => 'كلمة المرور';
+
+  @override
+  String get importColTotp => 'مفتاح 2FA';
+
+  @override
+  String get importColNotes => 'ملاحظة';
+
+  @override
+  String get importNext => 'متابعة';
+
+  @override
+  String get importNeedPassword =>
+      'اختر عمودًا لكلمة المرور، أو عمودًا لاسم المستخدم مع عمود للعنوان أو عنوان الويب.';
+
+  @override
+  String get importReviewTitle => 'مراجعة العناصر';
+
+  @override
+  String get importReviewHint =>
+      'أزل العلامة عمّا لا تريد إضافته. لتغيير فئة عنصر، اضغط الأيقونة على اليمين.';
+
+  @override
+  String get importNew => 'جديدة';
+
+  @override
+  String get importChanged => 'كلمة مرور مختلفة';
+
+  @override
+  String get importChangedHint =>
+      'العنصر محفوظ في MÜHÜR بالموقع واسم المستخدم نفسيهما لكن كلمة المرور مختلفة. إذا حدّدته تُحدَّث كلمة المرور، وتبقى القديمة في سجل كلمات المرور.';
+
+  @override
+  String get importSame => 'موجودة في MÜHÜR';
+
+  @override
+  String get importSameHint =>
+      'هذه العناصر موجودة في MÜHÜR بالفعل ولن تُستورد.';
+
+  @override
+  String get importChangeCategory => 'تغيير الفئة';
+
+  @override
+  String importGo(int n) {
+    return 'استيراد ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'جارٍ الاستيراد… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'اكتمل الاستيراد';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'أُضيف: $added · حُدّثت كلمة المرور: $updated · تم تخطي: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'مهم: الملف الذي اخترته يحتوي كلمات مرورك كنص مكشوف. احذفه من هاتفك (مثلًا من مجلد التنزيلات) ومن حاسوبك إن كان موجودًا هناك أيضًا.';
+
+  @override
+  String get importUntitled => 'عنصر بلا عنوان';
+
+  @override
+  String get trustedConfirmScan => 'مسح رمز التأكيد';
+
+  @override
+  String get trustedConfirmHint => 'امسح رمز التأكيد الظاهر على الهاتف الآخر';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'الخطوة الأخيرة: دع $name يمسح رمز التأكيد هذا بهاتفه. لا تكتمل الإضافة قبل ذلك.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'رمز التأكيد هذا لا يخص هذه الإضافة. امسح الرمز الظاهر الآن على الهاتف الآخر.';
+
+  @override
+  String get trustedHelpNone =>
+      'لا تحتفظ بعد بجزء استرداد لأي شخص. عندما يضيفك شخص قريب كشخص موثوق، اضغط «كن شخصًا موثوقًا» في هذه الشاشة واتبع الخطوات.';
+
+  @override
+  String get importPaste => 'لصق نص';
+
+  @override
+  String get importPasteTitle => 'استيراد من نص';
+
+  @override
+  String get importPasteHint =>
+      'الصق هنا قائمة كلمات مرورك من الملاحظات أو واتساب أو أي مكان آخر. تُعرف العناصر بشكل أفضل إذا فصل بينها سطر فارغ، وتُفهم أيضًا تسميات مثل «اسم المستخدم:» و«كلمة المرور:».';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nاسم المستخدم: ali@gmail.com\nكلمة المرور: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'لصق من الحافظة';
+
+  @override
+  String get importNothingFound =>
+      'لم يُعثر في النص على عناصر تحتوي كلمة مرور أو اسم مستخدم.';
+
+  @override
+  String get importDeleteText =>
+      'مهم: النص الذي لصقته ما زال مكشوفًا في المكان الذي نسخته منه (الملاحظات، واتساب وغيرها). إذا كان الاستيراد صحيحًا فننصحك بحذفه من هناك. تم مسح الحافظة.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: استخدم «تصدير البيانات» في إعدادات Samsung Pass وعيّن كلمة مرور، فيُنشأ ملف ‎.spass. اختر هذا الملف هنا وأدخل كلمة المرور نفسها.';
+
+  @override
+  String get importHowText =>
+      'قائمة في الملاحظات أو واتساب: انسخ النص واضغط «لصق نص».';
+
+  @override
+  String get importSpassTitle => 'ملف Samsung Pass';
+
+  @override
+  String get importSpassBody =>
+      'هذا الملف مشفّر. أدخل كلمة المرور التي عيّنتها عند التصدير من Samsung Pass.';
+
+  @override
+  String get importSpassPassword => 'كلمة مرور التصدير';
+
+  @override
+  String get importSpassOpen => 'فتح';
+
+  @override
+  String get importSpassWrong => 'كلمة المرور خاطئة أو الملف تالف.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'لا يصدّر Samsung Pass رقم البطاقة كاملًا. أول 6 أرقام: $first، آخر 4 أرقام: $last.';
+  }
 }

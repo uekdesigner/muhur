@@ -1510,10 +1510,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'अब भरोसेमंद व्यक्ति अपने फ़ोन से यह QR कोड स्कैन करें। जब उनकी स्क्रीन पर “सेव हो गया” दिखे, तो नीचे वाला बटन दबाएँ।';
-
-  @override
-  String get trustedDoneBtn => 'हो गया, सेव हुआ';
+      'अब भरोसेमंद व्यक्ति अपने फ़ोन से यह QR कोड स्कैन करें। फिर उनकी स्क्रीन पर एक पुष्टि कोड दिखेगा; पूरा करने के लिए उसे नीचे वाले बटन से स्कैन करें।';
 
   @override
   String trustedAdded(String name) {
@@ -1587,4 +1584,218 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get rn120 =>
       '• भरोसेमंद लोग: मास्टर पासवर्ड भूलने पर कोई करीबी, जैसे पति/पत्नी या बच्चा, आपका वॉल्ट खोलने में मदद कर सकता है। दो फ़ोन साथ-साथ, QR कोड से; बिना इंटरनेट और मुफ़्त। सेटिंग → सुरक्षा → भरोसेमंद लोग।\n• लॉक स्क्रीन पर “पासवर्ड भूल गए” जोड़ा गया।';
+
+  @override
+  String get importTitle => 'दूसरे ऐप से इंपोर्ट करें';
+
+  @override
+  String get importDesc =>
+      'Google पासवर्ड मैनेजर, Samsung Pass, Bitwarden, Proton Pass, 1Password और दूसरे ऐप से, या आपके नोट्स की सूची से।';
+
+  @override
+  String get importProBody =>
+      'दूसरे पासवर्ड मैनेजर या अपनी सूची से सारी एंट्री एक बार में MÜHÜR में लाना Pro सुविधा है।';
+
+  @override
+  String get importIntro =>
+      'दूसरे ऐप से एक्सपोर्ट की गई फ़ाइल चुनें, या अपनी पासवर्ड सूची टेक्स्ट के रूप में पेस्ट करें। फ़ाइल और टेक्स्ट सिर्फ़ इसी फ़ोन पर पढ़े जाते हैं; इंटरनेट इस्तेमाल नहीं होता। पहले आप एंट्री देखेंगे, और आपकी पुष्टि के बिना कुछ नहीं जोड़ा जाएगा।';
+
+  @override
+  String get importPick => 'फ़ाइल चुनें';
+
+  @override
+  String get importHowTitle => 'फ़ाइल कैसे मिलेगी?';
+
+  @override
+  String get importHowGoogle =>
+      'Google पासवर्ड मैनेजर: पासवर्ड मैनेजर खोलें → सेटिंग → पासवर्ड एक्सपोर्ट करें।';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Apple पासवर्ड, Firefox, Edge: ऐप की सेटिंग में “एक्सपोर्ट” चुनें और CSV फ़ॉर्मैट चुनें।';
+
+  @override
+  String get importHowExcel =>
+      'अपनी सूची: Excel में “CSV” के रूप में सेव करें। पहली पंक्ति में साइट, यूज़रनेम और पासवर्ड जैसे कॉलम नाम अपने-आप पहचाने जाते हैं।';
+
+  @override
+  String get importBadFile =>
+      'यह फ़ाइल पढ़ी नहीं जा सकी। CSV, टेक्स्ट या Samsung Pass (.spass) फ़ाइल चुनें।';
+
+  @override
+  String get importEmpty => 'फ़ाइल में इंपोर्ट करने लायक कोई एंट्री नहीं मिली।';
+
+  @override
+  String importDetected(String source) {
+    return 'पहचाना गया फ़ॉर्मैट: $source';
+  }
+
+  @override
+  String get importMapTitle => 'कॉलम मिलाएँ';
+
+  @override
+  String get importMapHint =>
+      'कॉलम के नाम पहचाने नहीं गए। हर कॉलम में क्या है, चुनें; उसके नीचे फ़ाइल से एक उदाहरण दिखता है।';
+
+  @override
+  String get importHasHeader => 'पहली पंक्ति में कॉलम के नाम हैं';
+
+  @override
+  String importColumnN(int n) {
+    return 'कॉलम $n';
+  }
+
+  @override
+  String get importColIgnore => 'इस्तेमाल न करें';
+
+  @override
+  String get importColTitle => 'शीर्षक';
+
+  @override
+  String get importColUrl => 'वेब पता';
+
+  @override
+  String get importColUser => 'यूज़रनेम / ईमेल';
+
+  @override
+  String get importColPassword => 'पासवर्ड';
+
+  @override
+  String get importColTotp => '2FA कुंजी';
+
+  @override
+  String get importColNotes => 'नोट';
+
+  @override
+  String get importNext => 'जारी रखें';
+
+  @override
+  String get importNeedPassword =>
+      'पासवर्ड का कॉलम चुनें, या यूज़रनेम का कॉलम शीर्षक या वेब पते के कॉलम के साथ चुनें।';
+
+  @override
+  String get importReviewTitle => 'एंट्री देखें';
+
+  @override
+  String get importReviewHint =>
+      'जो नहीं जोड़ना है, उसका निशान हटाएँ। किसी एंट्री की श्रेणी बदलने के लिए दाईं ओर के आइकन पर टैप करें।';
+
+  @override
+  String get importNew => 'नई';
+
+  @override
+  String get importChanged => 'अलग पासवर्ड';
+
+  @override
+  String get importChangedHint =>
+      'यह MÜHÜR में उसी साइट और यूज़रनेम के साथ पहले से है, पर पासवर्ड अलग है। चुनने पर पासवर्ड अपडेट होगा; पुराना पासवर्ड इतिहास में रहेगा।';
+
+  @override
+  String get importSame => 'MÜHÜR में पहले से हैं';
+
+  @override
+  String get importSameHint =>
+      'ये एंट्री MÜHÜR में पहले से हैं और इंपोर्ट नहीं होंगी।';
+
+  @override
+  String get importChangeCategory => 'श्रेणी बदलें';
+
+  @override
+  String importGo(int n) {
+    return 'इंपोर्ट करें ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'इंपोर्ट हो रहा है… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'इंपोर्ट पूरा हुआ';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'जोड़ी गईं: $added · पासवर्ड अपडेट: $updated · छोड़ी गईं: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'ज़रूरी: चुनी गई फ़ाइल में आपके पासवर्ड खुले टेक्स्ट में हैं। कृपया इसे फ़ोन से (जैसे डाउनलोड फ़ोल्डर से) और अगर कंप्यूटर पर भी है तो वहाँ से मिटा दें।';
+
+  @override
+  String get importUntitled => 'बिना शीर्षक की एंट्री';
+
+  @override
+  String get trustedConfirmScan => 'पुष्टि कोड स्कैन करें';
+
+  @override
+  String get trustedConfirmHint =>
+      'दूसरे फ़ोन पर दिख रहा पुष्टि कोड स्कैन करें';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'आख़िरी कदम: $name अपने फ़ोन से यह पुष्टि कोड स्कैन करें। इसके बिना जोड़ना पूरा नहीं होगा।';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'यह पुष्टि कोड इस प्रक्रिया का नहीं है। दूसरे फ़ोन पर अभी दिख रहा कोड स्कैन करें।';
+
+  @override
+  String get trustedHelpNone =>
+      'आपके पास अभी किसी का रिकवरी हिस्सा नहीं है। जब कोई करीबी आपको भरोसेमंद व्यक्ति के रूप में जोड़े, तो इस स्क्रीन पर “भरोसेमंद व्यक्ति बनें” पर टैप करें और कदम पूरे करें।';
+
+  @override
+  String get importPaste => 'टेक्स्ट पेस्ट करें';
+
+  @override
+  String get importPasteTitle => 'टेक्स्ट से इंपोर्ट';
+
+  @override
+  String get importPasteHint =>
+      'नोट्स, WhatsApp या कहीं और से अपनी पासवर्ड सूची यहाँ पेस्ट करें। एंट्री के बीच खाली पंक्ति हो तो वे बेहतर पहचानी जाती हैं; “यूज़रनेम:” और “पासवर्ड:” जैसे लेबल भी समझे जाते हैं।';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nयूज़रनेम: ali@gmail.com\nपासवर्ड: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'क्लिपबोर्ड से पेस्ट करें';
+
+  @override
+  String get importNothingFound =>
+      'टेक्स्ट में पासवर्ड या यूज़रनेम वाली कोई एंट्री नहीं मिली।';
+
+  @override
+  String get importDeleteText =>
+      'ज़रूरी: पेस्ट किया गया टेक्स्ट जहाँ से कॉपी किया था (नोट्स, WhatsApp आदि), वहाँ अब भी खुला पड़ा है। इंपोर्ट सही है तो उसे वहाँ से मिटाने की सलाह है। क्लिपबोर्ड साफ़ कर दिया गया है।';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: Samsung Pass की सेटिंग में “डेटा एक्सपोर्ट करें” से पासवर्ड सेट करें; एक .spass फ़ाइल बनेगी। वह फ़ाइल यहाँ चुनें और वही पासवर्ड डालें।';
+
+  @override
+  String get importHowText =>
+      'नोट्स या WhatsApp की सूची: टेक्स्ट कॉपी करें और “टेक्स्ट पेस्ट करें” पर टैप करें।';
+
+  @override
+  String get importSpassTitle => 'Samsung Pass फ़ाइल';
+
+  @override
+  String get importSpassBody =>
+      'यह फ़ाइल एन्क्रिप्टेड है। Samsung Pass से एक्सपोर्ट करते समय रखा गया पासवर्ड डालें।';
+
+  @override
+  String get importSpassPassword => 'एक्सपोर्ट पासवर्ड';
+
+  @override
+  String get importSpassOpen => 'खोलें';
+
+  @override
+  String get importSpassWrong => 'पासवर्ड गलत है या फ़ाइल खराब है।';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass पूरा कार्ड नंबर एक्सपोर्ट नहीं करता। पहले 6 अंक: $first, आख़िरी 4 अंक: $last।';
+  }
 }

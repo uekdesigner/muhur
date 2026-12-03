@@ -76,6 +76,25 @@ class _TrustedScreenState extends State<TrustedScreen> {
     return ok == true;
   }
 
+  /// Sizde kimsenin parçası yokken "Kurtarmaya yardım et": ne yapılacağını anlat.
+  Future<void> _explainHelp() async {
+    final t = AppLocalizations.of(context)!;
+    await showDialog<void>(
+      context: context,
+      builder: (c) => ScrollDialog(
+        title: Text(t.trustedHelp),
+        content: Text(t.trustedHelpNone),
+        actions: [
+          RoundIconButton(
+            icon: Icons.close,
+            tooltip: t.close,
+            onPressed: () => Navigator.pop(c),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _removeMine(RecoverySlot s) async {
     final t = AppLocalizations.of(context)!;
     if (!await _confirm(t.trustedRemove, t.trustedRemoveMineBody(s.name))) return;
@@ -138,7 +157,7 @@ class _TrustedScreenState extends State<TrustedScreen> {
           const SizedBox(height: 8),
           OutlinedButton.icon(
             onPressed: _theirs.isEmpty
-                ? null
+                ? _explainHelp
                 : () => _push(_HelpRecoverPage(auth: widget.auth)),
             icon: const Icon(Icons.lock_open),
             label: Text(t.trustedHelp),
@@ -209,10 +228,23 @@ class _AddGuardianPageState extends State<_AddGuardianPage> {
     }
   }
 
-  Future<void> _done() async {
+  Future<void> _confirm() async {
     final t = AppLocalizations.of(context)!;
     final p = _pending;
     if (p == null) return;
+    final qr = await scanRecoveryQr(
+      context,
+      prefix: RecoveryService.prefixConfirm,
+      title: t.trustedAdd,
+      hint: t.trustedConfirmHint,
+    );
+    if (qr == null || !mounted) return;
+    if (qr != p.confirm) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(t.trustedConfirmWrong)),
+      );
+      return;
+    }
     await RecoveryService.instance.commit(p);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -258,9 +290,9 @@ class _AddGuardianPageState extends State<_AddGuardianPage> {
                 RecoveryQr(p.qr),
                 const SizedBox(height: 24),
                 FilledButton.icon(
-                  onPressed: _done,
-                  icon: const Icon(Icons.check),
-                  label: Text(t.trustedDoneBtn),
+                  onPressed: _confirm,
+                  icon: const Icon(Icons.qr_code_scanner),
+                  label: Text(t.trustedConfirmScan),
                 ),
               ],
       ),
@@ -281,6 +313,7 @@ class _BecomeGuardianPage extends StatefulWidget {
 class _BecomeGuardianPageState extends State<_BecomeGuardianPage> {
   GuardianPairing? _pairing;
   String? _owner;
+  String? _confirmQr;
   bool _busy = false;
 
   @override
@@ -304,8 +337,13 @@ class _BecomeGuardianPageState extends State<_BecomeGuardianPage> {
     if (qr == null || !mounted) return;
     setState(() => _busy = true);
     try {
-      final owner = await RecoveryService.instance.acceptShare(pairing, qr, widget.auth.dek);
-      if (mounted) setState(() => _owner = owner);
+      final r = await RecoveryService.instance.acceptShare(pairing, qr, widget.auth.dek);
+      if (mounted) {
+        setState(() {
+          _owner = r.owner;
+          _confirmQr = r.confirm;
+        });
+      }
     } on RecoveryException {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.trustedUnknown)));
@@ -334,6 +372,10 @@ class _BecomeGuardianPageState extends State<_BecomeGuardianPage> {
                   textAlign: TextAlign.center,
                   style: TextStyle(color: MuhurColors.cream, fontSize: 18, height: 1.4),
                 ),
+                const SizedBox(height: 16),
+                RecoveryText(t.trustedConfirmShow(owner)),
+                const SizedBox(height: 16),
+                if (_confirmQr != null) RecoveryQr(_confirmQr!),
                 const SizedBox(height: 24),
                 FilledButton(
                   onPressed: () => Navigator.pop(context),

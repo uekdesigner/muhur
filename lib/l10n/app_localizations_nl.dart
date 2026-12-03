@@ -1518,10 +1518,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'Laat de vertrouwde persoon nu deze QR-code scannen met de eigen telefoon. Zodra daar “Opgeslagen” staat, tik je op de knop hieronder.';
-
-  @override
-  String get trustedDoneBtn => 'Klaar, opgeslagen';
+      'Laat de vertrouwde persoon nu deze QR-code scannen met de eigen telefoon. Daarna verschijnt daar een bevestigingscode; scan die met de knop hieronder om af te ronden.';
 
   @override
   String trustedAdded(String name) {
@@ -1594,4 +1591,219 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get rn120 =>
       '• Vertrouwde personen: als je je hoofdwachtwoord vergeet, kan iemand die dicht bij je staat, zoals je partner of kind, je helpen je kluis te openen. Twee telefoons naast elkaar, met QR-codes; zonder internet en gratis. Instellingen → Beveiliging → Vertrouwde personen.\n• “Wachtwoord vergeten” is toegevoegd aan het vergrendelscherm.';
+
+  @override
+  String get importTitle => 'Importeren uit andere app';
+
+  @override
+  String get importDesc =>
+      'Google Wachtwoordmanager, Samsung Pass, Bitwarden, Proton Pass, 1Password en andere, of een lijst uit je notities.';
+
+  @override
+  String get importProBody =>
+      'Je items uit een andere wachtwoordmanager of je eigen lijst in één keer naar MÜHÜR overzetten is een Pro-functie.';
+
+  @override
+  String get importIntro =>
+      'Kies een bestand dat uit een andere app is geëxporteerd, of plak je wachtwoordlijst als tekst. Bestanden en tekst worden alleen op deze telefoon gelezen; er wordt geen internet gebruikt. Je controleert de items eerst en er wordt niets toegevoegd zonder jouw bevestiging.';
+
+  @override
+  String get importPick => 'Bestand kiezen';
+
+  @override
+  String get importHowTitle => 'Hoe krijg ik het bestand?';
+
+  @override
+  String get importHowGoogle =>
+      'Google Wachtwoordmanager: open Wachtwoordmanager → Instellingen → Wachtwoorden exporteren.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Apple Wachtwoorden, Firefox, Edge: gebruik “Exporteren” in de instellingen van de app en kies CSV.';
+
+  @override
+  String get importHowExcel =>
+      'Je eigen lijst: sla hem in Excel op als “CSV”. Kolomnamen zoals Site, Gebruikersnaam en Wachtwoord in de eerste rij worden automatisch herkend.';
+
+  @override
+  String get importBadFile =>
+      'Dit bestand kan niet worden gelezen. Kies een CSV-, tekst- of Samsung Pass-bestand (.spass).';
+
+  @override
+  String get importEmpty =>
+      'Er zijn geen items om te importeren gevonden in het bestand.';
+
+  @override
+  String importDetected(String source) {
+    return 'Herkend formaat: $source';
+  }
+
+  @override
+  String get importMapTitle => 'Kolommen koppelen';
+
+  @override
+  String get importMapHint =>
+      'De kolomnamen worden niet herkend. Kies wat elke kolom bevat; eronder staat een voorbeeldwaarde uit het bestand.';
+
+  @override
+  String get importHasHeader => 'Eerste rij bevat kolomnamen';
+
+  @override
+  String importColumnN(int n) {
+    return 'Kolom $n';
+  }
+
+  @override
+  String get importColIgnore => 'Niet gebruiken';
+
+  @override
+  String get importColTitle => 'Titel';
+
+  @override
+  String get importColUrl => 'Webadres';
+
+  @override
+  String get importColUser => 'Gebruikersnaam / e-mail';
+
+  @override
+  String get importColPassword => 'Wachtwoord';
+
+  @override
+  String get importColTotp => '2FA-sleutel';
+
+  @override
+  String get importColNotes => 'Notitie';
+
+  @override
+  String get importNext => 'Doorgaan';
+
+  @override
+  String get importNeedPassword =>
+      'Kies een kolom Wachtwoord, of een kolom Gebruikersnaam samen met een kolom Titel of Webadres.';
+
+  @override
+  String get importReviewTitle => 'Items controleren';
+
+  @override
+  String get importReviewHint =>
+      'Vink uit wat je niet wilt toevoegen. Tik rechts op het pictogram om de categorie van een item te wijzigen.';
+
+  @override
+  String get importNew => 'Nieuw';
+
+  @override
+  String get importChanged => 'Ander wachtwoord';
+
+  @override
+  String get importChangedHint =>
+      'Staat al in MÜHÜR met dezelfde site en gebruikersnaam, maar met een ander wachtwoord. Als je het aanvinkt, wordt het wachtwoord bijgewerkt; het oude blijft in de wachtwoordgeschiedenis.';
+
+  @override
+  String get importSame => 'Al in MÜHÜR';
+
+  @override
+  String get importSameHint =>
+      'Deze items staan al in MÜHÜR en worden niet geïmporteerd.';
+
+  @override
+  String get importChangeCategory => 'Categorie wijzigen';
+
+  @override
+  String importGo(int n) {
+    return 'Importeren ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'Bezig met importeren… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'Importeren voltooid';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'Toegevoegd: $added · Wachtwoord bijgewerkt: $updated · Overgeslagen: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'Belangrijk: het gekozen bestand bevat je wachtwoorden als leesbare tekst. Verwijder het van je telefoon (bijvoorbeeld uit de map Downloads) en ook van je computer als het daar staat.';
+
+  @override
+  String get importUntitled => 'Item zonder titel';
+
+  @override
+  String get trustedConfirmScan => 'Bevestigingscode scannen';
+
+  @override
+  String get trustedConfirmHint =>
+      'Scan de bevestigingscode op de andere telefoon';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'Laatste stap: laat $name deze bevestigingscode scannen met de eigen telefoon. Pas dan is het toevoegen voltooid.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'Deze bevestigingscode hoort niet bij deze toevoeging. Scan de code die nu op de andere telefoon staat.';
+
+  @override
+  String get trustedHelpNone =>
+      'Je bewaart nog voor niemand een herstelstuk. Als iemand die dicht bij je staat jou toevoegt als vertrouwde persoon, tik dan op dit scherm op “Vertrouwde persoon worden” en volg de stappen.';
+
+  @override
+  String get importPaste => 'Tekst plakken';
+
+  @override
+  String get importPasteTitle => 'Importeren uit tekst';
+
+  @override
+  String get importPasteHint =>
+      'Plak hier je wachtwoordlijst uit Notities, WhatsApp of ergens anders. Items worden het best herkend als een lege regel ze scheidt; labels zoals “Gebruikersnaam:” en “Wachtwoord:” worden ook begrepen.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nGebruikersnaam: ali@gmail.com\nWachtwoord: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'Plakken van klembord';
+
+  @override
+  String get importNothingFound =>
+      'Er zijn geen items met een wachtwoord of gebruikersnaam in de tekst gevonden.';
+
+  @override
+  String get importDeleteText =>
+      'Belangrijk: de geplakte tekst staat nog leesbaar op de plek waar je hem hebt gekopieerd (Notities, WhatsApp enz.). Als het importeren klopt, raden we aan hem daar te verwijderen. Het klembord is gewist.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: gebruik “Gegevens exporteren” in de instellingen van Samsung Pass en stel een wachtwoord in; er ontstaat een .spass-bestand. Kies dat bestand hier en voer hetzelfde wachtwoord in.';
+
+  @override
+  String get importHowText =>
+      'Een lijst in Notities of WhatsApp: kopieer de tekst en tik op “Tekst plakken”.';
+
+  @override
+  String get importSpassTitle => 'Samsung Pass-bestand';
+
+  @override
+  String get importSpassBody =>
+      'Dit bestand is versleuteld. Voer het wachtwoord in dat je bij het exporteren uit Samsung Pass hebt ingesteld.';
+
+  @override
+  String get importSpassPassword => 'Exportwachtwoord';
+
+  @override
+  String get importSpassOpen => 'Openen';
+
+  @override
+  String get importSpassWrong => 'Verkeerd wachtwoord of beschadigd bestand.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass exporteert niet het volledige kaartnummer. Eerste 6 cijfers: $first, laatste 4 cijfers: $last.';
+  }
 }

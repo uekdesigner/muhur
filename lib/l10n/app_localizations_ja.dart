@@ -1451,10 +1451,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      '次に、信頼できる人が自分のスマホでこの QR コードを読み取ります。相手の画面に「保存しました」と表示されたら、下のボタンをタップしてください。';
-
-  @override
-  String get trustedDoneBtn => '完了（保存済み）';
+      '次に、信頼できる人が自分のスマホでこの QR コードを読み取ります。相手の画面に確認コードが表示されるので、下のボタンで読み取って完了してください。';
 
   @override
   String trustedAdded(String name) {
@@ -1526,4 +1523,213 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get rn120 =>
       '• 信頼できる人：マスターパスワードを忘れても、配偶者やお子さんなど身近な人が保管庫を開く手助けをしてくれます。2台のスマホを並べて QR コードで。インターネット不要、無料です。設定 → セキュリティ → 信頼できる人。\n• ロック画面に「パスワードを忘れた」を追加しました。';
+
+  @override
+  String get importTitle => '他のアプリからインポート';
+
+  @override
+  String get importDesc =>
+      'Google パスワード マネージャー、Samsung Pass、Bitwarden、Proton Pass、1Password など、またはメモのリストから。';
+
+  @override
+  String get importProBody =>
+      '他のパスワード管理アプリや自分のリストから項目をまとめて MÜHÜR に移すのは Pro 機能です。';
+
+  @override
+  String get importIntro =>
+      '他のアプリからエクスポートしたファイルを選ぶか、パスワードのリストをテキストとして貼り付けてください。ファイルとテキストはこのスマホの中だけで読み込まれ、インターネットは使いません。先に項目を確認でき、確定するまで何も追加されません。';
+
+  @override
+  String get importPick => 'ファイルを選択';
+
+  @override
+  String get importHowTitle => 'ファイルの用意のしかた';
+
+  @override
+  String get importHowGoogle =>
+      'Google パスワード マネージャー：パスワード マネージャーを開く → 設定 → パスワードをエクスポート。';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden、Proton Pass、1Password、LastPass、Dashlane、NordPass、Keeper、Apple パスワード、Firefox、Edge：アプリの設定にある「エクスポート」で CSV を選びます。';
+
+  @override
+  String get importHowExcel =>
+      '自分のリスト：Excel で「CSV」として保存します。1 行目に「サイト」「ユーザー名」「パスワード」などの列名があれば自動で認識されます。';
+
+  @override
+  String get importBadFile =>
+      'このファイルは読み込めませんでした。CSV、テキスト、または Samsung Pass（.spass）のファイルを選んでください。';
+
+  @override
+  String get importEmpty => 'ファイルにインポートできる項目が見つかりませんでした。';
+
+  @override
+  String importDetected(String source) {
+    return '認識した形式：$source';
+  }
+
+  @override
+  String get importMapTitle => '列の割り当て';
+
+  @override
+  String get importMapHint => '列名を認識できませんでした。各列の内容を選んでください。下にファイルの値の例が表示されます。';
+
+  @override
+  String get importHasHeader => '1 行目は列名';
+
+  @override
+  String importColumnN(int n) {
+    return '$n 列目';
+  }
+
+  @override
+  String get importColIgnore => '使わない';
+
+  @override
+  String get importColTitle => 'タイトル';
+
+  @override
+  String get importColUrl => 'ウェブアドレス';
+
+  @override
+  String get importColUser => 'ユーザー名 / メール';
+
+  @override
+  String get importColPassword => 'パスワード';
+
+  @override
+  String get importColTotp => '2FA キー';
+
+  @override
+  String get importColNotes => 'メモ';
+
+  @override
+  String get importNext => '次へ';
+
+  @override
+  String get importNeedPassword =>
+      '「パスワード」の列を選ぶか、「ユーザー名」の列と「タイトル」または「ウェブアドレス」の列を選んでください。';
+
+  @override
+  String get importReviewTitle => '項目の確認';
+
+  @override
+  String get importReviewHint =>
+      '追加しない項目はチェックを外してください。カテゴリを変えるには右のアイコンをタップします。';
+
+  @override
+  String get importNew => '新規';
+
+  @override
+  String get importChanged => 'パスワードが異なる';
+
+  @override
+  String get importChangedHint =>
+      '同じサイトとユーザー名で MÜHÜR に保存済みですが、パスワードが異なります。選択するとパスワードが更新され、古いものはパスワード履歴に残ります。';
+
+  @override
+  String get importSame => 'MÜHÜR に登録済み';
+
+  @override
+  String get importSameHint => 'これらの項目はすでに MÜHÜR にあるため、インポートされません。';
+
+  @override
+  String get importChangeCategory => 'カテゴリを変更';
+
+  @override
+  String importGo(int n) {
+    return 'インポート（$n）';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'インポート中… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'インポート完了';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return '追加：$added · パスワード更新：$updated · スキップ：$skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      '重要：選んだファイルにはパスワードが平文で入っています。スマホ（ダウンロード フォルダなど）と、パソコンにもある場合はそちらからも削除してください。';
+
+  @override
+  String get importUntitled => '無題の項目';
+
+  @override
+  String get trustedConfirmScan => '確認コードを読み取る';
+
+  @override
+  String get trustedConfirmHint => '相手のスマホの確認コードを読み取ってください';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return '最後のステップ：$name さんに自分のスマホでこの確認コードを読み取ってもらってください。読み取るまで追加は完了しません。';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'この確認コードは今回の追加のものではありません。相手のスマホに今表示されているコードを読み取ってください。';
+
+  @override
+  String get trustedHelpNone =>
+      'まだ誰の復元用データも預かっていません。身近な人があなたを信頼できる人として追加するときに、この画面で「信頼できる人になる」をタップして手順を進めてください。';
+
+  @override
+  String get importPaste => 'テキストを貼り付け';
+
+  @override
+  String get importPasteTitle => 'テキストからインポート';
+
+  @override
+  String get importPasteHint =>
+      'メモや WhatsApp などにあるパスワードのリストをここに貼り付けてください。項目の間に空行があるとより正確に認識されます。「ユーザー名:」「パスワード:」のようなラベルも理解されます。';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nユーザー名: ali@gmail.com\nパスワード: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'クリップボードから貼り付け';
+
+  @override
+  String get importNothingFound => 'テキストにパスワードやユーザー名を含む項目が見つかりませんでした。';
+
+  @override
+  String get importDeleteText =>
+      '重要：貼り付けたテキストは、コピー元（メモ、WhatsApp など）にまだそのまま残っています。インポートが正しければ、そちらから削除することをおすすめします。クリップボードは消去しました。';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass：Samsung Pass の設定にある「データをエクスポート」でパスワードを設定すると .spass ファイルができます。そのファイルをここで選び、同じパスワードを入力してください。';
+
+  @override
+  String get importHowText => 'メモや WhatsApp のリスト：テキストをコピーして「テキストを貼り付け」をタップします。';
+
+  @override
+  String get importSpassTitle => 'Samsung Pass ファイル';
+
+  @override
+  String get importSpassBody =>
+      'このファイルは暗号化されています。Samsung Pass からエクスポートしたときに設定したパスワードを入力してください。';
+
+  @override
+  String get importSpassPassword => 'エクスポート用パスワード';
+
+  @override
+  String get importSpassOpen => '開く';
+
+  @override
+  String get importSpassWrong => 'パスワードが違うか、ファイルが壊れています。';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass はカード番号全体をエクスポートしません。先頭 6 桁：$first、末尾 4 桁：$last。';
+  }
 }

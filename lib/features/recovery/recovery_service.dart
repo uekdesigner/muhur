@@ -33,12 +33,15 @@ class GuardianPairing {
 
 /// Sahip tarafı: güvenilir kişi parçayı kaydedene kadar bekleyen yuva.
 class PendingSlot {
-  PendingSlot(this.id, this.name, this.phone, this.wrap, this.qr);
+  PendingSlot(this.id, this.name, this.phone, this.wrap, this.qr, this.confirm);
   final String id;
   final String name;
   final List<int> phone;
   final List<int> wrap;
   final String qr;
+
+  /// Güvenilir kişinin telefonunda çıkacak onay kodu (MUHUR-P3:…).
+  final String confirm;
 }
 
 /// Sahip tarafı: kurtarma sırasında geçici anahtar ve gösterilecek QR.
@@ -65,6 +68,7 @@ class RecoveryService {
 
   static const prefixPair = 'MUHUR-P1:';
   static const prefixShare = 'MUHUR-P2:';
+  static const prefixConfirm = 'MUHUR-P3:';
   static const prefixRequest = 'MUHUR-R1:';
   static const prefixAnswer = 'MUHUR-R2:';
 
@@ -128,8 +132,9 @@ class RecoveryService {
         'owner': ownerName,
         'share': _b64(guardian),
       });
+      final confirm = '$prefixConfirm$id.${await _c.confirmTag(guardian)}';
       await _storage.write(key: _kOwnerName, value: ownerName);
-      return PendingSlot(id, guardianName, phone, wrap, qr);
+      return PendingSlot(id, guardianName, phone, wrap, qr, confirm);
     } catch (_) {
       throw RecoveryException();
     }
@@ -201,7 +206,13 @@ class RecoveryService {
 
   /// Sahibin gösterdiği QR'daki parçayı kendi kasa anahtarımızla ([dek])
   /// şifreleyip saklar; sahibin adını döner.
-  Future<String> acceptShare(GuardianPairing p, String shareQr, SecretKey dek) async {
+  /// Parçayı kendi kasasıyla şifreleyip saklar. Dönen kayıttaki onay kodu
+  /// sahibin telefonuna okutulur; ekleme orada ancak bununla tamamlanır.
+  Future<({String owner, String confirm})> acceptShare(
+    GuardianPairing p,
+    String shareQr,
+    SecretKey dek,
+  ) async {
     try {
       final data = await _c.open(prefixShare, p.keyPair, shareQr);
       final slot = data['slot'] as String;
@@ -211,7 +222,8 @@ class RecoveryService {
         ..removeWhere((m) => m['slot'] == slot)
         ..add({'slot': slot, 'owner': owner, 'at': _now(), 'enc': _b64(enc)});
       await _save(_kHeld, l);
-      return owner;
+      final share = _unb64(data['share'] as String);
+      return (owner: owner, confirm: '$prefixConfirm$slot.${await _c.confirmTag(share)}');
     } catch (_) {
       throw RecoveryException();
     }

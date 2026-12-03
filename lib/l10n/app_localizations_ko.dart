@@ -1457,10 +1457,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      '이제 신뢰할 수 있는 사람이 자신의 휴대폰으로 이 QR 코드를 스캔합니다. 상대 화면에 “저장됨”이 표시되면 아래 버튼을 누르세요.';
-
-  @override
-  String get trustedDoneBtn => '완료, 저장됨';
+      '이제 신뢰할 수 있는 사람이 자신의 휴대폰으로 이 QR 코드를 스캔합니다. 그러면 상대 화면에 확인 코드가 나타나니, 아래 버튼으로 스캔해 마무리하세요.';
 
   @override
   String trustedAdded(String name) {
@@ -1532,4 +1529,214 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get rn120 =>
       '• 신뢰할 수 있는 사람: 마스터 비밀번호를 잊어도 배우자나 자녀 같은 가까운 사람이 보관함을 여는 것을 도와줄 수 있습니다. 두 휴대폰을 나란히 두고 QR 코드로, 인터넷 없이 무료로. 설정 → 보안 → 신뢰할 수 있는 사람.\n• 잠금 화면에 “비밀번호를 잊었어요” 버튼이 추가되었습니다.';
+
+  @override
+  String get importTitle => '다른 앱에서 가져오기';
+
+  @override
+  String get importDesc =>
+      'Google 비밀번호 관리자, Samsung Pass, Bitwarden, Proton Pass, 1Password 등에서, 또는 메모에 적어 둔 목록에서.';
+
+  @override
+  String get importProBody =>
+      '다른 비밀번호 관리자나 직접 만든 목록의 항목을 한 번에 MÜHÜR로 옮기는 것은 Pro 기능입니다.';
+
+  @override
+  String get importIntro =>
+      '다른 앱에서 내보낸 파일을 선택하거나 비밀번호 목록을 텍스트로 붙여 넣으세요. 파일과 텍스트는 이 휴대폰에서만 읽히며 인터넷을 사용하지 않습니다. 항목을 먼저 확인하며, 확인하기 전에는 아무것도 추가되지 않습니다.';
+
+  @override
+  String get importPick => '파일 선택';
+
+  @override
+  String get importHowTitle => '파일은 어떻게 만드나요?';
+
+  @override
+  String get importHowGoogle =>
+      'Google 비밀번호 관리자: 비밀번호 관리자 열기 → 설정 → 비밀번호 내보내기.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Apple 암호, Firefox, Edge: 앱 설정의 “내보내기”에서 CSV를 선택하세요.';
+
+  @override
+  String get importHowExcel =>
+      '직접 만든 목록: Excel에서 “CSV”로 저장하세요. 첫 행에 사이트, 사용자 이름, 비밀번호 같은 열 이름이 있으면 자동으로 인식됩니다.';
+
+  @override
+  String get importBadFile =>
+      '이 파일을 읽을 수 없습니다. CSV, 텍스트 또는 Samsung Pass(.spass) 파일을 선택하세요.';
+
+  @override
+  String get importEmpty => '파일에서 가져올 항목을 찾지 못했습니다.';
+
+  @override
+  String importDetected(String source) {
+    return '인식된 형식: $source';
+  }
+
+  @override
+  String get importMapTitle => '열 연결';
+
+  @override
+  String get importMapHint =>
+      '열 이름을 인식하지 못했습니다. 각 열에 무엇이 들어 있는지 선택하세요. 아래에 파일의 예시 값이 표시됩니다.';
+
+  @override
+  String get importHasHeader => '첫 행이 열 이름';
+
+  @override
+  String importColumnN(int n) {
+    return '$n번째 열';
+  }
+
+  @override
+  String get importColIgnore => '사용 안 함';
+
+  @override
+  String get importColTitle => '제목';
+
+  @override
+  String get importColUrl => '웹 주소';
+
+  @override
+  String get importColUser => '사용자 이름 / 이메일';
+
+  @override
+  String get importColPassword => '비밀번호';
+
+  @override
+  String get importColTotp => '2FA 키';
+
+  @override
+  String get importColNotes => '메모';
+
+  @override
+  String get importNext => '계속';
+
+  @override
+  String get importNeedPassword =>
+      '비밀번호 열을 선택하거나, 사용자 이름 열과 함께 제목 또는 웹 주소 열을 선택하세요.';
+
+  @override
+  String get importReviewTitle => '항목 검토';
+
+  @override
+  String get importReviewHint =>
+      '추가하지 않을 항목은 선택을 해제하세요. 항목의 카테고리를 바꾸려면 오른쪽 아이콘을 누르세요.';
+
+  @override
+  String get importNew => '새 항목';
+
+  @override
+  String get importChanged => '비밀번호 다름';
+
+  @override
+  String get importChangedHint =>
+      '같은 사이트와 사용자 이름으로 MÜHÜR에 이미 있지만 비밀번호가 다릅니다. 선택하면 비밀번호가 업데이트되고 이전 비밀번호는 기록에 남습니다.';
+
+  @override
+  String get importSame => 'MÜHÜR에 이미 있음';
+
+  @override
+  String get importSameHint => '이 항목들은 이미 MÜHÜR에 있어 가져오지 않습니다.';
+
+  @override
+  String get importChangeCategory => '카테고리 변경';
+
+  @override
+  String importGo(int n) {
+    return '가져오기 ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return '가져오는 중… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => '가져오기 완료';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return '추가: $added · 비밀번호 업데이트: $updated · 건너뜀: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      '중요: 선택한 파일에는 비밀번호가 일반 텍스트로 들어 있습니다. 휴대폰(예: 다운로드 폴더)과, 컴퓨터에도 있다면 컴퓨터에서도 삭제하세요.';
+
+  @override
+  String get importUntitled => '제목 없는 항목';
+
+  @override
+  String get trustedConfirmScan => '확인 코드 스캔';
+
+  @override
+  String get trustedConfirmHint => '상대 휴대폰의 확인 코드를 스캔하세요';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return '마지막 단계: $name 님이 자신의 휴대폰으로 이 확인 코드를 스캔하게 하세요. 스캔하기 전에는 추가가 완료되지 않습니다.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      '이 확인 코드는 이번 추가에 해당하지 않습니다. 상대 휴대폰에 지금 표시된 코드를 스캔하세요.';
+
+  @override
+  String get trustedHelpNone =>
+      '아직 다른 사람의 복구 조각을 보관하고 있지 않습니다. 가까운 사람이 나를 신뢰할 수 있는 사람으로 추가할 때 이 화면에서 “신뢰할 수 있는 사람 되기” 버튼을 누르고 단계를 따르세요.';
+
+  @override
+  String get importPaste => '텍스트 붙여넣기';
+
+  @override
+  String get importPasteTitle => '텍스트에서 가져오기';
+
+  @override
+  String get importPasteHint =>
+      '메모, WhatsApp 등에 있는 비밀번호 목록을 여기에 붙여 넣으세요. 항목 사이에 빈 줄이 있으면 더 잘 인식됩니다. “아이디:”, “비밀번호:” 같은 라벨도 인식됩니다.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\n아이디: ali@gmail.com\n비밀번호: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => '클립보드에서 붙여넣기';
+
+  @override
+  String get importNothingFound => '텍스트에서 비밀번호나 사용자 이름이 있는 항목을 찾지 못했습니다.';
+
+  @override
+  String get importDeleteText =>
+      '중요: 붙여 넣은 텍스트는 복사해 온 곳(메모, WhatsApp 등)에 그대로 남아 있습니다. 가져오기가 올바르다면 그곳에서 삭제하는 것이 좋습니다. 클립보드는 비웠습니다.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: Samsung Pass 설정의 “데이터 내보내기”에서 비밀번호를 정하면 .spass 파일이 만들어집니다. 그 파일을 여기에서 선택하고 같은 비밀번호를 입력하세요.';
+
+  @override
+  String get importHowText => '메모나 WhatsApp의 목록: 텍스트를 복사한 뒤 “텍스트 붙여넣기”를 누르세요.';
+
+  @override
+  String get importSpassTitle => 'Samsung Pass 파일';
+
+  @override
+  String get importSpassBody =>
+      '이 파일은 암호화되어 있습니다. Samsung Pass에서 내보낼 때 정한 비밀번호를 입력하세요.';
+
+  @override
+  String get importSpassPassword => '내보내기 비밀번호';
+
+  @override
+  String get importSpassOpen => '열기';
+
+  @override
+  String get importSpassWrong => '비밀번호가 틀렸거나 파일이 손상되었습니다.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass는 카드 번호 전체를 내보내지 않습니다. 앞 6자리: $first, 뒤 4자리: $last.';
+  }
 }

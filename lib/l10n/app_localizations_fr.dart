@@ -1523,10 +1523,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'La personne de confiance scanne maintenant ce code QR avec son téléphone. Quand son écran affiche « Enregistré », touchez le bouton ci-dessous.';
-
-  @override
-  String get trustedDoneBtn => 'C\'est enregistré';
+      'La personne de confiance scanne maintenant ce code QR avec son téléphone. Un code de confirmation s\'affichera ensuite sur son écran ; scannez-le avec le bouton ci-dessous pour terminer.';
 
   @override
   String trustedAdded(String name) {
@@ -1601,4 +1598,220 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rn120 =>
       '• Personnes de confiance : si vous oubliez votre mot de passe principal, un proche, comme votre conjoint ou votre enfant, peut vous aider à ouvrir votre coffre. Deux téléphones côte à côte, avec des codes QR ; sans Internet et gratuit. Réglages → Sécurité → Personnes de confiance.\n• « Mot de passe oublié » a été ajouté à l\'écran de verrouillage.';
+
+  @override
+  String get importTitle => 'Importer depuis une autre appli';
+
+  @override
+  String get importDesc =>
+      'Gestionnaire de mots de passe de Google, Samsung Pass, Bitwarden, Proton Pass, 1Password et d\'autres, ou une liste de vos notes.';
+
+  @override
+  String get importProBody =>
+      'Transférer en une fois vos entrées d\'un autre gestionnaire de mots de passe ou de votre propre liste vers MÜHÜR est une fonctionnalité Pro.';
+
+  @override
+  String get importIntro =>
+      'Choisissez un fichier exporté depuis une autre appli ou collez votre liste de mots de passe sous forme de texte. Les fichiers et le texte sont lus uniquement sur ce téléphone ; aucune connexion Internet n\'est utilisée. Vous vérifiez d\'abord les entrées, et rien n\'est ajouté sans votre confirmation.';
+
+  @override
+  String get importPick => 'Choisir un fichier';
+
+  @override
+  String get importHowTitle => 'Comment obtenir le fichier ?';
+
+  @override
+  String get importHowGoogle =>
+      'Gestionnaire de mots de passe de Google : ouvrez le Gestionnaire → Paramètres → Exporter les mots de passe.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Mots de passe Apple, Firefox, Edge : utilisez « Exporter » dans les réglages de l\'appli et choisissez CSV.';
+
+  @override
+  String get importHowExcel =>
+      'Votre propre liste : enregistrez-la depuis Excel au format « CSV ». Les noms de colonnes comme Site, Identifiant et Mot de passe sur la première ligne sont reconnus automatiquement.';
+
+  @override
+  String get importBadFile =>
+      'Impossible de lire ce fichier. Choisissez un fichier CSV, texte ou Samsung Pass (.spass).';
+
+  @override
+  String get importEmpty =>
+      'Aucune entrée à importer n\'a été trouvée dans le fichier.';
+
+  @override
+  String importDetected(String source) {
+    return 'Format reconnu : $source';
+  }
+
+  @override
+  String get importMapTitle => 'Associer les colonnes';
+
+  @override
+  String get importMapHint =>
+      'Les noms de colonnes n\'ont pas été reconnus. Choisissez ce que contient chaque colonne ; une valeur d\'exemple du fichier s\'affiche en dessous.';
+
+  @override
+  String get importHasHeader =>
+      'La première ligne contient les noms de colonnes';
+
+  @override
+  String importColumnN(int n) {
+    return 'Colonne $n';
+  }
+
+  @override
+  String get importColIgnore => 'Ne pas utiliser';
+
+  @override
+  String get importColTitle => 'Titre';
+
+  @override
+  String get importColUrl => 'Adresse web';
+
+  @override
+  String get importColUser => 'Identifiant / e-mail';
+
+  @override
+  String get importColPassword => 'Mot de passe';
+
+  @override
+  String get importColTotp => 'Clé 2FA';
+
+  @override
+  String get importColNotes => 'Note';
+
+  @override
+  String get importNext => 'Continuer';
+
+  @override
+  String get importNeedPassword =>
+      'Choisissez une colonne Mot de passe, ou une colonne Identifiant avec une colonne Titre ou Adresse web.';
+
+  @override
+  String get importReviewTitle => 'Vérifier les entrées';
+
+  @override
+  String get importReviewHint =>
+      'Décochez ce que vous ne voulez pas ajouter. Pour changer la catégorie d\'une entrée, touchez l\'icône à droite.';
+
+  @override
+  String get importNew => 'Nouvelles';
+
+  @override
+  String get importChanged => 'Mot de passe différent';
+
+  @override
+  String get importChangedHint =>
+      'Déjà enregistrée dans MÜHÜR avec le même site et le même identifiant, mais avec un autre mot de passe. Si elle est cochée, le mot de passe est mis à jour ; l\'ancien reste dans l\'historique.';
+
+  @override
+  String get importSame => 'Déjà dans MÜHÜR';
+
+  @override
+  String get importSameHint =>
+      'Ces entrées sont déjà dans MÜHÜR et ne seront pas importées.';
+
+  @override
+  String get importChangeCategory => 'Changer de catégorie';
+
+  @override
+  String importGo(int n) {
+    return 'Importer ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'Importation… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'Importation terminée';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'Ajoutées : $added · Mot de passe mis à jour : $updated · Ignorées : $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'Important : le fichier choisi contient vos mots de passe en clair. Supprimez-le de votre téléphone (par exemple du dossier Téléchargements) et de votre ordinateur s\'il s\'y trouve aussi.';
+
+  @override
+  String get importUntitled => 'Entrée sans titre';
+
+  @override
+  String get trustedConfirmScan => 'Scanner le code de confirmation';
+
+  @override
+  String get trustedConfirmHint =>
+      'Scannez le code de confirmation de l\'autre téléphone';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'Dernière étape : $name doit scanner ce code de confirmation avec son propre téléphone. L\'ajout n\'est pas terminé avant.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'Ce code de confirmation ne correspond pas à cet ajout. Scannez le code affiché actuellement sur l\'autre téléphone.';
+
+  @override
+  String get trustedHelpNone =>
+      'Vous ne gardez encore la pièce de récupération de personne. Quand un proche vous ajoute comme personne de confiance, touchez « Devenir personne de confiance » sur cet écran et suivez les étapes.';
+
+  @override
+  String get importPaste => 'Coller du texte';
+
+  @override
+  String get importPasteTitle => 'Importer depuis du texte';
+
+  @override
+  String get importPasteHint =>
+      'Collez ici votre liste de mots de passe provenant de Notes, WhatsApp ou d\'ailleurs. Les entrées sont mieux reconnues si une ligne vide les sépare ; les libellés comme « Identifiant : » et « Mot de passe : » sont aussi compris.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nIdentifiant : ali@gmail.com\nMot de passe : ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'Coller depuis le presse-papiers';
+
+  @override
+  String get importNothingFound =>
+      'Aucune entrée avec un mot de passe ou un identifiant n\'a été trouvée dans le texte.';
+
+  @override
+  String get importDeleteText =>
+      'Important : le texte collé est toujours en clair à l\'endroit d\'où vous l\'avez copié (Notes, WhatsApp, etc.). Si l\'importation est correcte, nous vous conseillons de l\'y supprimer. Le presse-papiers a été vidé.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass : dans les réglages de Samsung Pass, utilisez « Exporter les données » et définissez un mot de passe ; un fichier .spass est créé. Choisissez ce fichier ici et saisissez le même mot de passe.';
+
+  @override
+  String get importHowText =>
+      'Une liste dans Notes ou WhatsApp : copiez le texte et touchez « Coller du texte ».';
+
+  @override
+  String get importSpassTitle => 'Fichier Samsung Pass';
+
+  @override
+  String get importSpassBody =>
+      'Ce fichier est chiffré. Saisissez le mot de passe défini lors de l\'exportation depuis Samsung Pass.';
+
+  @override
+  String get importSpassPassword => 'Mot de passe d\'exportation';
+
+  @override
+  String get importSpassOpen => 'Ouvrir';
+
+  @override
+  String get importSpassWrong => 'Mot de passe incorrect ou fichier endommagé.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass n\'exporte pas le numéro de carte complet. 6 premiers chiffres : $first, 4 derniers chiffres : $last.';
+  }
 }

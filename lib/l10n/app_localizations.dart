@@ -2731,14 +2731,8 @@ abstract class AppLocalizations {
   /// No description provided for @trustedStep2.
   ///
   /// In en, this message translates to:
-  /// **'Now the trusted person scans this QR code with their phone. When their screen says “Saved”, tap the button below.'**
+  /// **'Now the trusted person scans this QR code with their phone. Their screen will then show a confirmation code; scan it with the button below to finish.'**
   String get trustedStep2;
-
-  /// No description provided for @trustedDoneBtn.
-  ///
-  /// In en, this message translates to:
-  /// **'Done, it\'s saved'**
-  String get trustedDoneBtn;
 
   /// No description provided for @trustedAdded.
   ///
@@ -2847,6 +2841,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'• Trusted people: if you forget your master password, someone close to you, like your spouse or child, can help you open your vault. Two phones side by side, with QR codes; no internet needed, and it\'s free. Settings → Security → Trusted people.\n• “Forgot password” was added to the lock screen.'**
   String get rn120;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from another app'**
+  String get importTitle;
+
+  /// No description provided for @importDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Password Manager, Samsung Pass, Bitwarden, Proton Pass, 1Password and others, or a list from your notes.'**
+  String get importDesc;
+
+  /// No description provided for @importProBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving your entries from another password manager or your own list into MÜHÜR in one go is a Pro feature.'**
+  String get importProBody;
+
+  /// No description provided for @importIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file exported from another app, or paste your password list as text. Files and text are read only on this phone; no internet is used. You\'ll review the entries first, and nothing is added until you confirm.'**
+  String get importIntro;
+
+  /// No description provided for @importPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get importPick;
+
+  /// No description provided for @importHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I get the file?'**
+  String get importHowTitle;
+
+  /// No description provided for @importHowGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Password Manager: open Password Manager → Settings → Export passwords.'**
+  String get importHowGoogle;
+
+  /// No description provided for @importHowOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Apple Passwords, Firefox, Edge: use “Export” in the app\'s settings and pick CSV.'**
+  String get importHowOther;
+
+  /// No description provided for @importHowExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own list: save it from Excel as “CSV”. Column names like Site, Username and Password in the first row are recognized automatically.'**
+  String get importHowExcel;
+
+  /// No description provided for @importBadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file couldn\'t be read. Choose a CSV, text or Samsung Pass (.spass) file.'**
+  String get importBadFile;
+
+  /// No description provided for @importEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries to import were found in the file.'**
+  String get importEmpty;
+
+  /// No description provided for @importDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognized format: {source}'**
+  String importDetected(String source);
+
+  /// No description provided for @importMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match columns'**
+  String get importMapTitle;
+
+  /// No description provided for @importMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The column names weren\'t recognized. Choose what each column contains; a sample value from the file is shown under each one.'**
+  String get importMapHint;
+
+  /// No description provided for @importHasHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'First row has column names'**
+  String get importHasHeader;
+
+  /// No description provided for @importColumnN.
+  ///
+  /// In en, this message translates to:
+  /// **'Column {n}'**
+  String importColumnN(int n);
+
+  /// No description provided for @importColIgnore.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t use'**
+  String get importColIgnore;
+
+  /// No description provided for @importColTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get importColTitle;
+
+  /// No description provided for @importColUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Web address'**
+  String get importColUrl;
+
+  /// No description provided for @importColUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Username / email'**
+  String get importColUser;
+
+  /// No description provided for @importColPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get importColPassword;
+
+  /// No description provided for @importColTotp.
+  ///
+  /// In en, this message translates to:
+  /// **'2FA key'**
+  String get importColTotp;
+
+  /// No description provided for @importColNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get importColNotes;
+
+  /// No description provided for @importNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get importNext;
+
+  /// No description provided for @importNeedPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a Password column, or a Username column together with a Title or Web address column.'**
+  String get importNeedPassword;
+
+  /// No description provided for @importReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review entries'**
+  String get importReviewTitle;
+
+  /// No description provided for @importReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Untick anything you don\'t want to add. To change an entry\'s category, tap the icon on the right.'**
+  String get importReviewHint;
+
+  /// No description provided for @importNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get importNew;
+
+  /// No description provided for @importChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Different password'**
+  String get importChanged;
+
+  /// No description provided for @importChangedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Already saved in MÜHÜR with the same site and username, but the password is different. If selected, the password is updated; the old one stays in password history.'**
+  String get importChangedHint;
+
+  /// No description provided for @importSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in MÜHÜR'**
+  String get importSame;
+
+  /// No description provided for @importSameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These entries are already in MÜHÜR and won\'t be imported.'**
+  String get importSameHint;
+
+  /// No description provided for @importChangeCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Change category'**
+  String get importChangeCategory;
+
+  /// No description provided for @importGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Import ({n})'**
+  String importGo(int n);
+
+  /// No description provided for @importWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing… {done}/{total}'**
+  String importWorking(int done, int total);
+
+  /// No description provided for @importDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete'**
+  String get importDoneTitle;
+
+  /// No description provided for @importDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {added} · Password updated: {updated} · Skipped: {skipped}'**
+  String importDoneBody(int added, int updated, int skipped);
+
+  /// No description provided for @importDeleteFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Important: the file you chose contains your passwords in plain text. Please delete it from your phone (for example, from the Downloads folder) and from your computer if it\'s there too.'**
+  String get importDeleteFile;
+
+  /// No description provided for @importUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled entry'**
+  String get importUntitled;
+
+  /// No description provided for @trustedConfirmScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan confirmation code'**
+  String get trustedConfirmScan;
+
+  /// No description provided for @trustedConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the confirmation code on the other phone'**
+  String get trustedConfirmHint;
+
+  /// No description provided for @trustedConfirmShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Last step: let {name} scan this confirmation code with their own phone. Adding isn\'t finished until they do.'**
+  String trustedConfirmShow(String name);
+
+  /// No description provided for @trustedConfirmWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'This confirmation code doesn\'t belong to this addition. Scan the code currently shown on the other phone.'**
+  String get trustedConfirmWrong;
+
+  /// No description provided for @trustedHelpNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t keep anyone\'s recovery piece yet. When someone close to you adds you as their trusted person, tap “Become a trusted person” on this screen and follow the steps.'**
+  String get trustedHelpNone;
+
+  /// No description provided for @importPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste text'**
+  String get importPaste;
+
+  /// No description provided for @importPasteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from text'**
+  String get importPasteTitle;
+
+  /// No description provided for @importPasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste your password list from Notes, WhatsApp or anywhere else here. Entries are recognized best when separated by an empty line; labels like “Username:” and “Password:” are understood too.'**
+  String get importPasteHint;
+
+  /// No description provided for @importPasteExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Gmail\nUsername: ali@gmail.com\nPassword: ••••••\n\nInstagram - ali_123 - ••••••'**
+  String get importPasteExample;
+
+  /// No description provided for @importPasteFromClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste from clipboard'**
+  String get importPasteFromClipboard;
+
+  /// No description provided for @importNothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries with a password or username were found in the text.'**
+  String get importNothingFound;
+
+  /// No description provided for @importDeleteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Important: the text you pasted is still there in plain form where you copied it from (Notes, WhatsApp, etc.). If the import looks right, we recommend deleting it there. The clipboard has been cleared.'**
+  String get importDeleteText;
+
+  /// No description provided for @importHowSamsung.
+  ///
+  /// In en, this message translates to:
+  /// **'Samsung Pass: use “Export data” in Samsung Pass settings and set a password; a .spass file is created. Choose that file here and enter the same password.'**
+  String get importHowSamsung;
+
+  /// No description provided for @importHowText.
+  ///
+  /// In en, this message translates to:
+  /// **'A list in Notes or WhatsApp: copy the text and tap “Paste text”.'**
+  String get importHowText;
+
+  /// No description provided for @importSpassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Samsung Pass file'**
+  String get importSpassTitle;
+
+  /// No description provided for @importSpassBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is encrypted. Enter the password you set when exporting from Samsung Pass.'**
+  String get importSpassBody;
+
+  /// No description provided for @importSpassPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Export password'**
+  String get importSpassPassword;
+
+  /// No description provided for @importSpassOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get importSpassOpen;
+
+  /// No description provided for @importSpassWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password or damaged file.'**
+  String get importSpassWrong;
+
+  /// No description provided for @importSpassCardNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Samsung Pass doesn\'t export the full card number. First 6 digits: {first}, last 4 digits: {last}.'**
+  String importSpassCardNote(String first, String last);
 }
 
 class _AppLocalizationsDelegate

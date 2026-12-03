@@ -1,5 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/constants/app_theme.dart';
 import '../../core/utils/motion.dart';
@@ -11,14 +14,20 @@ import '../vault/vault_repository.dart';
 import 'csv_reader.dart';
 import 'import_parser.dart';
 import 'import_service.dart';
+import 'spass_reader.dart';
+import 'text_parser.dart';
 
-enum _Step { intro, mapping, review }
+enum _Step { intro, paste, mapping, review }
+
+/// Aktarmadan sonra gösterilecek uyarı.
+enum _Origin { file, encryptedFile, text }
 
 /// Ayarlar → Yedekleme → Başka uygulamadan içe aktar (Pro).
 ///
-/// CSV dosyası seçilir → sütunlar tanınmazsa eşleştirilir → kayıtlar
-/// incelenir (yeni / şifresi farklı / zaten var) → onaylananlar yazılır.
-/// Dosya yalnızca telefonda okunur.
+/// Kaynaklar: CSV (Google, Bitwarden, Proton…), Samsung Pass (.spass),
+/// düz metin dosyası ya da yapıştırılan metin (Notlar, WhatsApp).
+/// Kayıtlar incelenir (yeni / şifresi farklı / zaten var) → onaylananlar
+/// yazılır. Her şey yalnızca telefonda işlenir.
 class ImportScreen extends StatefulWidget {
   const ImportScreen({super.key, required this.auth, required this.repo});
 
@@ -44,6 +53,14 @@ class _ImportScreenState extends State<ImportScreen> {
   String? _source;
   List<ImportItem> _items = const [];
   List<Category> _cats = const [];
+  _Origin _origin = _Origin.file;
+  final _paste = TextEditingController();
+
+  @override
+  void dispose() {
+    _paste.dispose();
+    super.dispose();
+  }
 
   int get _width {
     var w = 0;
@@ -72,7 +89,13 @@ class _ImportScreenState extends State<ImportScreen> {
     }
     setState(() => _busy = true);
     try {
-      final rows = CsvReader.parse(await file.readAsBytes());
+      final bytes = await file.readAsBytes();
+      if (SpassReader.looksLike(bytes)) {
+        if (mounted) setState(() => _busy = false);
+        await _openSpass(bytes);
+        return;
+      }
+      final rows = CsvReader.parse(bytes);
       if (rows.isEmpty) throw const FormatException('boş');
       _rows = rows;
       final header = rows.first;
@@ -82,6 +105,14 @@ class _ImportScreenState extends State<ImportScreen> {
         _hasHeader = true;
         _map = auto;
         await _review();
+        return;
+      }
+      // Tek ya da iki sütun: büyük olasılıkla düz metin (TXT / Markdown).
+      final fromText = _width <= 2
+          ? parseFreeText(CsvReader.decode(bytes), untitled: t.importUntitled)
+          : const <ImportItem>[];
+      if (fromText.isNotEmpty) {
+        await _showReview(fromText, origin: _Origin.file);
       } else {
         _hasHeader = !looksLikeData(header);
         _map = suggestManual(_hasHeader ? header : const [], _width);
@@ -102,8 +133,17 @@ class _ImportScreenState extends State<ImportScreen> {
       hasHeader: _hasHeader,
       untitled: t.importUntitled,
     );
+    await _showReview(items, source: _source, origin: _Origin.file);
+  }
+
+  Future<void> _showReview(
+    List<ImportItem> items, {
+    String? source,
+    required _Origin origin,
+  }) async {
+    final t = AppLocalizations.of(context)!;
     if (items.isEmpty) {
-      _snack(t.importEmpty);
+      _snack(origin == _Origin.text ? t.importNothingFound : t.importEmpty);
       return;
     }
     setState(() => _busy = true);
@@ -114,11 +154,109 @@ class _ImportScreenState extends State<ImportScreen> {
       setState(() {
         _items = items;
         _cats = cats;
+        _source = source;
+        _origin = origin;
         _step = _Step.review;
       });
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Samsung Pass: parola sorulur; yanlışsa yeniden sorulur.
+  Future<void> _openSpass(Uint8List bytes) async {
+    final t = AppLocalizations.of(context)!;
+    while (mounted) {
+      final pw = await _askSpassPassword(t);
+      if (pw == null || !mounted) return;
+      setState(() => _busy = true);
+      try {
+        final text = await SpassReader.decrypt(bytes, pw);
+        final items = SpassReader.parse(
+          text,
+          untitled: t.importUntitled,
+          cardNote: (first, last) => t.importSpassCardNote(first, last),
+        );
+        if (!mounted) return;
+        setState(() => _busy = false);
+        await _showReview(
+          items,
+          source: 'Samsung Pass',
+          origin: _Origin.encryptedFile,
+        );
+        return;
+      } on SpassException {
+        if (mounted) {
+          setState(() => _busy = false);
+          _snack(t.importSpassWrong);
+        }
+      }
+    }
+  }
+
+  Future<String?> _askSpassPassword(AppLocalizations t) {
+    final c = TextEditingController();
+    var show = false;
+    return showDialog<String>(
+      context: context,
+      animationStyle: Motion.style,
+      builder: (d) => StatefulBuilder(
+        builder: (d, set) => ScrollDialog(
+          title: Text(t.importSpassTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(t.importSpassBody),
+              const SizedBox(height: 12),
+              TextField(
+                controller: c,
+                autofocus: true,
+                obscureText: !show,
+                enableSuggestions: false,
+                autocorrect: false,
+                decoration: InputDecoration(
+                  labelText: t.importSpassPassword,
+                  suffixIcon: PasswordToggleButton(
+                    shown: show,
+                    onPressed: () => set(() => show = !show),
+                  ),
+                ),
+                onSubmitted: (v) => Navigator.pop(d, v),
+              ),
+            ],
+          ),
+          actions: [
+            RoundIconButton(
+              icon: Icons.close,
+              tooltip: t.cancel,
+              onPressed: () => Navigator.pop(d),
+            ),
+            RoundIconButton(
+              icon: Icons.lock_open,
+              tooltip: t.importSpassOpen,
+              primary: true,
+              onPressed: () => Navigator.pop(d, c.text),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _pasteClipboard() async {
+    final d = await Clipboard.getData(Clipboard.kTextPlain);
+    final v = d?.text ?? '';
+    if (v.isEmpty || !mounted) return;
+    setState(() => _paste.text = _paste.text.isEmpty ? v : '${_paste.text}\n$v');
+  }
+
+  Future<void> _fromPaste() async {
+    final t = AppLocalizations.of(context)!;
+    await _showReview(
+      parseFreeText(_paste.text, untitled: t.importUntitled),
+      origin: _Origin.text,
+    );
   }
 
   int get _selectedCount => _items
@@ -142,15 +280,23 @@ class _ImportScreenState extends State<ImportScreen> {
     );
     if (!mounted) return;
     setState(() => _busy = false);
+    final warn = switch (_origin) {
+      _Origin.file => '\n\n${t.importDeleteFile}',
+      _Origin.text => '\n\n${t.importDeleteText}',
+      _Origin.encryptedFile => '',
+    };
+    if (_origin == _Origin.text) {
+      _paste.clear();
+      await Clipboard.setData(const ClipboardData(text: ''));
+      if (!mounted) return;
+    }
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
       animationStyle: Motion.style,
       builder: (c) => ScrollDialog(
         title: Text(t.importDoneTitle),
-        content: Text(
-          '${t.importDoneBody(r.added, r.updated, r.skipped)}\n\n${t.importDeleteFile}',
-        ),
+        content: Text('${t.importDoneBody(r.added, r.updated, r.skipped)}$warn'),
         actions: [
           RoundIconButton(
             icon: Icons.check,
@@ -169,6 +315,7 @@ class _ImportScreenState extends State<ImportScreen> {
     final t = AppLocalizations.of(context)!;
     final body = switch (_step) {
       _Step.intro => _introView(t),
+      _Step.paste => _pasteView(t),
       _Step.mapping => _mappingView(t),
       _Step.review => _reviewView(t),
     };
@@ -179,6 +326,7 @@ class _ImportScreenState extends State<ImportScreen> {
           title: Text(
             switch (_step) {
               _Step.intro => t.importTitle,
+              _Step.paste => t.importPasteTitle,
               _Step.mapping => t.importMapTitle,
               _Step.review => t.importReviewTitle,
             },
@@ -217,6 +365,12 @@ class _ImportScreenState extends State<ImportScreen> {
           icon: const Icon(Icons.file_open_outlined),
           label: Text(t.importPick),
         ),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          onPressed: _busy ? null : () => setState(() => _step = _Step.paste),
+          icon: const Icon(Icons.content_paste),
+          label: Text(t.importPaste),
+        ),
         if (_busy) ...[const SizedBox(height: 12), const LinearProgressIndicator()],
         const SizedBox(height: 28),
         Text(
@@ -227,11 +381,54 @@ class _ImportScreenState extends State<ImportScreen> {
           ),
         ),
         how(Icons.key_outlined, t.importHowGoogle),
+        how(Icons.phone_android, t.importHowSamsung),
         how(Icons.apps, t.importHowOther),
         how(Icons.table_chart_outlined, t.importHowExcel),
+        how(Icons.notes, t.importHowText),
       ],
     );
   }
+
+  Widget _pasteView(AppLocalizations t) => ListView(
+    padding: const EdgeInsets.all(16),
+    children: [
+      Text(t.importPasteHint, style: _text),
+      const SizedBox(height: 12),
+      TextField(
+        controller: _paste,
+        minLines: 8,
+        maxLines: 16,
+        keyboardType: TextInputType.multiline,
+        enableSuggestions: false,
+        autocorrect: false,
+        onChanged: (_) => setState(() {}),
+        decoration: InputDecoration(
+          hintText: t.importPasteExample,
+          border: const OutlineInputBorder(),
+        ),
+      ),
+      const SizedBox(height: 12),
+      Row(
+        children: [
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: _busy ? null : _pasteClipboard,
+              icon: const Icon(Icons.content_paste),
+              label: Text(t.importPasteFromClipboard),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: FilledButton(
+              onPressed: _busy || _paste.text.trim().isEmpty ? null : _fromPaste,
+              child: Text(t.importNext),
+            ),
+          ),
+        ],
+      ),
+      if (_busy) ...[const SizedBox(height: 12), const LinearProgressIndicator()],
+    ],
+  );
 
   String _colName(AppLocalizations t, ImportColumn c) => switch (c) {
     ImportColumn.title => t.importColTitle,

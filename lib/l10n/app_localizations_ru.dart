@@ -1535,10 +1535,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'Теперь доверенное лицо сканирует этот QR-код своим телефоном. Когда на его экране появится «Сохранено», нажмите кнопку ниже.';
-
-  @override
-  String get trustedDoneBtn => 'Готово, сохранено';
+      'Теперь доверенное лицо сканирует этот QR-код своим телефоном. Затем на его экране появится код подтверждения; отсканируйте его кнопкой ниже, чтобы завершить.';
 
   @override
   String trustedAdded(String name) {
@@ -1611,4 +1608,218 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get rn120 =>
       '• Доверенные лица: если вы забудете мастер-пароль, близкий человек, например супруг или ребёнок, поможет открыть хранилище. Два телефона рядом, QR-коды; без интернета и бесплатно. Настройки → Защита → Доверенные лица.\n• На экране блокировки появилась кнопка «Забыли пароль?».';
+
+  @override
+  String get importTitle => 'Импорт из другого приложения';
+
+  @override
+  String get importDesc =>
+      'Менеджер паролей Google, Samsung Pass, Bitwarden, Proton Pass, 1Password и другие — или список из ваших заметок.';
+
+  @override
+  String get importProBody =>
+      'Перенос записей из другого менеджера паролей или собственного списка в MÜHÜR за один раз — функция Pro.';
+
+  @override
+  String get importIntro =>
+      'Выберите файл, экспортированный из другого приложения, или вставьте список паролей текстом. Файлы и текст читаются только на этом телефоне; интернет не используется. Сначала вы проверите записи, и ничего не будет добавлено без вашего подтверждения.';
+
+  @override
+  String get importPick => 'Выбрать файл';
+
+  @override
+  String get importHowTitle => 'Как получить файл?';
+
+  @override
+  String get importHowGoogle =>
+      'Менеджер паролей Google: откройте Менеджер паролей → Настройки → Экспортировать пароли.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Пароли Apple, Firefox, Edge: в настройках приложения выберите «Экспорт» и формат CSV.';
+
+  @override
+  String get importHowExcel =>
+      'Собственный список: сохраните его в Excel как «CSV». Названия столбцов вроде Сайт, Логин и Пароль в первой строке распознаются автоматически.';
+
+  @override
+  String get importBadFile =>
+      'Не удалось прочитать файл. Выберите файл CSV, текстовый файл или файл Samsung Pass (.spass).';
+
+  @override
+  String get importEmpty => 'В файле не найдено записей для импорта.';
+
+  @override
+  String importDetected(String source) {
+    return 'Распознанный формат: $source';
+  }
+
+  @override
+  String get importMapTitle => 'Сопоставление столбцов';
+
+  @override
+  String get importMapHint =>
+      'Названия столбцов не распознаны. Укажите, что содержит каждый столбец; под ним показан пример значения из файла.';
+
+  @override
+  String get importHasHeader => 'В первой строке названия столбцов';
+
+  @override
+  String importColumnN(int n) {
+    return 'Столбец $n';
+  }
+
+  @override
+  String get importColIgnore => 'Не использовать';
+
+  @override
+  String get importColTitle => 'Название';
+
+  @override
+  String get importColUrl => 'Веб-адрес';
+
+  @override
+  String get importColUser => 'Логин / эл. почта';
+
+  @override
+  String get importColPassword => 'Пароль';
+
+  @override
+  String get importColTotp => 'Ключ 2FA';
+
+  @override
+  String get importColNotes => 'Заметка';
+
+  @override
+  String get importNext => 'Продолжить';
+
+  @override
+  String get importNeedPassword =>
+      'Выберите столбец «Пароль» или столбец «Логин» вместе со столбцом «Название» или «Веб-адрес».';
+
+  @override
+  String get importReviewTitle => 'Проверка записей';
+
+  @override
+  String get importReviewHint =>
+      'Снимите отметку с того, что не нужно добавлять. Чтобы сменить категорию записи, нажмите значок справа.';
+
+  @override
+  String get importNew => 'Новые';
+
+  @override
+  String get importChanged => 'Другой пароль';
+
+  @override
+  String get importChangedHint =>
+      'Запись с тем же сайтом и логином уже есть в MÜHÜR, но пароль другой. Если отметить её, пароль обновится; старый останется в истории паролей.';
+
+  @override
+  String get importSame => 'Уже есть в MÜHÜR';
+
+  @override
+  String get importSameHint =>
+      'Эти записи уже есть в MÜHÜR и не будут импортированы.';
+
+  @override
+  String get importChangeCategory => 'Сменить категорию';
+
+  @override
+  String importGo(int n) {
+    return 'Импортировать ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'Импорт… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'Импорт завершён';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'Добавлено: $added · Пароль обновлён: $updated · Пропущено: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'Важно: выбранный файл содержит ваши пароли открытым текстом. Удалите его с телефона (например, из папки «Загрузки») и с компьютера, если он есть и там.';
+
+  @override
+  String get importUntitled => 'Запись без названия';
+
+  @override
+  String get trustedConfirmScan => 'Сканировать код подтверждения';
+
+  @override
+  String get trustedConfirmHint =>
+      'Отсканируйте код подтверждения на другом телефоне';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'Последний шаг: пусть $name отсканирует этот код подтверждения своим телефоном. Без этого добавление не завершится.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'Этот код подтверждения не относится к этому добавлению. Отсканируйте код, который сейчас показан на другом телефоне.';
+
+  @override
+  String get trustedHelpNone =>
+      'Вы пока не храните ничью часть для восстановления. Когда близкий человек добавит вас как доверенное лицо, нажмите на этом экране «Стать доверенным лицом» и выполните шаги.';
+
+  @override
+  String get importPaste => 'Вставить текст';
+
+  @override
+  String get importPasteTitle => 'Импорт из текста';
+
+  @override
+  String get importPasteHint =>
+      'Вставьте сюда список паролей из Заметок, WhatsApp или другого места. Записи распознаются лучше, если между ними пустая строка; подписи вроде «Логин:» и «Пароль:» тоже понимаются.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nЛогин: ali@gmail.com\nПароль: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'Вставить из буфера обмена';
+
+  @override
+  String get importNothingFound =>
+      'В тексте не найдено записей с паролем или логином.';
+
+  @override
+  String get importDeleteText =>
+      'Важно: вставленный текст по-прежнему открыт там, откуда вы его скопировали (Заметки, WhatsApp и т. д.). Если импорт прошёл правильно, советуем удалить его там. Буфер обмена очищен.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: в настройках Samsung Pass выберите «Экспорт данных» и задайте пароль; будет создан файл .spass. Выберите этот файл здесь и введите тот же пароль.';
+
+  @override
+  String get importHowText =>
+      'Список в Заметках или WhatsApp: скопируйте текст и нажмите «Вставить текст».';
+
+  @override
+  String get importSpassTitle => 'Файл Samsung Pass';
+
+  @override
+  String get importSpassBody =>
+      'Файл зашифрован. Введите пароль, заданный при экспорте из Samsung Pass.';
+
+  @override
+  String get importSpassPassword => 'Пароль экспорта';
+
+  @override
+  String get importSpassOpen => 'Открыть';
+
+  @override
+  String get importSpassWrong => 'Неверный пароль или файл повреждён.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass не экспортирует полный номер карты. Первые 6 цифр: $first, последние 4 цифры: $last.';
+  }
 }

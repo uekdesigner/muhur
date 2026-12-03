@@ -1490,10 +1490,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'ตอนนี้ให้บุคคลที่ไว้วางใจสแกนคิวอาร์โค้ดนี้ด้วยโทรศัพท์ของเขา เมื่อหน้าจอของเขาแสดง “บันทึกแล้ว” ให้แตะปุ่มด้านล่าง';
-
-  @override
-  String get trustedDoneBtn => 'เสร็จแล้ว บันทึกแล้ว';
+      'ตอนนี้ให้บุคคลที่ไว้วางใจสแกนคิวอาร์โค้ดนี้ด้วยโทรศัพท์ของเขา จากนั้นหน้าจอของเขาจะแสดงรหัสยืนยัน ให้สแกนด้วยปุ่มด้านล่างเพื่อเสร็จสิ้น';
 
   @override
   String trustedAdded(String name) {
@@ -1566,4 +1563,217 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get rn120 =>
       '• บุคคลที่ไว้วางใจ: หากลืมรหัสผ่านหลัก คนใกล้ชิด เช่น คู่สมรสหรือลูก ช่วยคุณเปิดตู้นิรภัยได้ ใช้โทรศัพท์สองเครื่องวางข้างกันกับคิวอาร์โค้ด ไม่ต้องใช้อินเทอร์เน็ตและฟรี การตั้งค่า → ความปลอดภัย → บุคคลที่ไว้วางใจ\n• เพิ่ม “ลืมรหัสผ่าน” ที่หน้าจอล็อก';
+
+  @override
+  String get importTitle => 'นำเข้าจากแอปอื่น';
+
+  @override
+  String get importDesc =>
+      'เครื่องมือจัดการรหัสผ่านของ Google, Samsung Pass, Bitwarden, Proton Pass, 1Password และอื่นๆ หรือรายการจากบันทึกของคุณ';
+
+  @override
+  String get importProBody =>
+      'การย้ายรายการจากตัวจัดการรหัสผ่านอื่นหรือรายการของคุณเองเข้า MÜHÜR ในครั้งเดียวเป็นฟีเจอร์ Pro';
+
+  @override
+  String get importIntro =>
+      'เลือกไฟล์ที่ส่งออกจากแอปอื่น หรือวางรายการรหัสผ่านเป็นข้อความ ไฟล์และข้อความจะถูกอ่านในโทรศัพท์เครื่องนี้เท่านั้น ไม่ใช้อินเทอร์เน็ต คุณจะได้ตรวจรายการก่อน และจะไม่มีการเพิ่มอะไรจนกว่าคุณจะยืนยัน';
+
+  @override
+  String get importPick => 'เลือกไฟล์';
+
+  @override
+  String get importHowTitle => 'จะได้ไฟล์มาอย่างไร';
+
+  @override
+  String get importHowGoogle =>
+      'เครื่องมือจัดการรหัสผ่านของ Google: เปิดเครื่องมือจัดการรหัสผ่าน → การตั้งค่า → ส่งออกรหัสผ่าน';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, รหัสผ่านของ Apple, Firefox, Edge: ใช้ “ส่งออก” ในการตั้งค่าของแอปแล้วเลือก CSV';
+
+  @override
+  String get importHowExcel =>
+      'รายการของคุณเอง: บันทึกจาก Excel เป็น “CSV” ชื่อคอลัมน์ เช่น เว็บไซต์ ชื่อผู้ใช้ และรหัสผ่าน ในแถวแรกจะถูกจดจำโดยอัตโนมัติ';
+
+  @override
+  String get importBadFile =>
+      'อ่านไฟล์นี้ไม่ได้ เลือกไฟล์ CSV ไฟล์ข้อความ หรือไฟล์ Samsung Pass (.spass)';
+
+  @override
+  String get importEmpty => 'ไม่พบรายการที่นำเข้าได้ในไฟล์';
+
+  @override
+  String importDetected(String source) {
+    return 'รูปแบบที่จดจำได้: $source';
+  }
+
+  @override
+  String get importMapTitle => 'จับคู่คอลัมน์';
+
+  @override
+  String get importMapHint =>
+      'ไม่รู้จักชื่อคอลัมน์ เลือกว่าแต่ละคอลัมน์มีข้อมูลอะไร ด้านล่างจะแสดงตัวอย่างค่าจากไฟล์';
+
+  @override
+  String get importHasHeader => 'แถวแรกเป็นชื่อคอลัมน์';
+
+  @override
+  String importColumnN(int n) {
+    return 'คอลัมน์ $n';
+  }
+
+  @override
+  String get importColIgnore => 'ไม่ใช้';
+
+  @override
+  String get importColTitle => 'ชื่อรายการ';
+
+  @override
+  String get importColUrl => 'ที่อยู่เว็บ';
+
+  @override
+  String get importColUser => 'ชื่อผู้ใช้ / อีเมล';
+
+  @override
+  String get importColPassword => 'รหัสผ่าน';
+
+  @override
+  String get importColTotp => 'คีย์ 2FA';
+
+  @override
+  String get importColNotes => 'บันทึก';
+
+  @override
+  String get importNext => 'ดำเนินการต่อ';
+
+  @override
+  String get importNeedPassword =>
+      'เลือกคอลัมน์รหัสผ่าน หรือคอลัมน์ชื่อผู้ใช้คู่กับคอลัมน์ชื่อรายการหรือที่อยู่เว็บ';
+
+  @override
+  String get importReviewTitle => 'ตรวจสอบรายการ';
+
+  @override
+  String get importReviewHint =>
+      'เอาเครื่องหมายออกจากรายการที่ไม่ต้องการเพิ่ม แตะไอคอนด้านขวาเพื่อเปลี่ยนหมวดหมู่';
+
+  @override
+  String get importNew => 'ใหม่';
+
+  @override
+  String get importChanged => 'รหัสผ่านต่างกัน';
+
+  @override
+  String get importChangedHint =>
+      'มีอยู่ใน MÜHÜR แล้วด้วยเว็บไซต์และชื่อผู้ใช้เดียวกัน แต่รหัสผ่านต่างกัน หากเลือกไว้ รหัสผ่านจะถูกอัปเดต และรหัสเดิมจะอยู่ในประวัติรหัสผ่าน';
+
+  @override
+  String get importSame => 'มีใน MÜHÜR แล้ว';
+
+  @override
+  String get importSameHint =>
+      'รายการเหล่านี้มีอยู่ใน MÜHÜR แล้วและจะไม่ถูกนำเข้า';
+
+  @override
+  String get importChangeCategory => 'เปลี่ยนหมวดหมู่';
+
+  @override
+  String importGo(int n) {
+    return 'นำเข้า ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'กำลังนำเข้า… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'นำเข้าเสร็จแล้ว';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'เพิ่ม: $added · อัปเดตรหัสผ่าน: $updated · ข้าม: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'สำคัญ: ไฟล์ที่เลือกมีรหัสผ่านของคุณเป็นข้อความธรรมดา โปรดลบออกจากโทรศัพท์ (เช่น จากโฟลเดอร์ดาวน์โหลด) และจากคอมพิวเตอร์ด้วยหากมีอยู่';
+
+  @override
+  String get importUntitled => 'รายการไม่มีชื่อ';
+
+  @override
+  String get trustedConfirmScan => 'สแกนรหัสยืนยัน';
+
+  @override
+  String get trustedConfirmHint => 'สแกนรหัสยืนยันบนโทรศัพท์อีกเครื่อง';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'ขั้นตอนสุดท้าย: ให้ $name สแกนรหัสยืนยันนี้ด้วยโทรศัพท์ของตัวเอง การเพิ่มจะยังไม่เสร็จจนกว่าจะสแกน';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'รหัสยืนยันนี้ไม่ใช่ของการเพิ่มครั้งนี้ สแกนรหัสที่แสดงอยู่ตอนนี้บนโทรศัพท์อีกเครื่อง';
+
+  @override
+  String get trustedHelpNone =>
+      'คุณยังไม่ได้เก็บชิ้นส่วนกู้คืนของใคร เมื่อคนใกล้ชิดเพิ่มคุณเป็นบุคคลที่ไว้วางใจ ให้แตะ “เป็นบุคคลที่ไว้วางใจ” ในหน้าจอนี้แล้วทำตามขั้นตอน';
+
+  @override
+  String get importPaste => 'วางข้อความ';
+
+  @override
+  String get importPasteTitle => 'นำเข้าจากข้อความ';
+
+  @override
+  String get importPasteHint =>
+      'วางรายการรหัสผ่านจากโน้ต WhatsApp หรือที่อื่นที่นี่ รายการจะถูกจดจำได้ดีขึ้นหากคั่นด้วยบรรทัดว่าง ป้ายกำกับเช่น “ชื่อผู้ใช้:” และ “รหัสผ่าน:” ก็เข้าใจได้';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nชื่อผู้ใช้: ali@gmail.com\nรหัสผ่าน: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'วางจากคลิปบอร์ด';
+
+  @override
+  String get importNothingFound =>
+      'ไม่พบรายการที่มีรหัสผ่านหรือชื่อผู้ใช้ในข้อความ';
+
+  @override
+  String get importDeleteText =>
+      'สำคัญ: ข้อความที่วางยังคงอยู่แบบเปิดเผยในที่ที่คุณคัดลอกมา (โน้ต WhatsApp ฯลฯ) หากนำเข้าถูกต้องแล้ว แนะนำให้ลบออกจากที่นั่น ล้างคลิปบอร์ดแล้ว';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: ใช้ “ส่งออกข้อมูล” ในการตั้งค่า Samsung Pass แล้วตั้งรหัสผ่าน จะได้ไฟล์ .spass เลือกไฟล์นั้นที่นี่แล้วใส่รหัสผ่านเดียวกัน';
+
+  @override
+  String get importHowText =>
+      'รายการในโน้ตหรือ WhatsApp: คัดลอกข้อความแล้วแตะ “วางข้อความ”';
+
+  @override
+  String get importSpassTitle => 'ไฟล์ Samsung Pass';
+
+  @override
+  String get importSpassBody =>
+      'ไฟล์นี้ถูกเข้ารหัส ใส่รหัสผ่านที่ตั้งไว้ตอนส่งออกจาก Samsung Pass';
+
+  @override
+  String get importSpassPassword => 'รหัสผ่านสำหรับส่งออก';
+
+  @override
+  String get importSpassOpen => 'เปิด';
+
+  @override
+  String get importSpassWrong => 'รหัสผ่านไม่ถูกต้องหรือไฟล์เสียหาย';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass ไม่ส่งออกหมายเลขบัตรแบบเต็ม 6 หลักแรก: $first 4 หลักสุดท้าย: $last';
+  }
 }

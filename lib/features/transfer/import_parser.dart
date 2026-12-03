@@ -128,7 +128,8 @@ const Map<ImportColumn, Set<String>> _aliases = {
   },
 };
 
-ImportColumn? _columnOf(String header) {
+/// Sütun / etiket adının türü ("Şifre" → password); tanınmazsa null.
+ImportColumn? columnOf(String header) {
   final n = normHeader(header);
   if (n.isEmpty) return null;
   for (final e in _aliases.entries) {
@@ -140,7 +141,7 @@ ImportColumn? _columnOf(String header) {
 /// Başlık satırından otomatik sütun eşleştirmesi. Tanınmayan sütunlar
 /// "extra" olur (değeri başlığıyla birlikte nota eklenir).
 List<ImportColumn> autoMap(List<String> header) =>
-    [for (final h in header) _columnOf(h) ?? ImportColumn.extra];
+    [for (final h in header) columnOf(h) ?? ImportColumn.extra];
 
 /// Otomatik eşleştirme yeterli mi? (şifre ya da kullanıcı adı + adres)
 bool isUsable(List<ImportColumn> map) =>
@@ -158,7 +159,7 @@ bool looksLikeData(List<String> row) => row.any((c) {
 List<ImportColumn> suggestManual(List<String> header, int width) {
   final out = <ImportColumn>[];
   for (var i = 0; i < width; i++) {
-    final c = i < header.length ? _columnOf(header[i]) : null;
+    final c = i < header.length ? columnOf(header[i]) : null;
     out.add(c != null && manualColumns.contains(c) ? c : ImportColumn.ignore);
   }
   return out;
@@ -277,16 +278,7 @@ List<ImportItem> buildItems(
       continue;
     }
 
-    _applyUrl(item);
-    item.notes = notes.join('\n');
-    if (item.title.isEmpty) {
-      item.title = item.domain ??
-          _pretty(brandOfPackage(item.package)) ??
-          item.username ??
-          untitled;
-    }
-    item.catKey = guessCategory(item);
-    out.add(item);
+    out.add(finishItem(item, notes, untitled));
   }
   return out;
 }
@@ -306,6 +298,21 @@ String? _pretty(String? s) =>
     s == null || s.isEmpty ? null : s[0].toUpperCase() + s.substring(1);
 
 /// "android://…@com.instagram.android/" → paket adı; web adresi → alan adı.
+/// Kaydı tamamlar: adres → alan adı / paket, notlar, başlık ve kategori.
+/// CSV, Samsung Pass ve metin ayrıştırıcıları ortak kullanır.
+ImportItem finishItem(ImportItem item, List<String> notes, String untitled) {
+  _applyUrl(item);
+  item.notes = notes.where((n) => n.trim().isNotEmpty).join('\n');
+  if (item.title.isEmpty) {
+    item.title = item.domain ??
+        _pretty(brandOfPackage(item.package)) ??
+        item.username ??
+        untitled;
+  }
+  item.catKey = guessCategory(item);
+  return item;
+}
+
 void _applyUrl(ImportItem it) {
   final u = (it.url ?? '').trim();
   if (u.isEmpty) return;
@@ -319,7 +326,13 @@ void _applyUrl(ImportItem it) {
     return;
   }
   final d = normalizeDomain(u)?.split(':').first;
-  if (d != null && d.contains('.') && !d.contains(' ')) it.domain = d;
+  if (d != null && d.contains('.') && !d.contains(' ')) {
+    it.domain = d;
+  } else {
+    // "Site: Instagram" gibi adres olmayan değer: başlık olarak kullan.
+    if (it.title.isEmpty) it.title = u;
+    it.url = null;
+  }
 }
 
 /// Kategori tahmini: kart → Bankalar; bilinen marka listeleri; adresi

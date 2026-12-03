@@ -1516,10 +1516,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'Now the trusted person scans this QR code with their phone. When their screen says “Saved”, tap the button below.';
-
-  @override
-  String get trustedDoneBtn => 'Done, it\'s saved';
+      'Now the trusted person scans this QR code with their phone. Their screen will then show a confirmation code; scan it with the button below to finish.';
 
   @override
   String trustedAdded(String name) {
@@ -1592,4 +1589,218 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rn120 =>
       '• Trusted people: if you forget your master password, someone close to you, like your spouse or child, can help you open your vault. Two phones side by side, with QR codes; no internet needed, and it\'s free. Settings → Security → Trusted people.\n• “Forgot password” was added to the lock screen.';
+
+  @override
+  String get importTitle => 'Import from another app';
+
+  @override
+  String get importDesc =>
+      'Google Password Manager, Samsung Pass, Bitwarden, Proton Pass, 1Password and others, or a list from your notes.';
+
+  @override
+  String get importProBody =>
+      'Moving your entries from another password manager or your own list into MÜHÜR in one go is a Pro feature.';
+
+  @override
+  String get importIntro =>
+      'Choose a file exported from another app, or paste your password list as text. Files and text are read only on this phone; no internet is used. You\'ll review the entries first, and nothing is added until you confirm.';
+
+  @override
+  String get importPick => 'Choose file';
+
+  @override
+  String get importHowTitle => 'How do I get the file?';
+
+  @override
+  String get importHowGoogle =>
+      'Google Password Manager: open Password Manager → Settings → Export passwords.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Apple Passwords, Firefox, Edge: use “Export” in the app\'s settings and pick CSV.';
+
+  @override
+  String get importHowExcel =>
+      'Your own list: save it from Excel as “CSV”. Column names like Site, Username and Password in the first row are recognized automatically.';
+
+  @override
+  String get importBadFile =>
+      'This file couldn\'t be read. Choose a CSV, text or Samsung Pass (.spass) file.';
+
+  @override
+  String get importEmpty => 'No entries to import were found in the file.';
+
+  @override
+  String importDetected(String source) {
+    return 'Recognized format: $source';
+  }
+
+  @override
+  String get importMapTitle => 'Match columns';
+
+  @override
+  String get importMapHint =>
+      'The column names weren\'t recognized. Choose what each column contains; a sample value from the file is shown under each one.';
+
+  @override
+  String get importHasHeader => 'First row has column names';
+
+  @override
+  String importColumnN(int n) {
+    return 'Column $n';
+  }
+
+  @override
+  String get importColIgnore => 'Don\'t use';
+
+  @override
+  String get importColTitle => 'Title';
+
+  @override
+  String get importColUrl => 'Web address';
+
+  @override
+  String get importColUser => 'Username / email';
+
+  @override
+  String get importColPassword => 'Password';
+
+  @override
+  String get importColTotp => '2FA key';
+
+  @override
+  String get importColNotes => 'Note';
+
+  @override
+  String get importNext => 'Continue';
+
+  @override
+  String get importNeedPassword =>
+      'Choose a Password column, or a Username column together with a Title or Web address column.';
+
+  @override
+  String get importReviewTitle => 'Review entries';
+
+  @override
+  String get importReviewHint =>
+      'Untick anything you don\'t want to add. To change an entry\'s category, tap the icon on the right.';
+
+  @override
+  String get importNew => 'New';
+
+  @override
+  String get importChanged => 'Different password';
+
+  @override
+  String get importChangedHint =>
+      'Already saved in MÜHÜR with the same site and username, but the password is different. If selected, the password is updated; the old one stays in password history.';
+
+  @override
+  String get importSame => 'Already in MÜHÜR';
+
+  @override
+  String get importSameHint =>
+      'These entries are already in MÜHÜR and won\'t be imported.';
+
+  @override
+  String get importChangeCategory => 'Change category';
+
+  @override
+  String importGo(int n) {
+    return 'Import ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'Importing… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'Import complete';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'Added: $added · Password updated: $updated · Skipped: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'Important: the file you chose contains your passwords in plain text. Please delete it from your phone (for example, from the Downloads folder) and from your computer if it\'s there too.';
+
+  @override
+  String get importUntitled => 'Untitled entry';
+
+  @override
+  String get trustedConfirmScan => 'Scan confirmation code';
+
+  @override
+  String get trustedConfirmHint =>
+      'Scan the confirmation code on the other phone';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'Last step: let $name scan this confirmation code with their own phone. Adding isn\'t finished until they do.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'This confirmation code doesn\'t belong to this addition. Scan the code currently shown on the other phone.';
+
+  @override
+  String get trustedHelpNone =>
+      'You don\'t keep anyone\'s recovery piece yet. When someone close to you adds you as their trusted person, tap “Become a trusted person” on this screen and follow the steps.';
+
+  @override
+  String get importPaste => 'Paste text';
+
+  @override
+  String get importPasteTitle => 'Import from text';
+
+  @override
+  String get importPasteHint =>
+      'Paste your password list from Notes, WhatsApp or anywhere else here. Entries are recognized best when separated by an empty line; labels like “Username:” and “Password:” are understood too.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nUsername: ali@gmail.com\nPassword: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'Paste from clipboard';
+
+  @override
+  String get importNothingFound =>
+      'No entries with a password or username were found in the text.';
+
+  @override
+  String get importDeleteText =>
+      'Important: the text you pasted is still there in plain form where you copied it from (Notes, WhatsApp, etc.). If the import looks right, we recommend deleting it there. The clipboard has been cleared.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: use “Export data” in Samsung Pass settings and set a password; a .spass file is created. Choose that file here and enter the same password.';
+
+  @override
+  String get importHowText =>
+      'A list in Notes or WhatsApp: copy the text and tap “Paste text”.';
+
+  @override
+  String get importSpassTitle => 'Samsung Pass file';
+
+  @override
+  String get importSpassBody =>
+      'This file is encrypted. Enter the password you set when exporting from Samsung Pass.';
+
+  @override
+  String get importSpassPassword => 'Export password';
+
+  @override
+  String get importSpassOpen => 'Open';
+
+  @override
+  String get importSpassWrong => 'Wrong password or damaged file.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass doesn\'t export the full card number. First 6 digits: $first, last 4 digits: $last.';
+  }
 }

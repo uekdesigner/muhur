@@ -1531,10 +1531,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'Teraz zaufana osoba skanuje ten kod QR swoim telefonem. Gdy na jej ekranie pojawi się „Zapisano”, dotknij przycisku poniżej.';
-
-  @override
-  String get trustedDoneBtn => 'Gotowe, zapisano';
+      'Teraz zaufana osoba skanuje ten kod QR swoim telefonem. Potem na jej ekranie pojawi się kod potwierdzenia; zeskanuj go przyciskiem poniżej, aby zakończyć.';
 
   @override
   String trustedAdded(String name) {
@@ -1607,4 +1604,218 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get rn120 =>
       '• Zaufane osoby: jeśli zapomnisz hasła głównego, bliska osoba, np. partner lub dziecko, pomoże Ci otworzyć sejf. Dwa telefony obok siebie, z kodami QR; bez internetu i za darmo. Ustawienia → Ochrona → Zaufane osoby.\n• Na ekranie blokady pojawiło się „Nie pamiętam hasła”.';
+
+  @override
+  String get importTitle => 'Importuj z innej aplikacji';
+
+  @override
+  String get importDesc =>
+      'Menedżer haseł Google, Samsung Pass, Bitwarden, Proton Pass, 1Password i inne albo lista z Twoich notatek.';
+
+  @override
+  String get importProBody =>
+      'Przeniesienie za jednym razem do MÜHÜR wpisów z innego menedżera haseł lub z własnej listy to funkcja Pro.';
+
+  @override
+  String get importIntro =>
+      'Wybierz plik wyeksportowany z innej aplikacji albo wklej listę haseł jako tekst. Pliki i tekst są odczytywane tylko na tym telefonie; internet nie jest używany. Najpierw przejrzysz wpisy i nic nie zostanie dodane bez Twojego potwierdzenia.';
+
+  @override
+  String get importPick => 'Wybierz plik';
+
+  @override
+  String get importHowTitle => 'Jak zdobyć plik?';
+
+  @override
+  String get importHowGoogle =>
+      'Menedżer haseł Google: otwórz Menedżer haseł → Ustawienia → Eksportuj hasła.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Hasła Apple, Firefox, Edge: użyj opcji „Eksportuj” w ustawieniach aplikacji i wybierz CSV.';
+
+  @override
+  String get importHowExcel =>
+      'Własna lista: zapisz ją w Excelu jako „CSV”. Nazwy kolumn, takie jak Strona, Nazwa użytkownika i Hasło w pierwszym wierszu, są rozpoznawane automatycznie.';
+
+  @override
+  String get importBadFile =>
+      'Nie udało się odczytać pliku. Wybierz plik CSV, tekstowy lub Samsung Pass (.spass).';
+
+  @override
+  String get importEmpty => 'W pliku nie znaleziono wpisów do zaimportowania.';
+
+  @override
+  String importDetected(String source) {
+    return 'Rozpoznany format: $source';
+  }
+
+  @override
+  String get importMapTitle => 'Dopasuj kolumny';
+
+  @override
+  String get importMapHint =>
+      'Nie rozpoznano nazw kolumn. Wybierz, co zawiera każda kolumna; pod spodem widać przykładową wartość z pliku.';
+
+  @override
+  String get importHasHeader => 'Pierwszy wiersz zawiera nazwy kolumn';
+
+  @override
+  String importColumnN(int n) {
+    return 'Kolumna $n';
+  }
+
+  @override
+  String get importColIgnore => 'Nie używaj';
+
+  @override
+  String get importColTitle => 'Tytuł';
+
+  @override
+  String get importColUrl => 'Adres strony';
+
+  @override
+  String get importColUser => 'Nazwa użytkownika / e-mail';
+
+  @override
+  String get importColPassword => 'Hasło';
+
+  @override
+  String get importColTotp => 'Klucz 2FA';
+
+  @override
+  String get importColNotes => 'Notatka';
+
+  @override
+  String get importNext => 'Dalej';
+
+  @override
+  String get importNeedPassword =>
+      'Wybierz kolumnę Hasło albo kolumnę Nazwa użytkownika razem z kolumną Tytuł lub Adres strony.';
+
+  @override
+  String get importReviewTitle => 'Przejrzyj wpisy';
+
+  @override
+  String get importReviewHint =>
+      'Odznacz to, czego nie chcesz dodawać. Aby zmienić kategorię wpisu, dotknij ikony po prawej.';
+
+  @override
+  String get importNew => 'Nowe';
+
+  @override
+  String get importChanged => 'Inne hasło';
+
+  @override
+  String get importChangedHint =>
+      'Ten wpis jest już w MÜHÜR z tą samą stroną i nazwą użytkownika, ale z innym hasłem. Jeśli go zaznaczysz, hasło zostanie zaktualizowane; stare zostanie w historii haseł.';
+
+  @override
+  String get importSame => 'Już są w MÜHÜR';
+
+  @override
+  String get importSameHint =>
+      'Te wpisy są już w MÜHÜR i nie zostaną zaimportowane.';
+
+  @override
+  String get importChangeCategory => 'Zmień kategorię';
+
+  @override
+  String importGo(int n) {
+    return 'Importuj ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'Importowanie… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'Import zakończony';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'Dodane: $added · Zaktualizowane hasła: $updated · Pominięte: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'Ważne: wybrany plik zawiera Twoje hasła jawnym tekstem. Usuń go z telefonu (np. z folderu Pobrane) oraz z komputera, jeśli tam też jest.';
+
+  @override
+  String get importUntitled => 'Wpis bez tytułu';
+
+  @override
+  String get trustedConfirmScan => 'Skanuj kod potwierdzenia';
+
+  @override
+  String get trustedConfirmHint =>
+      'Zeskanuj kod potwierdzenia z drugiego telefonu';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'Ostatni krok: niech $name zeskanuje ten kod potwierdzenia swoim telefonem. Bez tego dodawanie nie zostanie zakończone.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'Ten kod potwierdzenia nie należy do tego dodawania. Zeskanuj kod widoczny teraz na drugim telefonie.';
+
+  @override
+  String get trustedHelpNone =>
+      'Nie przechowujesz jeszcze niczyjej części odzyskiwania. Gdy bliska osoba doda Cię jako zaufaną osobę, dotknij na tym ekranie „Zostań zaufaną osobą” i wykonaj kroki.';
+
+  @override
+  String get importPaste => 'Wklej tekst';
+
+  @override
+  String get importPasteTitle => 'Import z tekstu';
+
+  @override
+  String get importPasteHint =>
+      'Wklej tutaj listę haseł z Notatek, WhatsAppa lub innego miejsca. Wpisy są najlepiej rozpoznawane, gdy oddziela je pusty wiersz; etykiety takie jak „Login:” i „Hasło:” też są rozumiane.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nLogin: ali@gmail.com\nHasło: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'Wklej ze schowka';
+
+  @override
+  String get importNothingFound =>
+      'W tekście nie znaleziono wpisów z hasłem ani nazwą użytkownika.';
+
+  @override
+  String get importDeleteText =>
+      'Ważne: wklejony tekst nadal jest jawny w miejscu, z którego go skopiowano (Notatki, WhatsApp itp.). Jeśli import jest poprawny, zalecamy go tam usunąć. Schowek został wyczyszczony.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: w ustawieniach Samsung Pass użyj opcji „Eksportuj dane” i ustaw hasło; powstanie plik .spass. Wybierz ten plik tutaj i wpisz to samo hasło.';
+
+  @override
+  String get importHowText =>
+      'Lista w Notatkach lub WhatsAppie: skopiuj tekst i dotknij „Wklej tekst”.';
+
+  @override
+  String get importSpassTitle => 'Plik Samsung Pass';
+
+  @override
+  String get importSpassBody =>
+      'Ten plik jest zaszyfrowany. Wpisz hasło ustawione podczas eksportu z Samsung Pass.';
+
+  @override
+  String get importSpassPassword => 'Hasło eksportu';
+
+  @override
+  String get importSpassOpen => 'Otwórz';
+
+  @override
+  String get importSpassWrong => 'Błędne hasło lub uszkodzony plik.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass nie eksportuje pełnego numeru karty. Pierwsze 6 cyfr: $first, ostatnie 4 cyfry: $last.';
+  }
 }

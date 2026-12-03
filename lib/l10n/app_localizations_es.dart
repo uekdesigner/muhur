@@ -1523,10 +1523,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'Ahora la persona de confianza escanea este código QR con su teléfono. Cuando su pantalla diga “Guardado”, toca el botón de abajo.';
-
-  @override
-  String get trustedDoneBtn => 'Listo, guardado';
+      'Ahora la persona de confianza escanea este código QR con su teléfono. Luego su pantalla mostrará un código de confirmación; escanéalo con el botón de abajo para terminar.';
 
   @override
   String trustedAdded(String name) {
@@ -1600,4 +1597,219 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rn120 =>
       '• Personas de confianza: si olvidas tu contraseña maestra, alguien cercano, como tu pareja o tu hijo, puede ayudarte a abrir tu bóveda. Dos teléfonos juntos, con códigos QR; sin internet y gratis. Ajustes → Seguridad → Personas de confianza.\n• Se añadió “Olvidé mi contraseña” a la pantalla de bloqueo.';
+
+  @override
+  String get importTitle => 'Importar desde otra app';
+
+  @override
+  String get importDesc =>
+      'Gestor de contraseñas de Google, Samsung Pass, Bitwarden, Proton Pass, 1Password y otros, o una lista de tus notas.';
+
+  @override
+  String get importProBody =>
+      'Pasar de una vez a MÜHÜR tus entradas de otro gestor de contraseñas o de tu propia lista es una función Pro.';
+
+  @override
+  String get importIntro =>
+      'Elige un archivo exportado desde otra app o pega tu lista de contraseñas como texto. Los archivos y el texto solo se leen en este teléfono; no se usa internet. Primero revisas las entradas y no se añade nada sin tu confirmación.';
+
+  @override
+  String get importPick => 'Elegir archivo';
+
+  @override
+  String get importHowTitle => '¿Cómo consigo el archivo?';
+
+  @override
+  String get importHowGoogle =>
+      'Gestor de contraseñas de Google: abre el Gestor de contraseñas → Ajustes → Exportar contraseñas.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Contraseñas de Apple, Firefox, Edge: usa “Exportar” en los ajustes de la app y elige CSV.';
+
+  @override
+  String get importHowExcel =>
+      'Tu propia lista: guárdala desde Excel como “CSV”. Los nombres de columna como Sitio, Usuario y Contraseña en la primera fila se reconocen automáticamente.';
+
+  @override
+  String get importBadFile =>
+      'No se pudo leer este archivo. Elige un archivo CSV, de texto o de Samsung Pass (.spass).';
+
+  @override
+  String get importEmpty =>
+      'No se encontraron entradas para importar en el archivo.';
+
+  @override
+  String importDetected(String source) {
+    return 'Formato reconocido: $source';
+  }
+
+  @override
+  String get importMapTitle => 'Asignar columnas';
+
+  @override
+  String get importMapHint =>
+      'No se reconocieron los nombres de las columnas. Elige qué contiene cada columna; debajo se muestra un valor de ejemplo del archivo.';
+
+  @override
+  String get importHasHeader => 'La primera fila tiene los nombres de columna';
+
+  @override
+  String importColumnN(int n) {
+    return 'Columna $n';
+  }
+
+  @override
+  String get importColIgnore => 'No usar';
+
+  @override
+  String get importColTitle => 'Título';
+
+  @override
+  String get importColUrl => 'Dirección web';
+
+  @override
+  String get importColUser => 'Usuario / correo';
+
+  @override
+  String get importColPassword => 'Contraseña';
+
+  @override
+  String get importColTotp => 'Clave 2FA';
+
+  @override
+  String get importColNotes => 'Nota';
+
+  @override
+  String get importNext => 'Continuar';
+
+  @override
+  String get importNeedPassword =>
+      'Elige una columna de Contraseña, o una de Usuario junto con una de Título o Dirección web.';
+
+  @override
+  String get importReviewTitle => 'Revisar entradas';
+
+  @override
+  String get importReviewHint =>
+      'Desmarca lo que no quieras añadir. Para cambiar la categoría de una entrada, toca el icono de la derecha.';
+
+  @override
+  String get importNew => 'Nuevas';
+
+  @override
+  String get importChanged => 'Contraseña distinta';
+
+  @override
+  String get importChangedHint =>
+      'Ya está en MÜHÜR con el mismo sitio y usuario, pero la contraseña es distinta. Si la marcas, se actualiza la contraseña; la anterior queda en el historial.';
+
+  @override
+  String get importSame => 'Ya están en MÜHÜR';
+
+  @override
+  String get importSameHint =>
+      'Estas entradas ya están en MÜHÜR y no se importarán.';
+
+  @override
+  String get importChangeCategory => 'Cambiar categoría';
+
+  @override
+  String importGo(int n) {
+    return 'Importar ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'Importando… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'Importación completada';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'Añadidas: $added · Contraseña actualizada: $updated · Omitidas: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'Importante: el archivo que elegiste contiene tus contraseñas en texto sin cifrar. Bórralo del teléfono (por ejemplo, de la carpeta Descargas) y también del ordenador si está allí.';
+
+  @override
+  String get importUntitled => 'Entrada sin título';
+
+  @override
+  String get trustedConfirmScan => 'Escanear código de confirmación';
+
+  @override
+  String get trustedConfirmHint =>
+      'Escanea el código de confirmación del otro teléfono';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'Último paso: que $name escanee este código de confirmación con su propio teléfono. Hasta entonces no se completa el proceso.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'Este código de confirmación no pertenece a este proceso. Escanea el código que se muestra ahora en el otro teléfono.';
+
+  @override
+  String get trustedHelpNone =>
+      'Todavía no guardas la pieza de recuperación de nadie. Cuando alguien cercano te añada como persona de confianza, toca “Ser persona de confianza” en esta pantalla y sigue los pasos.';
+
+  @override
+  String get importPaste => 'Pegar texto';
+
+  @override
+  String get importPasteTitle => 'Importar desde texto';
+
+  @override
+  String get importPasteHint =>
+      'Pega aquí tu lista de contraseñas de Notas, WhatsApp o cualquier otro sitio. Las entradas se reconocen mejor si las separa una línea vacía; también se entienden etiquetas como “Usuario:” y “Contraseña:”.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nUsuario: ali@gmail.com\nContraseña: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'Pegar del portapapeles';
+
+  @override
+  String get importNothingFound =>
+      'No se encontraron entradas con contraseña o usuario en el texto.';
+
+  @override
+  String get importDeleteText =>
+      'Importante: el texto que pegaste sigue sin cifrar en el lugar de donde lo copiaste (Notas, WhatsApp, etc.). Si la importación está bien, te recomendamos borrarlo allí. Se vació el portapapeles.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: en los ajustes de Samsung Pass usa “Exportar datos” y define una contraseña; se crea un archivo .spass. Elige ese archivo aquí e introduce la misma contraseña.';
+
+  @override
+  String get importHowText =>
+      'Una lista en Notas o WhatsApp: copia el texto y toca “Pegar texto”.';
+
+  @override
+  String get importSpassTitle => 'Archivo de Samsung Pass';
+
+  @override
+  String get importSpassBody =>
+      'Este archivo está cifrado. Introduce la contraseña que definiste al exportar desde Samsung Pass.';
+
+  @override
+  String get importSpassPassword => 'Contraseña de exportación';
+
+  @override
+  String get importSpassOpen => 'Abrir';
+
+  @override
+  String get importSpassWrong => 'Contraseña incorrecta o archivo dañado.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass no exporta el número completo de la tarjeta. Primeros 6 dígitos: $first, últimos 4 dígitos: $last.';
+  }
 }

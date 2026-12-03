@@ -1502,10 +1502,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'Şimdi güvenilir kişi bu QR kodu kendi telefonuyla okutsun. Onun ekranında “Kaydedildi” yazısını görünce aşağıdaki düğmeye dokunun.';
-
-  @override
-  String get trustedDoneBtn => 'Tamam, kaydedildi';
+      'Şimdi güvenilir kişi bu QR kodu kendi telefonuyla okutsun. Ardından onun ekranında bir onay kodu çıkacak; eklemeyi bitirmek için o kodu aşağıdaki düğmeyle okutun.';
 
   @override
   String trustedAdded(String name) {
@@ -1578,4 +1575,216 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get rn120 =>
       '• Güvenilir kişiler: ana parolanızı unutursanız eşiniz, çocuğunuz gibi bir yakınınız kasanızı açmanıza yardım edebilir. İki telefon yan yana, QR kodla; internet gerekmez, ücretsizdir. Ayarlar → Güvenlik → Güvenilir kişiler.\n• Kilit ekranına “Parolamı unuttum” eklendi.';
+
+  @override
+  String get importTitle => 'Başka uygulamadan içe aktar';
+
+  @override
+  String get importDesc =>
+      'Google Şifre Yöneticisi, Samsung Pass, Bitwarden, Proton Pass, 1Password ve diğerlerinden; ya da notlarınızdaki listeden.';
+
+  @override
+  String get importProBody =>
+      'Başka bir şifre yöneticisinden ya da kendi listenizden kayıtlarınızı tek seferde MÜHÜR\'e taşımak Pro özelliğidir.';
+
+  @override
+  String get importIntro =>
+      'Başka bir uygulamadan dışa aktardığınız dosyayı seçin ya da şifre listenizi metin olarak yapıştırın. Dosya ve metin yalnızca bu telefonda okunur; internet kullanılmaz. Kayıtlar önce size gösterilir; siz onaylamadan hiçbiri eklenmez.';
+
+  @override
+  String get importPick => 'Dosya seç';
+
+  @override
+  String get importHowTitle => 'Dosyayı nasıl alırım?';
+
+  @override
+  String get importHowGoogle =>
+      'Google Şifre Yöneticisi: Şifre Yöneticisi\'ni açın → Ayarlar → Şifreleri dışa aktar.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Apple Şifreler, Firefox, Edge: uygulamanın ayarlarındaki “Dışa aktar” bölümünden CSV biçimini seçin.';
+
+  @override
+  String get importHowExcel =>
+      'Kendi listeniz: Excel\'de “CSV” olarak kaydedin. İlk satırda Site, Kullanıcı adı, Şifre gibi sütun adları varsa otomatik tanınır.';
+
+  @override
+  String get importBadFile =>
+      'Bu dosya okunamadı. CSV, metin ya da Samsung Pass (.spass) dosyası seçin.';
+
+  @override
+  String get importEmpty => 'Dosyada aktarılacak kayıt bulunamadı.';
+
+  @override
+  String importDetected(String source) {
+    return 'Tanınan biçim: $source';
+  }
+
+  @override
+  String get importMapTitle => 'Sütunları eşleştir';
+
+  @override
+  String get importMapHint =>
+      'Sütun adları tanınmadı. Her sütunda ne olduğunu seçin; altında dosyadan örnek bir değer görünür.';
+
+  @override
+  String get importHasHeader => 'İlk satır sütun adları';
+
+  @override
+  String importColumnN(int n) {
+    return '$n. sütun';
+  }
+
+  @override
+  String get importColIgnore => 'Kullanma';
+
+  @override
+  String get importColTitle => 'Başlık';
+
+  @override
+  String get importColUrl => 'Web adresi';
+
+  @override
+  String get importColUser => 'Kullanıcı adı / e-posta';
+
+  @override
+  String get importColPassword => 'Şifre';
+
+  @override
+  String get importColTotp => '2FA anahtarı';
+
+  @override
+  String get importColNotes => 'Not';
+
+  @override
+  String get importNext => 'Devam';
+
+  @override
+  String get importNeedPassword =>
+      'Bir sütunu Şifre olarak seçin ya da Kullanıcı adı ile birlikte Başlık veya Web adresi sütunu seçin.';
+
+  @override
+  String get importReviewTitle => 'Kayıtları incele';
+
+  @override
+  String get importReviewHint =>
+      'Eklenmesini istemediklerinizin işaretini kaldırın. Kategoriyi değiştirmek için sağdaki simgeye dokunun.';
+
+  @override
+  String get importNew => 'Yeni';
+
+  @override
+  String get importChanged => 'Şifresi farklı';
+
+  @override
+  String get importChangedHint =>
+      'MÜHÜR\'de aynı site ve kullanıcı adıyla kayıtlı ama şifresi farklı. Seçili bırakırsanız şifre güncellenir; eskisi şifre geçmişinde kalır.';
+
+  @override
+  String get importSame => 'MÜHÜR\'de zaten var';
+
+  @override
+  String get importSameHint => 'Bu kayıtlar MÜHÜR\'de zaten var; aktarılmaz.';
+
+  @override
+  String get importChangeCategory => 'Kategoriyi değiştir';
+
+  @override
+  String importGo(int n) {
+    return 'Aktar ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'Aktarılıyor… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'Aktarma tamamlandı';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'Eklenen: $added · Şifresi güncellenen: $updated · Atlanan: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'Önemli: Seçtiğiniz dosyada şifreleriniz açık metin olarak duruyor. Lütfen dosyayı telefonunuzdan (ör. İndirilenler klasöründen) ve varsa bilgisayarınızdan silin.';
+
+  @override
+  String get importUntitled => 'Adsız kayıt';
+
+  @override
+  String get trustedConfirmScan => 'Onay kodunu okut';
+
+  @override
+  String get trustedConfirmHint => 'Karşı telefondaki onay kodunu okutun';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'Son adım: Bu onay kodunu $name kendi telefonuyla okutsun. Okutulmadan ekleme tamamlanmaz.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'Bu onay kodu bu eklemeye ait değil. Karşı telefonda şu an görünen kodu okutun.';
+
+  @override
+  String get trustedHelpNone =>
+      'Henüz sizde kimsenin kurtarma parçası yok. Bir yakınınız sizi güvenilir kişi olarak eklerken bu ekranda “Güvenilir kişi ol” düğmesine dokunup adımları tamamlayın.';
+
+  @override
+  String get importPaste => 'Metin yapıştır';
+
+  @override
+  String get importPasteTitle => 'Metinden aktar';
+
+  @override
+  String get importPasteHint =>
+      'Notlar, WhatsApp ya da başka bir yerdeki şifre listenizi buraya yapıştırın. Kayıtlar arasında boş satır olursa daha iyi tanınır; “Kullanıcı:”, “Şifre:” gibi etiketler de anlaşılır.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nKullanıcı: ali@gmail.com\nŞifre: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'Panodan yapıştır';
+
+  @override
+  String get importNothingFound =>
+      'Metinde şifre ya da kullanıcı adı içeren bir kayıt bulunamadı.';
+
+  @override
+  String get importDeleteText =>
+      'Önemli: Yapıştırdığınız metin, kopyaladığınız yerde (Notlar, WhatsApp vb.) hâlâ açık olarak duruyor. Aktarma doğruysa oradan silmenizi öneririz. Pano temizlendi.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: Samsung Pass ayarlarındaki “Verileri dışa aktar” ile bir parola belirleyin; .spass dosyası oluşur. O dosyayı burada seçip aynı parolayı girin.';
+
+  @override
+  String get importHowText =>
+      'Notlar ya da WhatsApp\'taki listeniz: metni kopyalayıp “Metin yapıştır” düğmesine dokunun.';
+
+  @override
+  String get importSpassTitle => 'Samsung Pass dosyası';
+
+  @override
+  String get importSpassBody =>
+      'Bu dosya şifreli. Samsung Pass\'ten dışa aktarırken belirlediğiniz parolayı girin.';
+
+  @override
+  String get importSpassPassword => 'Dışa aktarma parolası';
+
+  @override
+  String get importSpassOpen => 'Aç';
+
+  @override
+  String get importSpassWrong => 'Parola yanlış ya da dosya bozuk.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass tam kart numarasını dışa aktarmaz. İlk 6 hane: $first, son 4 hane: $last.';
+  }
 }

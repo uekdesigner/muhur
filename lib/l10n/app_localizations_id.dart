@@ -1504,10 +1504,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get trustedStep2 =>
-      'Sekarang orang tepercaya memindai kode QR ini dengan ponselnya. Saat layarnya menampilkan “Tersimpan”, ketuk tombol di bawah.';
-
-  @override
-  String get trustedDoneBtn => 'Selesai, tersimpan';
+      'Sekarang orang tepercaya memindai kode QR ini dengan ponselnya. Lalu layarnya akan menampilkan kode konfirmasi; pindai dengan tombol di bawah untuk menyelesaikan.';
 
   @override
   String trustedAdded(String name) {
@@ -1580,4 +1577,217 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get rn120 =>
       '• Orang tepercaya: jika Anda lupa kata sandi utama, orang terdekat seperti pasangan atau anak dapat membantu membuka brankas Anda. Dua ponsel berdampingan, dengan kode QR; tanpa internet dan gratis. Pengaturan → Keamanan → Orang tepercaya.\n• “Lupa kata sandi” ditambahkan ke layar kunci.';
+
+  @override
+  String get importTitle => 'Impor dari aplikasi lain';
+
+  @override
+  String get importDesc =>
+      'Pengelola Sandi Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, dan lainnya, atau daftar dari catatan Anda.';
+
+  @override
+  String get importProBody =>
+      'Memindahkan entri dari pengelola sandi lain atau daftar Anda sendiri ke MÜHÜR sekaligus adalah fitur Pro.';
+
+  @override
+  String get importIntro =>
+      'Pilih file yang diekspor dari aplikasi lain, atau tempel daftar sandi Anda sebagai teks. File dan teks hanya dibaca di ponsel ini; tidak memakai internet. Anda meninjau entri terlebih dahulu, dan tidak ada yang ditambahkan tanpa konfirmasi Anda.';
+
+  @override
+  String get importPick => 'Pilih file';
+
+  @override
+  String get importHowTitle => 'Bagaimana mendapatkan file?';
+
+  @override
+  String get importHowGoogle =>
+      'Pengelola Sandi Google: buka Pengelola Sandi → Setelan → Ekspor sandi.';
+
+  @override
+  String get importHowOther =>
+      'Bitwarden, Proton Pass, 1Password, LastPass, Dashlane, NordPass, Keeper, Sandi Apple, Firefox, Edge: gunakan “Ekspor” di setelan aplikasi dan pilih CSV.';
+
+  @override
+  String get importHowExcel =>
+      'Daftar Anda sendiri: simpan dari Excel sebagai “CSV”. Nama kolom seperti Situs, Nama pengguna, dan Sandi di baris pertama dikenali otomatis.';
+
+  @override
+  String get importBadFile =>
+      'File ini tidak dapat dibaca. Pilih file CSV, teks, atau Samsung Pass (.spass).';
+
+  @override
+  String get importEmpty => 'Tidak ditemukan entri untuk diimpor di file ini.';
+
+  @override
+  String importDetected(String source) {
+    return 'Format dikenali: $source';
+  }
+
+  @override
+  String get importMapTitle => 'Cocokkan kolom';
+
+  @override
+  String get importMapHint =>
+      'Nama kolom tidak dikenali. Pilih isi setiap kolom; contoh nilai dari file ditampilkan di bawahnya.';
+
+  @override
+  String get importHasHeader => 'Baris pertama berisi nama kolom';
+
+  @override
+  String importColumnN(int n) {
+    return 'Kolom $n';
+  }
+
+  @override
+  String get importColIgnore => 'Jangan gunakan';
+
+  @override
+  String get importColTitle => 'Judul';
+
+  @override
+  String get importColUrl => 'Alamat web';
+
+  @override
+  String get importColUser => 'Nama pengguna / email';
+
+  @override
+  String get importColPassword => 'Sandi';
+
+  @override
+  String get importColTotp => 'Kunci 2FA';
+
+  @override
+  String get importColNotes => 'Catatan';
+
+  @override
+  String get importNext => 'Lanjutkan';
+
+  @override
+  String get importNeedPassword =>
+      'Pilih kolom Sandi, atau kolom Nama pengguna bersama kolom Judul atau Alamat web.';
+
+  @override
+  String get importReviewTitle => 'Tinjau entri';
+
+  @override
+  String get importReviewHint =>
+      'Hapus centang pada yang tidak ingin ditambahkan. Untuk mengubah kategori entri, ketuk ikon di kanan.';
+
+  @override
+  String get importNew => 'Baru';
+
+  @override
+  String get importChanged => 'Sandi berbeda';
+
+  @override
+  String get importChangedHint =>
+      'Sudah ada di MÜHÜR dengan situs dan nama pengguna yang sama, tetapi sandinya berbeda. Jika dicentang, sandi diperbarui; yang lama tetap ada di riwayat sandi.';
+
+  @override
+  String get importSame => 'Sudah ada di MÜHÜR';
+
+  @override
+  String get importSameHint =>
+      'Entri ini sudah ada di MÜHÜR dan tidak akan diimpor.';
+
+  @override
+  String get importChangeCategory => 'Ubah kategori';
+
+  @override
+  String importGo(int n) {
+    return 'Impor ($n)';
+  }
+
+  @override
+  String importWorking(int done, int total) {
+    return 'Mengimpor… $done/$total';
+  }
+
+  @override
+  String get importDoneTitle => 'Impor selesai';
+
+  @override
+  String importDoneBody(int added, int updated, int skipped) {
+    return 'Ditambahkan: $added · Sandi diperbarui: $updated · Dilewati: $skipped';
+  }
+
+  @override
+  String get importDeleteFile =>
+      'Penting: file yang Anda pilih berisi sandi dalam teks biasa. Hapus file itu dari ponsel (misalnya dari folder Download) dan dari komputer jika ada di sana juga.';
+
+  @override
+  String get importUntitled => 'Entri tanpa judul';
+
+  @override
+  String get trustedConfirmScan => 'Pindai kode konfirmasi';
+
+  @override
+  String get trustedConfirmHint => 'Pindai kode konfirmasi di ponsel lain';
+
+  @override
+  String trustedConfirmShow(String name) {
+    return 'Langkah terakhir: minta $name memindai kode konfirmasi ini dengan ponselnya. Penambahan belum selesai sebelum itu.';
+  }
+
+  @override
+  String get trustedConfirmWrong =>
+      'Kode konfirmasi ini bukan milik penambahan ini. Pindai kode yang sedang tampil di ponsel lain.';
+
+  @override
+  String get trustedHelpNone =>
+      'Anda belum menyimpan bagian pemulihan siapa pun. Saat orang terdekat menambahkan Anda sebagai orang tepercaya, ketuk “Jadi orang tepercaya” di layar ini dan ikuti langkahnya.';
+
+  @override
+  String get importPaste => 'Tempel teks';
+
+  @override
+  String get importPasteTitle => 'Impor dari teks';
+
+  @override
+  String get importPasteHint =>
+      'Tempel daftar sandi Anda dari Catatan, WhatsApp, atau tempat lain di sini. Entri lebih mudah dikenali jika dipisahkan baris kosong; label seperti “Nama pengguna:” dan “Kata sandi:” juga dipahami.';
+
+  @override
+  String get importPasteExample =>
+      'Gmail\nNama pengguna: ali@gmail.com\nKata sandi: ••••••\n\nInstagram - ali_123 - ••••••';
+
+  @override
+  String get importPasteFromClipboard => 'Tempel dari papan klip';
+
+  @override
+  String get importNothingFound =>
+      'Tidak ditemukan entri dengan sandi atau nama pengguna di teks.';
+
+  @override
+  String get importDeleteText =>
+      'Penting: teks yang Anda tempel masih terbuka di tempat asal salinannya (Catatan, WhatsApp, dll.). Jika impor sudah benar, sebaiknya hapus di sana. Papan klip telah dikosongkan.';
+
+  @override
+  String get importHowSamsung =>
+      'Samsung Pass: gunakan “Ekspor data” di setelan Samsung Pass dan tetapkan sandi; file .spass akan dibuat. Pilih file itu di sini dan masukkan sandi yang sama.';
+
+  @override
+  String get importHowText =>
+      'Daftar di Catatan atau WhatsApp: salin teksnya lalu ketuk “Tempel teks”.';
+
+  @override
+  String get importSpassTitle => 'File Samsung Pass';
+
+  @override
+  String get importSpassBody =>
+      'File ini terenkripsi. Masukkan sandi yang Anda tetapkan saat mengekspor dari Samsung Pass.';
+
+  @override
+  String get importSpassPassword => 'Sandi ekspor';
+
+  @override
+  String get importSpassOpen => 'Buka';
+
+  @override
+  String get importSpassWrong => 'Sandi salah atau file rusak.';
+
+  @override
+  String importSpassCardNote(String first, String last) {
+    return 'Samsung Pass tidak mengekspor nomor kartu lengkap. 6 digit pertama: $first, 4 digit terakhir: $last.';
+  }
 }

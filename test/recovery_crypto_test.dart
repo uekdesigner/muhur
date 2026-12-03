@@ -51,6 +51,12 @@ void main() {
     await expectLater(c.unwrap(wrap, wrong, 'muhur-slot:s'), throwsA(isA<SecretBoxAuthenticationError>()));
   });
 
+  test('onay etiketi: aynı parça aynı etiket, farklı parça farklı etiket', () async {
+    final share = c.random(32);
+    expect(await c.confirmTag(share), await c.confirmTag(List.of(share)));
+    expect(await c.confirmTag(share), isNot(await c.confirmTag(c.random(32))));
+  });
+
   test('base64 gidiş-dönüş', () {
     final b = c.random(33);
     expect(RecoveryCrypto.unb64(RecoveryCrypto.b64(b)), b);

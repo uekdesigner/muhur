@@ -55,6 +55,14 @@ class RecoveryCrypto {
         aad: utf8.encode(aad),
       );
 
+  /// Güvenilir kişinin parçayı gerçekten aldığını gösteren kısa etiket.
+  /// Sahip, karşı telefondaki onay kodunda bu etiketi görmeden eklemeyi
+  /// tamamlamaz.
+  Future<String> confirmTag(List<int> share) async {
+    final h = await Sha256().hash([...utf8.encode('muhur-confirm-v1'), ...share]);
+    return b64(h.bytes.sublist(0, 9));
+  }
+
   Future<SecretKey> _qrKey(SimpleKeyPair mine, List<int> remotePub, String prefix) async {
     final shared = await _x.sharedSecretKey(
       keyPair: mine,
