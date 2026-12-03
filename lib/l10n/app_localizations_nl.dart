@@ -1597,7 +1597,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Google Wachtwoordmanager, Samsung Pass, Bitwarden, Proton Pass, 1Password en andere, of een lijst uit je notities.';
+      'Google Wachtwoordmanager, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass en andere, of een lijst uit je notities.';
 
   @override
   String get importProBody =>
@@ -1627,7 +1627,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'Dit bestand kan niet worden gelezen. Kies een CSV-, tekst- of Samsung Pass-bestand (.spass).';
+      'Dit bestand kan niet worden gelezen. Kies een CSV-, tekst-, Samsung Pass- (.spass) of KeePass-bestand (.kdbx).';
 
   @override
   String get importEmpty =>
@@ -1806,4 +1806,95 @@ class AppLocalizationsNl extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass exporteert niet het volledige kaartnummer. Eerste 6 cijfers: $first, laatste 4 cijfers: $last.';
   }
+
+  @override
+  String get exportTitle => 'Exporteren naar andere app';
+
+  @override
+  String get exportDesc =>
+      'Als versleuteld KeePass-bestand (.kdbx) of als CSV-bestand.';
+
+  @override
+  String get exportProBody =>
+      'Je items exporteren naar een bestand dat een andere wachtwoordmanager kan openen is een Pro-functie. De versleutelde MÜHÜR-back-up en de Excel-export blijven gratis.';
+
+  @override
+  String get exportIntro =>
+      'Exporteer je items naar een bestand om ze naar een andere wachtwoordmanager over te zetten. Items in de prullenbak worden niet meegenomen.';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) – versleuteld';
+
+  @override
+  String get exportKdbxDesc =>
+      'Aanbevolen. Opent in KeePass, KeePassXC, KeePassDX en Strongbox. Alle velden en categorieën blijven behouden en het bestand wordt versleuteld met een wachtwoord dat jij kiest.';
+
+  @override
+  String get exportCsv => 'CSV – niet versleuteld';
+
+  @override
+  String get exportCsvDesc =>
+      'De meeste apps kunnen het importeren, zoals Google Wachtwoordmanager, Bitwarden, Proton Pass en 1Password. Het bestand is niet versleuteld; verwijder het als je klaar bent.';
+
+  @override
+  String get exportFilePassword => 'Bestandswachtwoord';
+
+  @override
+  String get exportFilePasswordAgain => 'Bestandswachtwoord (opnieuw)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'Dit wachtwoord is nodig om het bestand te openen. MÜHÜR bewaart het niet; als je het vergeet, kan het bestand niet worden geopend.';
+
+  @override
+  String get exportCsvWarn =>
+      'Dit bestand wordt niet versleuteld. Iedereen die het opent, kan al je wachtwoorden zien.';
+
+  @override
+  String get exportCsvAgree =>
+      'Ik begrijp het; ik ben verantwoordelijk voor de veiligheid van dit bestand.';
+
+  @override
+  String get exportWorking => 'Bestand wordt voorbereid…';
+
+  @override
+  String get exportSaved => 'Bestand opgeslagen.';
+
+  @override
+  String get exportFailed => 'Het bestand kon niet worden gemaakt.';
+
+  @override
+  String get exportEmpty => 'Er zijn geen items om te exporteren.';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: kies je .kdbx-bestand en voer het databasewachtwoord in. Databases die een sleutelbestand nodig hebben, worden niet ondersteund.';
+
+  @override
+  String get importKdbxTitle => 'KeePass-database';
+
+  @override
+  String get importKdbxBody =>
+      'Dit bestand is versleuteld. Voer het hoofdwachtwoord van de KeePass-database in. Bestanden met sterke instellingen kunnen tot een minuut nodig hebben om te openen.';
+
+  @override
+  String get importKdbxPassword => 'Databasewachtwoord';
+
+  @override
+  String get importKdbxWrong =>
+      'Verkeerd wachtwoord, of de database heeft een sleutelbestand nodig.';
+
+  @override
+  String get importKdbxFailed => 'Dit KeePass-bestand kon niet worden geopend.';
+
+  @override
+  String get importKdb1 =>
+      'Het oude formaat KeePass 1 (.kdb) wordt niet ondersteund. Sla het bestand in KeePass op als .kdbx en probeer het opnieuw.';
+
+  @override
+  String get importOpening => 'Bestand wordt geopend… Dit kan even duren.';
+
+  @override
+  String get rn130 =>
+      '• Importeren (Pro): zet je items in één keer over uit Google Wachtwoordmanager, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass en andere, of uit een lijst in Notities of WhatsApp. Je controleert de items eerst.\n• Exporteren (Pro): sla je items op in een versleuteld KeePass-bestand (.kdbx) of in een CSV-bestand dat andere apps kunnen lezen.\n• Je vindt beide onder Instellingen → Back-up.';
 }

@@ -1595,7 +1595,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Googles lösenordshanterare, Samsung Pass, Bitwarden, Proton Pass, 1Password med flera, eller en lista från dina anteckningar.';
+      'Googles lösenordshanterare, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass med flera, eller en lista från dina anteckningar.';
 
   @override
   String get importProBody =>
@@ -1625,7 +1625,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'Filen kunde inte läsas. Välj en CSV-, text- eller Samsung Pass-fil (.spass).';
+      'Filen kunde inte läsas. Välj en CSV-, text-, Samsung Pass- (.spass) eller KeePass-fil (.kdbx).';
 
   @override
   String get importEmpty => 'Inga poster att importera hittades i filen.';
@@ -1803,4 +1803,95 @@ class AppLocalizationsSv extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass exporterar inte hela kortnumret. Första 6 siffrorna: $first, sista 4 siffrorna: $last.';
   }
+
+  @override
+  String get exportTitle => 'Exportera till annan app';
+
+  @override
+  String get exportDesc =>
+      'Som krypterad KeePass-fil (.kdbx) eller som CSV-fil.';
+
+  @override
+  String get exportProBody =>
+      'Att exportera dina poster till en fil som en annan lösenordshanterare kan öppna är en Pro-funktion. Den krypterade MÜHÜR-säkerhetskopian och Excel-exporten är fortfarande gratis.';
+
+  @override
+  String get exportIntro =>
+      'Exportera dina poster till en fil för att flytta dem till en annan lösenordshanterare. Poster i papperskorgen tas inte med.';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) – krypterad';
+
+  @override
+  String get exportKdbxDesc =>
+      'Rekommenderas. Öppnas i KeePass, KeePassXC, KeePassDX och Strongbox. Alla fält och kategorier behålls, och filen krypteras med ett lösenord du väljer.';
+
+  @override
+  String get exportCsv => 'CSV – okrypterad';
+
+  @override
+  String get exportCsvDesc =>
+      'De flesta appar kan importera den, till exempel Googles lösenordshanterare, Bitwarden, Proton Pass och 1Password. Filen är inte krypterad; radera den när du är klar.';
+
+  @override
+  String get exportFilePassword => 'Fillösenord';
+
+  @override
+  String get exportFilePasswordAgain => 'Fillösenord (igen)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'Lösenordet behövs för att öppna filen. MÜHÜR sparar det inte; glömmer du det kan filen inte öppnas.';
+
+  @override
+  String get exportCsvWarn =>
+      'Den här filen blir inte krypterad. Alla som öppnar den kan se alla dina lösenord.';
+
+  @override
+  String get exportCsvAgree =>
+      'Jag förstår; det är mitt ansvar att hålla filen säker.';
+
+  @override
+  String get exportWorking => 'Förbereder filen…';
+
+  @override
+  String get exportSaved => 'Filen har sparats.';
+
+  @override
+  String get exportFailed => 'Filen kunde inte skapas.';
+
+  @override
+  String get exportEmpty => 'Det finns inga poster att exportera.';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: välj din .kdbx-fil och ange databasens lösenord. Databaser som kräver en nyckelfil stöds inte.';
+
+  @override
+  String get importKdbxTitle => 'KeePass-databas';
+
+  @override
+  String get importKdbxBody =>
+      'Filen är krypterad. Ange huvudlösenordet för KeePass-databasen. Filer som skapats med starka inställningar kan ta upp till en minut att öppna.';
+
+  @override
+  String get importKdbxPassword => 'Databaslösenord';
+
+  @override
+  String get importKdbxWrong =>
+      'Fel lösenord, eller så kräver databasen en nyckelfil.';
+
+  @override
+  String get importKdbxFailed => 'KeePass-filen kunde inte öppnas.';
+
+  @override
+  String get importKdb1 =>
+      'Det gamla formatet KeePass 1 (.kdb) stöds inte. Spara filen som .kdbx i KeePass och försök igen.';
+
+  @override
+  String get importOpening => 'Öppnar filen… Det kan ta en stund.';
+
+  @override
+  String get rn130 =>
+      '• Import (Pro): flytta dina poster i ett svep från Googles lösenordshanterare, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass med flera, eller från en lista i Anteckningar eller WhatsApp. Du granskar posterna först.\n• Export (Pro): spara dina poster i en krypterad KeePass-fil (.kdbx) eller i en CSV-fil som andra appar kan läsa.\n• Båda finns under Inställningar → Backup.';
 }

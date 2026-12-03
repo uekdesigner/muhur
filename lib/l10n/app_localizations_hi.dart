@@ -1590,7 +1590,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Google पासवर्ड मैनेजर, Samsung Pass, Bitwarden, Proton Pass, 1Password और दूसरे ऐप से, या आपके नोट्स की सूची से।';
+      'Google पासवर्ड मैनेजर, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass और दूसरे ऐप से, या आपके नोट्स की सूची से।';
 
   @override
   String get importProBody =>
@@ -1620,7 +1620,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'यह फ़ाइल पढ़ी नहीं जा सकी। CSV, टेक्स्ट या Samsung Pass (.spass) फ़ाइल चुनें।';
+      'यह फ़ाइल पढ़ी नहीं जा सकी। CSV, टेक्स्ट, Samsung Pass (.spass) या KeePass (.kdbx) फ़ाइल चुनें।';
 
   @override
   String get importEmpty => 'फ़ाइल में इंपोर्ट करने लायक कोई एंट्री नहीं मिली।';
@@ -1798,4 +1798,94 @@ class AppLocalizationsHi extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass पूरा कार्ड नंबर एक्सपोर्ट नहीं करता। पहले 6 अंक: $first, आख़िरी 4 अंक: $last।';
   }
+
+  @override
+  String get exportTitle => 'दूसरे ऐप में एक्सपोर्ट करें';
+
+  @override
+  String get exportDesc =>
+      'एन्क्रिप्टेड KeePass (.kdbx) या CSV फ़ाइल के रूप में।';
+
+  @override
+  String get exportProBody =>
+      'अपनी एंट्री ऐसी फ़ाइल में एक्सपोर्ट करना जिसे दूसरा पासवर्ड मैनेजर खोल सके, Pro सुविधा है। एन्क्रिप्टेड MÜHÜR बैकअप और Excel एक्सपोर्ट मुफ़्त रहते हैं।';
+
+  @override
+  String get exportIntro =>
+      'अपनी एंट्री दूसरे पासवर्ड मैनेजर में ले जाने के लिए उन्हें फ़ाइल में एक्सपोर्ट करें। रीसायकल बिन की एंट्री शामिल नहीं होतीं।';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) — एन्क्रिप्टेड';
+
+  @override
+  String get exportKdbxDesc =>
+      'सुझाया गया। KeePass, KeePassXC, KeePassDX और Strongbox में खुलती है। सभी फ़ील्ड और श्रेणियाँ बनी रहती हैं, और फ़ाइल आपके चुने पासवर्ड से एन्क्रिप्ट होती है।';
+
+  @override
+  String get exportCsv => 'CSV — बिना एन्क्रिप्शन';
+
+  @override
+  String get exportCsvDesc =>
+      'ज़्यादातर ऐप इसे इंपोर्ट कर सकते हैं, जैसे Google पासवर्ड मैनेजर, Bitwarden, Proton Pass और 1Password। फ़ाइल एन्क्रिप्टेड नहीं है; काम पूरा होने पर उसे मिटा दें।';
+
+  @override
+  String get exportFilePassword => 'फ़ाइल पासवर्ड';
+
+  @override
+  String get exportFilePasswordAgain => 'फ़ाइल पासवर्ड (दोबारा)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'फ़ाइल खोलने के लिए यह पासवर्ड ज़रूरी है। MÜHÜR इसे नहीं रखता; भूल गए तो फ़ाइल नहीं खुलेगी।';
+
+  @override
+  String get exportCsvWarn =>
+      'यह फ़ाइल एन्क्रिप्टेड नहीं होगी। जो भी इसे खोलेगा, आपके सारे पासवर्ड देख सकेगा।';
+
+  @override
+  String get exportCsvAgree =>
+      'मैं समझता/समझती हूँ; इस फ़ाइल की सुरक्षा मेरी ज़िम्मेदारी है।';
+
+  @override
+  String get exportWorking => 'फ़ाइल तैयार हो रही है…';
+
+  @override
+  String get exportSaved => 'फ़ाइल सेव हो गई।';
+
+  @override
+  String get exportFailed => 'फ़ाइल नहीं बन सकी।';
+
+  @override
+  String get exportEmpty => 'एक्सपोर्ट करने के लिए कोई एंट्री नहीं है।';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: अपनी .kdbx फ़ाइल चुनें और डेटाबेस पासवर्ड डालें। जिन डेटाबेस को की फ़ाइल चाहिए, वे समर्थित नहीं हैं।';
+
+  @override
+  String get importKdbxTitle => 'KeePass डेटाबेस';
+
+  @override
+  String get importKdbxBody =>
+      'यह फ़ाइल एन्क्रिप्टेड है। KeePass डेटाबेस का मास्टर पासवर्ड डालें। मज़बूत सेटिंग से बनी फ़ाइलें खुलने में एक मिनट तक ले सकती हैं।';
+
+  @override
+  String get importKdbxPassword => 'डेटाबेस पासवर्ड';
+
+  @override
+  String get importKdbxWrong => 'पासवर्ड गलत है, या डेटाबेस को की फ़ाइल चाहिए।';
+
+  @override
+  String get importKdbxFailed => 'यह KeePass फ़ाइल नहीं खुल सकी।';
+
+  @override
+  String get importKdb1 =>
+      'पुराना KeePass 1 (.kdb) फ़ॉर्मैट समर्थित नहीं है। KeePass में फ़ाइल को .kdbx के रूप में सेव करके फिर कोशिश करें।';
+
+  @override
+  String get importOpening => 'फ़ाइल खुल रही है… इसमें थोड़ा समय लग सकता है।';
+
+  @override
+  String get rn130 =>
+      '• इंपोर्ट (Pro): Google पासवर्ड मैनेजर, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass और दूसरे ऐप से, या नोट्स/WhatsApp की सूची से अपनी एंट्री एक बार में लाएँ। पहले आप एंट्री देखते हैं।\n• एक्सपोर्ट (Pro): अपनी एंट्री एन्क्रिप्टेड KeePass (.kdbx) फ़ाइल में या ऐसी CSV फ़ाइल में सेव करें जिसे दूसरे ऐप पढ़ सकें।\n• दोनों सेटिंग → बैकअप में मिलेंगे।';
 }

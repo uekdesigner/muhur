@@ -1529,7 +1529,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Google パスワード マネージャー、Samsung Pass、Bitwarden、Proton Pass、1Password など、またはメモのリストから。';
+      'Google パスワード マネージャー、Samsung Pass、Bitwarden、Proton Pass、1Password、KeePass など、またはメモのリストから。';
 
   @override
   String get importProBody =>
@@ -1559,7 +1559,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'このファイルは読み込めませんでした。CSV、テキスト、または Samsung Pass（.spass）のファイルを選んでください。';
+      'このファイルは読み込めませんでした。CSV、テキスト、Samsung Pass（.spass）、または KeePass（.kdbx）のファイルを選んでください。';
 
   @override
   String get importEmpty => 'ファイルにインポートできる項目が見つかりませんでした。';
@@ -1732,4 +1732,90 @@ class AppLocalizationsJa extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass はカード番号全体をエクスポートしません。先頭 6 桁：$first、末尾 4 桁：$last。';
   }
+
+  @override
+  String get exportTitle => '他のアプリへエクスポート';
+
+  @override
+  String get exportDesc => '暗号化された KeePass（.kdbx）ファイルまたは CSV ファイルとして。';
+
+  @override
+  String get exportProBody =>
+      '他のパスワード管理アプリで開けるファイルへの項目のエクスポートは Pro 機能です。暗号化された MÜHÜR バックアップと Excel へのエクスポートは引き続き無料です。';
+
+  @override
+  String get exportIntro => '項目をファイルにエクスポートして、他のパスワード管理アプリへ移せます。ごみ箱の項目は含まれません。';
+
+  @override
+  String get exportKdbx => 'KeePass（.kdbx）— 暗号化';
+
+  @override
+  String get exportKdbxDesc =>
+      'おすすめ。KeePass、KeePassXC、KeePassDX、Strongbox で開けます。すべての項目とカテゴリが保たれ、ファイルは設定したパスワードで暗号化されます。';
+
+  @override
+  String get exportCsv => 'CSV — 暗号化なし';
+
+  @override
+  String get exportCsvDesc =>
+      'Google パスワード マネージャー、Bitwarden、Proton Pass、1Password など多くのアプリで取り込めます。ファイルは暗号化されないため、用が済んだら削除してください。';
+
+  @override
+  String get exportFilePassword => 'ファイルのパスワード';
+
+  @override
+  String get exportFilePasswordAgain => 'ファイルのパスワード（確認）';
+
+  @override
+  String get exportFilePasswordHint =>
+      'ファイルを開くにはこのパスワードが必要です。MÜHÜR は保存しないため、忘れるとファイルを開けません。';
+
+  @override
+  String get exportCsvWarn => 'このファイルは暗号化されません。開いた人は誰でもすべてのパスワードを見られます。';
+
+  @override
+  String get exportCsvAgree => '理解しました。このファイルの管理は自分の責任です。';
+
+  @override
+  String get exportWorking => 'ファイルを準備しています…';
+
+  @override
+  String get exportSaved => 'ファイルを保存しました。';
+
+  @override
+  String get exportFailed => 'ファイルを作成できませんでした。';
+
+  @override
+  String get exportEmpty => 'エクスポートする項目がありません。';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC：.kdbx ファイルを選び、データベースのパスワードを入力します。キーファイルが必要なデータベースには対応していません。';
+
+  @override
+  String get importKdbxTitle => 'KeePass データベース';
+
+  @override
+  String get importKdbxBody =>
+      'このファイルは暗号化されています。KeePass データベースのマスターパスワードを入力してください。強い設定で作られたファイルは開くまで最大 1 分ほどかかることがあります。';
+
+  @override
+  String get importKdbxPassword => 'データベースのパスワード';
+
+  @override
+  String get importKdbxWrong => 'パスワードが違うか、データベースにキーファイルが必要です。';
+
+  @override
+  String get importKdbxFailed => 'この KeePass ファイルを開けませんでした。';
+
+  @override
+  String get importKdb1 =>
+      '古い KeePass 1（.kdb）形式には対応していません。KeePass で .kdbx として保存してから、もう一度お試しください。';
+
+  @override
+  String get importOpening => 'ファイルを開いています… 少し時間がかかることがあります。';
+
+  @override
+  String get rn130 =>
+      '• インポート（Pro）：Google パスワード マネージャー、Samsung Pass、Bitwarden、Proton Pass、1Password、KeePass など、またはメモや WhatsApp のリストから項目をまとめて移せます。先に内容を確認できます。\n• エクスポート（Pro）：項目を暗号化された KeePass（.kdbx）ファイル、または他のアプリで読める CSV ファイルに保存できます。\n• どちらも 設定 → バックアップ にあります。';
 }

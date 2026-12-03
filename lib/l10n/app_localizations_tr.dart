@@ -1581,7 +1581,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Google Şifre Yöneticisi, Samsung Pass, Bitwarden, Proton Pass, 1Password ve diğerlerinden; ya da notlarınızdaki listeden.';
+      'Google Şifre Yöneticisi, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass ve diğerlerinden; ya da notlarınızdaki listeden.';
 
   @override
   String get importProBody =>
@@ -1611,7 +1611,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'Bu dosya okunamadı. CSV, metin ya da Samsung Pass (.spass) dosyası seçin.';
+      'Bu dosya okunamadı. CSV, metin, Samsung Pass (.spass) ya da KeePass (.kdbx) dosyası seçin.';
 
   @override
   String get importEmpty => 'Dosyada aktarılacak kayıt bulunamadı.';
@@ -1787,4 +1787,94 @@ class AppLocalizationsTr extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass tam kart numarasını dışa aktarmaz. İlk 6 hane: $first, son 4 hane: $last.';
   }
+
+  @override
+  String get exportTitle => 'Başka uygulamaya dışa aktar';
+
+  @override
+  String get exportDesc => 'Şifreli KeePass (.kdbx) ya da CSV dosyası olarak.';
+
+  @override
+  String get exportProBody =>
+      'Kayıtlarınızı başka bir şifre yöneticisinin açabileceği bir dosyaya aktarmak Pro özelliğidir. Şifreli MÜHÜR yedeği ve Excel\'e aktarma ücretsiz kalır.';
+
+  @override
+  String get exportIntro =>
+      'Kayıtlarınızı başka bir şifre yöneticisine taşımak için bir dosyaya aktarın. Çöp kutusundaki kayıtlar dahil edilmez.';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) — şifreli';
+
+  @override
+  String get exportKdbxDesc =>
+      'Önerilen. KeePass, KeePassXC, KeePassDX ve Strongbox ile açılır. Tüm alanlar ve kategoriler korunur; dosya belirlediğiniz parolayla şifrelenir.';
+
+  @override
+  String get exportCsv => 'CSV — şifresiz';
+
+  @override
+  String get exportCsvDesc =>
+      'Google Şifre Yöneticisi, Bitwarden, Proton Pass, 1Password gibi çoğu uygulama içe aktarabilir. Dosya şifresizdir; işiniz bitince silin.';
+
+  @override
+  String get exportFilePassword => 'Dosya parolası';
+
+  @override
+  String get exportFilePasswordAgain => 'Dosya parolası (tekrar)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'Dosyayı açmak için bu parola gerekir. MÜHÜR onu saklamaz; unutursanız dosya açılamaz.';
+
+  @override
+  String get exportCsvWarn =>
+      'Bu dosya şifresiz olacak. Dosyayı açan herkes tüm şifrelerinizi görebilir.';
+
+  @override
+  String get exportCsvAgree =>
+      'Anladım, dosyanın güvenliği benim sorumluluğumda.';
+
+  @override
+  String get exportWorking => 'Dosya hazırlanıyor…';
+
+  @override
+  String get exportSaved => 'Dosya kaydedildi.';
+
+  @override
+  String get exportFailed => 'Dosya oluşturulamadı.';
+
+  @override
+  String get exportEmpty => 'Dışa aktarılacak kayıt yok.';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: .kdbx dosyanızı seçip veritabanı parolasını girin. Anahtar dosyası (key file) isteyen veritabanları desteklenmez.';
+
+  @override
+  String get importKdbxTitle => 'KeePass veritabanı';
+
+  @override
+  String get importKdbxBody =>
+      'Bu dosya şifreli. KeePass veritabanının ana parolasını girin. Güçlü ayarlarla oluşturulmuş dosyaların açılması bir dakikayı bulabilir.';
+
+  @override
+  String get importKdbxPassword => 'Veritabanı parolası';
+
+  @override
+  String get importKdbxWrong =>
+      'Parola yanlış ya da veritabanı bir anahtar dosyası istiyor.';
+
+  @override
+  String get importKdbxFailed => 'Bu KeePass dosyası açılamadı.';
+
+  @override
+  String get importKdb1 =>
+      'Eski KeePass 1 (.kdb) biçimi desteklenmiyor. Dosyayı KeePass\'te .kdbx olarak kaydedip tekrar deneyin.';
+
+  @override
+  String get importOpening => 'Dosya açılıyor… Bu biraz sürebilir.';
+
+  @override
+  String get rn130 =>
+      '• İçe aktarma (Pro): Google Şifre Yöneticisi, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass ve diğerlerinden ya da Notlar, WhatsApp\'taki listenizden kayıtlarınızı tek seferde taşıyın. Kayıtlar önce size gösterilir.\n• Dışa aktarma (Pro): Kayıtlarınızı şifreli KeePass (.kdbx) dosyasına ya da diğer uygulamaların okuyabildiği CSV dosyasına kaydedin.\n• İkisi de Ayarlar → Yedek bölümünde.';
 }

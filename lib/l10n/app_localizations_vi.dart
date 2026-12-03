@@ -1579,7 +1579,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Trình quản lý mật khẩu của Google, Samsung Pass, Bitwarden, Proton Pass, 1Password và các ứng dụng khác, hoặc danh sách trong ghi chú của bạn.';
+      'Trình quản lý mật khẩu của Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass và các ứng dụng khác, hoặc danh sách trong ghi chú của bạn.';
 
   @override
   String get importProBody =>
@@ -1609,7 +1609,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'Không đọc được tệp này. Hãy chọn tệp CSV, tệp văn bản hoặc tệp Samsung Pass (.spass).';
+      'Không đọc được tệp này. Hãy chọn tệp CSV, tệp văn bản, tệp Samsung Pass (.spass) hoặc KeePass (.kdbx).';
 
   @override
   String get importEmpty => 'Không tìm thấy mục nào để nhập trong tệp.';
@@ -1786,4 +1786,95 @@ class AppLocalizationsVi extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass không xuất số thẻ đầy đủ. 6 chữ số đầu: $first, 4 chữ số cuối: $last.';
   }
+
+  @override
+  String get exportTitle => 'Xuất sang ứng dụng khác';
+
+  @override
+  String get exportDesc =>
+      'Dưới dạng tệp KeePass được mã hóa (.kdbx) hoặc tệp CSV.';
+
+  @override
+  String get exportProBody =>
+      'Xuất các mục ra tệp mà trình quản lý mật khẩu khác mở được là tính năng Pro. Bản sao lưu MÜHÜR được mã hóa và xuất Excel vẫn miễn phí.';
+
+  @override
+  String get exportIntro =>
+      'Xuất các mục ra tệp để chuyển sang trình quản lý mật khẩu khác. Các mục trong thùng rác không được đưa vào.';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) — mã hóa';
+
+  @override
+  String get exportKdbxDesc =>
+      'Khuyên dùng. Mở được trong KeePass, KeePassXC, KeePassDX và Strongbox. Mọi trường và danh mục được giữ nguyên, tệp được mã hóa bằng mật khẩu bạn đặt.';
+
+  @override
+  String get exportCsv => 'CSV — không mã hóa';
+
+  @override
+  String get exportCsvDesc =>
+      'Hầu hết ứng dụng đều nhập được, như Trình quản lý mật khẩu của Google, Bitwarden, Proton Pass và 1Password. Tệp không được mã hóa; hãy xóa sau khi dùng xong.';
+
+  @override
+  String get exportFilePassword => 'Mật khẩu tệp';
+
+  @override
+  String get exportFilePasswordAgain => 'Mật khẩu tệp (nhập lại)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'Cần mật khẩu này để mở tệp. MÜHÜR không lưu nó; nếu quên, tệp sẽ không mở được.';
+
+  @override
+  String get exportCsvWarn =>
+      'Tệp này sẽ không được mã hóa. Bất kỳ ai mở tệp đều thấy tất cả mật khẩu của bạn.';
+
+  @override
+  String get exportCsvAgree =>
+      'Tôi hiểu; giữ an toàn cho tệp này là trách nhiệm của tôi.';
+
+  @override
+  String get exportWorking => 'Đang chuẩn bị tệp…';
+
+  @override
+  String get exportSaved => 'Đã lưu tệp.';
+
+  @override
+  String get exportFailed => 'Không thể tạo tệp.';
+
+  @override
+  String get exportEmpty => 'Không có mục nào để xuất.';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: chọn tệp .kdbx và nhập mật khẩu cơ sở dữ liệu. Không hỗ trợ cơ sở dữ liệu cần tệp khóa.';
+
+  @override
+  String get importKdbxTitle => 'Cơ sở dữ liệu KeePass';
+
+  @override
+  String get importKdbxBody =>
+      'Tệp này được mã hóa. Nhập mật khẩu chính của cơ sở dữ liệu KeePass. Tệp tạo với thiết lập mạnh có thể mất đến một phút để mở.';
+
+  @override
+  String get importKdbxPassword => 'Mật khẩu cơ sở dữ liệu';
+
+  @override
+  String get importKdbxWrong =>
+      'Sai mật khẩu, hoặc cơ sở dữ liệu cần tệp khóa.';
+
+  @override
+  String get importKdbxFailed => 'Không mở được tệp KeePass này.';
+
+  @override
+  String get importKdb1 =>
+      'Định dạng cũ KeePass 1 (.kdb) không được hỗ trợ. Hãy lưu tệp dưới dạng .kdbx trong KeePass rồi thử lại.';
+
+  @override
+  String get importOpening => 'Đang mở tệp… Có thể mất một lúc.';
+
+  @override
+  String get rn130 =>
+      '• Nhập (Pro): chuyển các mục một lần từ Trình quản lý mật khẩu của Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass và các ứng dụng khác, hoặc từ danh sách trong Ghi chú hay WhatsApp. Bạn xem lại các mục trước.\n• Xuất (Pro): lưu các mục vào tệp KeePass được mã hóa (.kdbx) hoặc tệp CSV mà ứng dụng khác đọc được.\n• Cả hai nằm trong Cài đặt → Sao lưu.';
 }

@@ -1610,7 +1610,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Menedżer haseł Google, Samsung Pass, Bitwarden, Proton Pass, 1Password i inne albo lista z Twoich notatek.';
+      'Menedżer haseł Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass i inne albo lista z Twoich notatek.';
 
   @override
   String get importProBody =>
@@ -1640,7 +1640,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'Nie udało się odczytać pliku. Wybierz plik CSV, tekstowy lub Samsung Pass (.spass).';
+      'Nie udało się odczytać pliku. Wybierz plik CSV, tekstowy, Samsung Pass (.spass) lub KeePass (.kdbx).';
 
   @override
   String get importEmpty => 'W pliku nie znaleziono wpisów do zaimportowania.';
@@ -1818,4 +1818,94 @@ class AppLocalizationsPl extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass nie eksportuje pełnego numeru karty. Pierwsze 6 cyfr: $first, ostatnie 4 cyfry: $last.';
   }
+
+  @override
+  String get exportTitle => 'Eksportuj do innej aplikacji';
+
+  @override
+  String get exportDesc =>
+      'Jako zaszyfrowany plik KeePass (.kdbx) lub plik CSV.';
+
+  @override
+  String get exportProBody =>
+      'Eksport wpisów do pliku, który otworzy inny menedżer haseł, to funkcja Pro. Zaszyfrowana kopia MÜHÜR i eksport do Excela pozostają bezpłatne.';
+
+  @override
+  String get exportIntro =>
+      'Wyeksportuj wpisy do pliku, aby przenieść je do innego menedżera haseł. Wpisy z kosza nie są uwzględniane.';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) – zaszyfrowany';
+
+  @override
+  String get exportKdbxDesc =>
+      'Zalecane. Otwiera się w KeePass, KeePassXC, KeePassDX i Strongbox. Zachowane są wszystkie pola i kategorie, a plik jest szyfrowany ustawionym przez Ciebie hasłem.';
+
+  @override
+  String get exportCsv => 'CSV – bez szyfrowania';
+
+  @override
+  String get exportCsvDesc =>
+      'Większość aplikacji może go zaimportować, np. Menedżer haseł Google, Bitwarden, Proton Pass i 1Password. Plik nie jest zaszyfrowany; usuń go, gdy skończysz.';
+
+  @override
+  String get exportFilePassword => 'Hasło pliku';
+
+  @override
+  String get exportFilePasswordAgain => 'Hasło pliku (ponownie)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'To hasło jest potrzebne do otwarcia pliku. MÜHÜR go nie przechowuje; jeśli je zapomnisz, pliku nie da się otworzyć.';
+
+  @override
+  String get exportCsvWarn =>
+      'Ten plik nie będzie zaszyfrowany. Każdy, kto go otworzy, zobaczy wszystkie Twoje hasła.';
+
+  @override
+  String get exportCsvAgree =>
+      'Rozumiem; odpowiadam za bezpieczeństwo tego pliku.';
+
+  @override
+  String get exportWorking => 'Przygotowywanie pliku…';
+
+  @override
+  String get exportSaved => 'Plik zapisany.';
+
+  @override
+  String get exportFailed => 'Nie udało się utworzyć pliku.';
+
+  @override
+  String get exportEmpty => 'Brak wpisów do eksportu.';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: wybierz plik .kdbx i wpisz hasło bazy danych. Bazy wymagające pliku klucza nie są obsługiwane.';
+
+  @override
+  String get importKdbxTitle => 'Baza danych KeePass';
+
+  @override
+  String get importKdbxBody =>
+      'Ten plik jest zaszyfrowany. Wpisz hasło główne bazy KeePass. Otwieranie plików z mocnymi ustawieniami może potrwać do minuty.';
+
+  @override
+  String get importKdbxPassword => 'Hasło bazy danych';
+
+  @override
+  String get importKdbxWrong => 'Błędne hasło lub baza wymaga pliku klucza.';
+
+  @override
+  String get importKdbxFailed => 'Nie udało się otworzyć tego pliku KeePass.';
+
+  @override
+  String get importKdb1 =>
+      'Stary format KeePass 1 (.kdb) nie jest obsługiwany. Zapisz plik w KeePass jako .kdbx i spróbuj ponownie.';
+
+  @override
+  String get importOpening => 'Otwieranie pliku… To może chwilę potrwać.';
+
+  @override
+  String get rn130 =>
+      '• Import (Pro): przenieś wpisy za jednym razem z Menedżera haseł Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass i innych albo z listy w Notatkach lub WhatsAppie. Najpierw przejrzysz wpisy.\n• Eksport (Pro): zapisz wpisy w zaszyfrowanym pliku KeePass (.kdbx) albo w pliku CSV, który odczytają inne aplikacje.\n• Obie opcje znajdziesz w Ustawienia → Kopia.';
 }

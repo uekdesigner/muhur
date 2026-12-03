@@ -2851,7 +2851,7 @@ abstract class AppLocalizations {
   /// No description provided for @importDesc.
   ///
   /// In en, this message translates to:
-  /// **'Google Password Manager, Samsung Pass, Bitwarden, Proton Pass, 1Password and others, or a list from your notes.'**
+  /// **'Google Password Manager, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass and others, or a list from your notes.'**
   String get importDesc;
 
   /// No description provided for @importProBody.
@@ -2899,7 +2899,7 @@ abstract class AppLocalizations {
   /// No description provided for @importBadFile.
   ///
   /// In en, this message translates to:
-  /// **'This file couldn\'t be read. Choose a CSV, text or Samsung Pass (.spass) file.'**
+  /// **'This file couldn\'t be read. Choose a CSV, text, Samsung Pass (.spass) or KeePass (.kdbx) file.'**
   String get importBadFile;
 
   /// No description provided for @importEmpty.
@@ -3195,6 +3195,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Samsung Pass doesn\'t export the full card number. First 6 digits: {first}, last 4 digits: {last}.'**
   String importSpassCardNote(String first, String last);
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to another app'**
+  String get exportTitle;
+
+  /// No description provided for @exportDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'As an encrypted KeePass (.kdbx) or a CSV file.'**
+  String get exportDesc;
+
+  /// No description provided for @exportProBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting your entries to a file another password manager can open is a Pro feature. The encrypted MÜHÜR backup and Excel export stay free.'**
+  String get exportProBody;
+
+  /// No description provided for @exportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your entries to a file to move them to another password manager. Entries in the trash aren\'t included.'**
+  String get exportIntro;
+
+  /// No description provided for @exportKdbx.
+  ///
+  /// In en, this message translates to:
+  /// **'KeePass (.kdbx) — encrypted'**
+  String get exportKdbx;
+
+  /// No description provided for @exportKdbxDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended. Opens in KeePass, KeePassXC, KeePassDX and Strongbox. All fields and categories are kept, and the file is encrypted with a password you set.'**
+  String get exportKdbxDesc;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV — not encrypted'**
+  String get exportCsv;
+
+  /// No description provided for @exportCsvDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Most apps can import it, such as Google Password Manager, Bitwarden, Proton Pass and 1Password. The file isn\'t encrypted; delete it when you\'re done.'**
+  String get exportCsvDesc;
+
+  /// No description provided for @exportFilePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'File password'**
+  String get exportFilePassword;
+
+  /// No description provided for @exportFilePasswordAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'File password (again)'**
+  String get exportFilePasswordAgain;
+
+  /// No description provided for @exportFilePasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is needed to open the file. MÜHÜR doesn\'t keep it; if you forget it, the file can\'t be opened.'**
+  String get exportFilePasswordHint;
+
+  /// No description provided for @exportCsvWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'This file won\'t be encrypted. Anyone who opens it can see all of your passwords.'**
+  String get exportCsvWarn;
+
+  /// No description provided for @exportCsvAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand; keeping this file safe is my responsibility.'**
+  String get exportCsvAgree;
+
+  /// No description provided for @exportWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the file…'**
+  String get exportWorking;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'File saved.'**
+  String get exportSaved;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file couldn\'t be created.'**
+  String get exportFailed;
+
+  /// No description provided for @exportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no entries to export.'**
+  String get exportEmpty;
+
+  /// No description provided for @importHowKeepass.
+  ///
+  /// In en, this message translates to:
+  /// **'KeePass / KeePassXC: choose your .kdbx file and enter the database password. Databases that need a key file aren\'t supported.'**
+  String get importHowKeepass;
+
+  /// No description provided for @importKdbxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'KeePass database'**
+  String get importKdbxTitle;
+
+  /// No description provided for @importKdbxBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is encrypted. Enter the master password of the KeePass database. Files created with strong settings can take up to a minute to open.'**
+  String get importKdbxBody;
+
+  /// No description provided for @importKdbxPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Database password'**
+  String get importKdbxPassword;
+
+  /// No description provided for @importKdbxWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password, or the database needs a key file.'**
+  String get importKdbxWrong;
+
+  /// No description provided for @importKdbxFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This KeePass file couldn\'t be opened.'**
+  String get importKdbxFailed;
+
+  /// No description provided for @importKdb1.
+  ///
+  /// In en, this message translates to:
+  /// **'The old KeePass 1 (.kdb) format isn\'t supported. Save it as .kdbx in KeePass and try again.'**
+  String get importKdb1;
+
+  /// No description provided for @importOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the file… This may take a while.'**
+  String get importOpening;
+
+  /// No description provided for @rn130.
+  ///
+  /// In en, this message translates to:
+  /// **'• Import (Pro): move your entries in one go from Google Password Manager, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass and others, or from a list in Notes or WhatsApp. You review the entries first.\n• Export (Pro): save your entries to an encrypted KeePass (.kdbx) file or a CSV file other apps can read.\n• You\'ll find both under Settings → Backup.'**
+  String get rn130;
 }
 
 class _AppLocalizationsDelegate

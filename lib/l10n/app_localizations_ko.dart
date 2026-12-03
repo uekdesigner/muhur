@@ -1535,7 +1535,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Google 비밀번호 관리자, Samsung Pass, Bitwarden, Proton Pass, 1Password 등에서, 또는 메모에 적어 둔 목록에서.';
+      'Google 비밀번호 관리자, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass 등에서, 또는 메모에 적어 둔 목록에서.';
 
   @override
   String get importProBody =>
@@ -1565,7 +1565,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      '이 파일을 읽을 수 없습니다. CSV, 텍스트 또는 Samsung Pass(.spass) 파일을 선택하세요.';
+      '이 파일을 읽을 수 없습니다. CSV, 텍스트, Samsung Pass(.spass) 또는 KeePass(.kdbx) 파일을 선택하세요.';
 
   @override
   String get importEmpty => '파일에서 가져올 항목을 찾지 못했습니다.';
@@ -1739,4 +1739,92 @@ class AppLocalizationsKo extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass는 카드 번호 전체를 내보내지 않습니다. 앞 6자리: $first, 뒤 4자리: $last.';
   }
+
+  @override
+  String get exportTitle => '다른 앱으로 내보내기';
+
+  @override
+  String get exportDesc => '암호화된 KeePass(.kdbx) 또는 CSV 파일로.';
+
+  @override
+  String get exportProBody =>
+      '다른 비밀번호 관리자가 열 수 있는 파일로 항목을 내보내는 것은 Pro 기능입니다. 암호화된 MÜHÜR 백업과 Excel 내보내기는 계속 무료입니다.';
+
+  @override
+  String get exportIntro =>
+      '다른 비밀번호 관리자로 옮기려면 항목을 파일로 내보내세요. 휴지통의 항목은 포함되지 않습니다.';
+
+  @override
+  String get exportKdbx => 'KeePass(.kdbx) — 암호화';
+
+  @override
+  String get exportKdbxDesc =>
+      '추천. KeePass, KeePassXC, KeePassDX, Strongbox에서 열립니다. 모든 필드와 카테고리가 유지되며 파일은 직접 정한 비밀번호로 암호화됩니다.';
+
+  @override
+  String get exportCsv => 'CSV — 암호화 안 됨';
+
+  @override
+  String get exportCsvDesc =>
+      'Google 비밀번호 관리자, Bitwarden, Proton Pass, 1Password 등 대부분의 앱에서 가져올 수 있습니다. 파일이 암호화되지 않으니 다 쓰면 삭제하세요.';
+
+  @override
+  String get exportFilePassword => '파일 비밀번호';
+
+  @override
+  String get exportFilePasswordAgain => '파일 비밀번호(다시 입력)';
+
+  @override
+  String get exportFilePasswordHint =>
+      '파일을 열려면 이 비밀번호가 필요합니다. MÜHÜR는 이를 보관하지 않으며, 잊어버리면 파일을 열 수 없습니다.';
+
+  @override
+  String get exportCsvWarn =>
+      '이 파일은 암호화되지 않습니다. 파일을 여는 사람은 누구나 모든 비밀번호를 볼 수 있습니다.';
+
+  @override
+  String get exportCsvAgree => '이해했습니다. 이 파일의 보안은 제 책임입니다.';
+
+  @override
+  String get exportWorking => '파일을 준비하는 중…';
+
+  @override
+  String get exportSaved => '파일을 저장했습니다.';
+
+  @override
+  String get exportFailed => '파일을 만들 수 없습니다.';
+
+  @override
+  String get exportEmpty => '내보낼 항목이 없습니다.';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: .kdbx 파일을 선택하고 데이터베이스 비밀번호를 입력하세요. 키 파일이 필요한 데이터베이스는 지원하지 않습니다.';
+
+  @override
+  String get importKdbxTitle => 'KeePass 데이터베이스';
+
+  @override
+  String get importKdbxBody =>
+      '이 파일은 암호화되어 있습니다. KeePass 데이터베이스의 마스터 비밀번호를 입력하세요. 강력한 설정으로 만든 파일은 여는 데 최대 1분 정도 걸릴 수 있습니다.';
+
+  @override
+  String get importKdbxPassword => '데이터베이스 비밀번호';
+
+  @override
+  String get importKdbxWrong => '비밀번호가 틀렸거나 데이터베이스에 키 파일이 필요합니다.';
+
+  @override
+  String get importKdbxFailed => '이 KeePass 파일을 열 수 없습니다.';
+
+  @override
+  String get importKdb1 =>
+      '이전 KeePass 1(.kdb) 형식은 지원하지 않습니다. KeePass에서 .kdbx로 저장한 뒤 다시 시도하세요.';
+
+  @override
+  String get importOpening => '파일을 여는 중… 시간이 조금 걸릴 수 있습니다.';
+
+  @override
+  String get rn130 =>
+      '• 가져오기(Pro): Google 비밀번호 관리자, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass 등에서, 또는 메모나 WhatsApp의 목록에서 항목을 한 번에 옮기세요. 항목을 먼저 확인할 수 있습니다.\n• 내보내기(Pro): 항목을 암호화된 KeePass(.kdbx) 파일이나 다른 앱이 읽을 수 있는 CSV 파일로 저장하세요.\n• 둘 다 설정 → 백업에 있습니다.';
 }

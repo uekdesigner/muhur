@@ -1604,7 +1604,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Gestionnaire de mots de passe de Google, Samsung Pass, Bitwarden, Proton Pass, 1Password et d\'autres, ou une liste de vos notes.';
+      'Gestionnaire de mots de passe de Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass et d\'autres, ou une liste de vos notes.';
 
   @override
   String get importProBody =>
@@ -1634,7 +1634,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'Impossible de lire ce fichier. Choisissez un fichier CSV, texte ou Samsung Pass (.spass).';
+      'Impossible de lire ce fichier. Choisissez un fichier CSV, texte, Samsung Pass (.spass) ou KeePass (.kdbx).';
 
   @override
   String get importEmpty =>
@@ -1814,4 +1814,96 @@ class AppLocalizationsFr extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass n\'exporte pas le numéro de carte complet. 6 premiers chiffres : $first, 4 derniers chiffres : $last.';
   }
+
+  @override
+  String get exportTitle => 'Exporter vers une autre appli';
+
+  @override
+  String get exportDesc =>
+      'Sous forme de fichier KeePass chiffré (.kdbx) ou de fichier CSV.';
+
+  @override
+  String get exportProBody =>
+      'Exporter vos entrées vers un fichier qu\'un autre gestionnaire de mots de passe peut ouvrir est une fonctionnalité Pro. La sauvegarde chiffrée MÜHÜR et l\'export Excel restent gratuits.';
+
+  @override
+  String get exportIntro =>
+      'Exportez vos entrées dans un fichier pour les transférer vers un autre gestionnaire de mots de passe. Les entrées de la corbeille ne sont pas incluses.';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) – chiffré';
+
+  @override
+  String get exportKdbxDesc =>
+      'Recommandé. S\'ouvre dans KeePass, KeePassXC, KeePassDX et Strongbox. Tous les champs et catégories sont conservés, et le fichier est chiffré avec le mot de passe que vous choisissez.';
+
+  @override
+  String get exportCsv => 'CSV – non chiffré';
+
+  @override
+  String get exportCsvDesc =>
+      'La plupart des applis peuvent l\'importer, comme le Gestionnaire de mots de passe de Google, Bitwarden, Proton Pass et 1Password. Le fichier n\'est pas chiffré ; supprimez-le une fois terminé.';
+
+  @override
+  String get exportFilePassword => 'Mot de passe du fichier';
+
+  @override
+  String get exportFilePasswordAgain => 'Mot de passe du fichier (encore)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'Ce mot de passe est nécessaire pour ouvrir le fichier. MÜHÜR ne le conserve pas ; si vous l\'oubliez, le fichier ne pourra pas être ouvert.';
+
+  @override
+  String get exportCsvWarn =>
+      'Ce fichier ne sera pas chiffré. Toute personne qui l\'ouvre pourra voir tous vos mots de passe.';
+
+  @override
+  String get exportCsvAgree =>
+      'J\'ai compris ; la sécurité de ce fichier relève de ma responsabilité.';
+
+  @override
+  String get exportWorking => 'Préparation du fichier…';
+
+  @override
+  String get exportSaved => 'Fichier enregistré.';
+
+  @override
+  String get exportFailed => 'Impossible de créer le fichier.';
+
+  @override
+  String get exportEmpty => 'Aucune entrée à exporter.';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC : choisissez votre fichier .kdbx et saisissez le mot de passe de la base. Les bases qui exigent un fichier clé ne sont pas prises en charge.';
+
+  @override
+  String get importKdbxTitle => 'Base KeePass';
+
+  @override
+  String get importKdbxBody =>
+      'Ce fichier est chiffré. Saisissez le mot de passe principal de la base KeePass. Les fichiers créés avec des réglages renforcés peuvent mettre jusqu\'à une minute à s\'ouvrir.';
+
+  @override
+  String get importKdbxPassword => 'Mot de passe de la base';
+
+  @override
+  String get importKdbxWrong =>
+      'Mot de passe incorrect, ou la base exige un fichier clé.';
+
+  @override
+  String get importKdbxFailed => 'Impossible d\'ouvrir ce fichier KeePass.';
+
+  @override
+  String get importKdb1 =>
+      'L\'ancien format KeePass 1 (.kdb) n\'est pas pris en charge. Enregistrez le fichier au format .kdbx dans KeePass, puis réessayez.';
+
+  @override
+  String get importOpening =>
+      'Ouverture du fichier… Cela peut prendre un moment.';
+
+  @override
+  String get rn130 =>
+      '• Importation (Pro) : transférez vos entrées en une fois depuis le Gestionnaire de mots de passe de Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass et d\'autres, ou depuis une liste dans Notes ou WhatsApp. Vous vérifiez d\'abord les entrées.\n• Exportation (Pro) : enregistrez vos entrées dans un fichier KeePass chiffré (.kdbx) ou un fichier CSV lisible par d\'autres applis.\n• Les deux se trouvent dans Réglages → Sauvegarde.';
 }

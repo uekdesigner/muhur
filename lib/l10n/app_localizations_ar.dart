@@ -1606,7 +1606,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'مدير كلمات مرور Google وSamsung Pass وBitwarden وProton Pass و1Password وغيرها، أو قائمة من ملاحظاتك.';
+      'مدير كلمات مرور Google وSamsung Pass وBitwarden وProton Pass و1Password وKeePass وغيرها، أو قائمة من ملاحظاتك.';
 
   @override
   String get importProBody =>
@@ -1636,7 +1636,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'تعذّرت قراءة هذا الملف. اختر ملف CSV أو ملفًا نصيًا أو ملف Samsung Pass (.spass).';
+      'تعذّرت قراءة هذا الملف. اختر ملف CSV أو ملفًا نصيًا أو ملف Samsung Pass (‎.spass) أو KeePass (‎.kdbx).';
 
   @override
   String get importEmpty => 'لم يُعثر في الملف على عناصر للاستيراد.';
@@ -1813,4 +1813,93 @@ class AppLocalizationsAr extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'لا يصدّر Samsung Pass رقم البطاقة كاملًا. أول 6 أرقام: $first، آخر 4 أرقام: $last.';
   }
+
+  @override
+  String get exportTitle => 'تصدير إلى تطبيق آخر';
+
+  @override
+  String get exportDesc => 'كملف KeePass مشفّر (.kdbx) أو كملف CSV.';
+
+  @override
+  String get exportProBody =>
+      'تصدير عناصرك إلى ملف يستطيع مدير كلمات مرور آخر فتحه ميزة من Pro. تبقى نسخة MÜHÜR الاحتياطية المشفّرة والتصدير إلى Excel مجانيين.';
+
+  @override
+  String get exportIntro =>
+      'صدّر عناصرك إلى ملف لنقلها إلى مدير كلمات مرور آخر. لا تُضمَّن العناصر الموجودة في سلة المحذوفات.';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) — مشفّر';
+
+  @override
+  String get exportKdbxDesc =>
+      'موصى به. يُفتح في KeePass وKeePassXC وKeePassDX وStrongbox. تُحفظ كل الحقول والفئات، ويُشفَّر الملف بكلمة مرور تختارها.';
+
+  @override
+  String get exportCsv => 'CSV — غير مشفّر';
+
+  @override
+  String get exportCsvDesc =>
+      'يمكن لمعظم التطبيقات استيراده، مثل مدير كلمات مرور Google وBitwarden وProton Pass و1Password. الملف غير مشفّر؛ احذفه عند الانتهاء.';
+
+  @override
+  String get exportFilePassword => 'كلمة مرور الملف';
+
+  @override
+  String get exportFilePasswordAgain => 'كلمة مرور الملف (مرة أخرى)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'تلزم كلمة المرور هذه لفتح الملف. لا يحتفظ بها MÜHÜR؛ إذا نسيتها فلن يمكن فتح الملف.';
+
+  @override
+  String get exportCsvWarn =>
+      'لن يكون هذا الملف مشفّرًا. يستطيع كل من يفتحه رؤية جميع كلمات مرورك.';
+
+  @override
+  String get exportCsvAgree => 'فهمت؛ الحفاظ على أمان هذا الملف مسؤوليتي.';
+
+  @override
+  String get exportWorking => 'جارٍ تجهيز الملف…';
+
+  @override
+  String get exportSaved => 'تم حفظ الملف.';
+
+  @override
+  String get exportFailed => 'تعذّر إنشاء الملف.';
+
+  @override
+  String get exportEmpty => 'لا توجد عناصر للتصدير.';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: اختر ملف ‎.kdbx وأدخل كلمة مرور قاعدة البيانات. قواعد البيانات التي تتطلب ملف مفتاح غير مدعومة.';
+
+  @override
+  String get importKdbxTitle => 'قاعدة بيانات KeePass';
+
+  @override
+  String get importKdbxBody =>
+      'هذا الملف مشفّر. أدخل كلمة المرور الرئيسية لقاعدة بيانات KeePass. قد يستغرق فتح الملفات المنشأة بإعدادات قوية حتى دقيقة.';
+
+  @override
+  String get importKdbxPassword => 'كلمة مرور قاعدة البيانات';
+
+  @override
+  String get importKdbxWrong =>
+      'كلمة المرور خاطئة، أو أن قاعدة البيانات تتطلب ملف مفتاح.';
+
+  @override
+  String get importKdbxFailed => 'تعذّر فتح ملف KeePass هذا.';
+
+  @override
+  String get importKdb1 =>
+      'صيغة KeePass 1 القديمة (‎.kdb) غير مدعومة. احفظ الملف بصيغة ‎.kdbx في KeePass ثم أعد المحاولة.';
+
+  @override
+  String get importOpening => 'جارٍ فتح الملف… قد يستغرق ذلك بعض الوقت.';
+
+  @override
+  String get rn130 =>
+      '• الاستيراد (Pro): انقل عناصرك دفعة واحدة من مدير كلمات مرور Google وSamsung Pass وBitwarden وProton Pass و1Password وKeePass وغيرها، أو من قائمة في الملاحظات أو واتساب. تراجع العناصر أولًا.\n• التصدير (Pro): احفظ عناصرك في ملف KeePass مشفّر (‎.kdbx) أو في ملف CSV تقرؤه التطبيقات الأخرى.\n• تجد الميزتين في الإعدادات ← نسخ احتياطي.';
 }

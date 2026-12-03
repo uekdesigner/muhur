@@ -1569,7 +1569,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'เครื่องมือจัดการรหัสผ่านของ Google, Samsung Pass, Bitwarden, Proton Pass, 1Password และอื่นๆ หรือรายการจากบันทึกของคุณ';
+      'เครื่องมือจัดการรหัสผ่านของ Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass และอื่นๆ หรือรายการจากบันทึกของคุณ';
 
   @override
   String get importProBody =>
@@ -1599,7 +1599,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'อ่านไฟล์นี้ไม่ได้ เลือกไฟล์ CSV ไฟล์ข้อความ หรือไฟล์ Samsung Pass (.spass)';
+      'อ่านไฟล์นี้ไม่ได้ เลือกไฟล์ CSV ไฟล์ข้อความ ไฟล์ Samsung Pass (.spass) หรือ KeePass (.kdbx)';
 
   @override
   String get importEmpty => 'ไม่พบรายการที่นำเข้าได้ในไฟล์';
@@ -1776,4 +1776,94 @@ class AppLocalizationsTh extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass ไม่ส่งออกหมายเลขบัตรแบบเต็ม 6 หลักแรก: $first 4 หลักสุดท้าย: $last';
   }
+
+  @override
+  String get exportTitle => 'ส่งออกไปยังแอปอื่น';
+
+  @override
+  String get exportDesc => 'เป็นไฟล์ KeePass ที่เข้ารหัส (.kdbx) หรือไฟล์ CSV';
+
+  @override
+  String get exportProBody =>
+      'การส่งออกรายการเป็นไฟล์ที่ตัวจัดการรหัสผ่านอื่นเปิดได้เป็นฟีเจอร์ Pro ส่วนการสำรองข้อมูล MÜHÜR แบบเข้ารหัสและการส่งออกเป็น Excel ยังคงฟรี';
+
+  @override
+  String get exportIntro =>
+      'ส่งออกรายการเป็นไฟล์เพื่อย้ายไปยังตัวจัดการรหัสผ่านอื่น รายการในถังขยะจะไม่รวมอยู่ด้วย';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) — เข้ารหัส';
+
+  @override
+  String get exportKdbxDesc =>
+      'แนะนำ เปิดได้ใน KeePass, KeePassXC, KeePassDX และ Strongbox ทุกช่องข้อมูลและหมวดหมู่จะถูกเก็บไว้ และไฟล์จะเข้ารหัสด้วยรหัสผ่านที่คุณตั้ง';
+
+  @override
+  String get exportCsv => 'CSV — ไม่เข้ารหัส';
+
+  @override
+  String get exportCsvDesc =>
+      'แอปส่วนใหญ่นำเข้าได้ เช่น เครื่องมือจัดการรหัสผ่านของ Google, Bitwarden, Proton Pass และ 1Password ไฟล์ไม่ได้เข้ารหัส ลบทิ้งเมื่อใช้เสร็จ';
+
+  @override
+  String get exportFilePassword => 'รหัสผ่านไฟล์';
+
+  @override
+  String get exportFilePasswordAgain => 'รหัสผ่านไฟล์ (อีกครั้ง)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'ต้องใช้รหัสผ่านนี้เพื่อเปิดไฟล์ MÜHÜR ไม่เก็บรหัสนี้ไว้ หากลืมจะเปิดไฟล์ไม่ได้';
+
+  @override
+  String get exportCsvWarn =>
+      'ไฟล์นี้จะไม่ถูกเข้ารหัส ทุกคนที่เปิดไฟล์จะเห็นรหัสผ่านทั้งหมดของคุณ';
+
+  @override
+  String get exportCsvAgree =>
+      'ฉันเข้าใจแล้ว ความปลอดภัยของไฟล์นี้เป็นความรับผิดชอบของฉัน';
+
+  @override
+  String get exportWorking => 'กำลังเตรียมไฟล์…';
+
+  @override
+  String get exportSaved => 'บันทึกไฟล์แล้ว';
+
+  @override
+  String get exportFailed => 'สร้างไฟล์ไม่ได้';
+
+  @override
+  String get exportEmpty => 'ไม่มีรายการให้ส่งออก';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: เลือกไฟล์ .kdbx แล้วใส่รหัสผ่านฐานข้อมูล ไม่รองรับฐานข้อมูลที่ต้องใช้ไฟล์กุญแจ';
+
+  @override
+  String get importKdbxTitle => 'ฐานข้อมูล KeePass';
+
+  @override
+  String get importKdbxBody =>
+      'ไฟล์นี้ถูกเข้ารหัส ใส่รหัสผ่านหลักของฐานข้อมูล KeePass ไฟล์ที่สร้างด้วยการตั้งค่าที่เข้มงวดอาจใช้เวลาเปิดถึงหนึ่งนาที';
+
+  @override
+  String get importKdbxPassword => 'รหัสผ่านฐานข้อมูล';
+
+  @override
+  String get importKdbxWrong =>
+      'รหัสผ่านไม่ถูกต้อง หรือฐานข้อมูลต้องใช้ไฟล์กุญแจ';
+
+  @override
+  String get importKdbxFailed => 'เปิดไฟล์ KeePass นี้ไม่ได้';
+
+  @override
+  String get importKdb1 =>
+      'ไม่รองรับรูปแบบ KeePass 1 (.kdb) แบบเก่า บันทึกไฟล์เป็น .kdbx ใน KeePass แล้วลองอีกครั้ง';
+
+  @override
+  String get importOpening => 'กำลังเปิดไฟล์… อาจใช้เวลาสักครู่';
+
+  @override
+  String get rn130 =>
+      '• นำเข้า (Pro): ย้ายรายการทั้งหมดในครั้งเดียวจากเครื่องมือจัดการรหัสผ่านของ Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass และอื่นๆ หรือจากรายการในโน้ตหรือ WhatsApp คุณจะได้ตรวจรายการก่อน\n• ส่งออก (Pro): บันทึกรายการเป็นไฟล์ KeePass ที่เข้ารหัส (.kdbx) หรือไฟล์ CSV ที่แอปอื่นอ่านได้\n• ทั้งสองอยู่ใน การตั้งค่า → สำรอง';
 }

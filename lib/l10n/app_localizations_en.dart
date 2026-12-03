@@ -1595,7 +1595,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Google Password Manager, Samsung Pass, Bitwarden, Proton Pass, 1Password and others, or a list from your notes.';
+      'Google Password Manager, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass and others, or a list from your notes.';
 
   @override
   String get importProBody =>
@@ -1625,7 +1625,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'This file couldn\'t be read. Choose a CSV, text or Samsung Pass (.spass) file.';
+      'This file couldn\'t be read. Choose a CSV, text, Samsung Pass (.spass) or KeePass (.kdbx) file.';
 
   @override
   String get importEmpty => 'No entries to import were found in the file.';
@@ -1803,4 +1803,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass doesn\'t export the full card number. First 6 digits: $first, last 4 digits: $last.';
   }
+
+  @override
+  String get exportTitle => 'Export to another app';
+
+  @override
+  String get exportDesc => 'As an encrypted KeePass (.kdbx) or a CSV file.';
+
+  @override
+  String get exportProBody =>
+      'Exporting your entries to a file another password manager can open is a Pro feature. The encrypted MÜHÜR backup and Excel export stay free.';
+
+  @override
+  String get exportIntro =>
+      'Export your entries to a file to move them to another password manager. Entries in the trash aren\'t included.';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) — encrypted';
+
+  @override
+  String get exportKdbxDesc =>
+      'Recommended. Opens in KeePass, KeePassXC, KeePassDX and Strongbox. All fields and categories are kept, and the file is encrypted with a password you set.';
+
+  @override
+  String get exportCsv => 'CSV — not encrypted';
+
+  @override
+  String get exportCsvDesc =>
+      'Most apps can import it, such as Google Password Manager, Bitwarden, Proton Pass and 1Password. The file isn\'t encrypted; delete it when you\'re done.';
+
+  @override
+  String get exportFilePassword => 'File password';
+
+  @override
+  String get exportFilePasswordAgain => 'File password (again)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'This password is needed to open the file. MÜHÜR doesn\'t keep it; if you forget it, the file can\'t be opened.';
+
+  @override
+  String get exportCsvWarn =>
+      'This file won\'t be encrypted. Anyone who opens it can see all of your passwords.';
+
+  @override
+  String get exportCsvAgree =>
+      'I understand; keeping this file safe is my responsibility.';
+
+  @override
+  String get exportWorking => 'Preparing the file…';
+
+  @override
+  String get exportSaved => 'File saved.';
+
+  @override
+  String get exportFailed => 'The file couldn\'t be created.';
+
+  @override
+  String get exportEmpty => 'There are no entries to export.';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: choose your .kdbx file and enter the database password. Databases that need a key file aren\'t supported.';
+
+  @override
+  String get importKdbxTitle => 'KeePass database';
+
+  @override
+  String get importKdbxBody =>
+      'This file is encrypted. Enter the master password of the KeePass database. Files created with strong settings can take up to a minute to open.';
+
+  @override
+  String get importKdbxPassword => 'Database password';
+
+  @override
+  String get importKdbxWrong =>
+      'Wrong password, or the database needs a key file.';
+
+  @override
+  String get importKdbxFailed => 'This KeePass file couldn\'t be opened.';
+
+  @override
+  String get importKdb1 =>
+      'The old KeePass 1 (.kdb) format isn\'t supported. Save it as .kdbx in KeePass and try again.';
+
+  @override
+  String get importOpening => 'Opening the file… This may take a while.';
+
+  @override
+  String get rn130 =>
+      '• Import (Pro): move your entries in one go from Google Password Manager, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass and others, or from a list in Notes or WhatsApp. You review the entries first.\n• Export (Pro): save your entries to an encrypted KeePass (.kdbx) file or a CSV file other apps can read.\n• You\'ll find both under Settings → Backup.';
 }

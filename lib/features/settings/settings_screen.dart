@@ -33,6 +33,7 @@ import '../vault/pro_dialog.dart';
 import '../pro/pro_screen.dart';
 import '../autofill/autofill_settings.dart';
 import '../recovery/trusted_screen.dart';
+import '../transfer/export_screen.dart';
 import '../transfer/import_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -916,6 +917,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  /// Başka bir şifre yöneticisine KeePass ya da CSV ile dışa aktarma (Pro).
+  Future<void> _openExport() async {
+    final t = AppLocalizations.of(context)!;
+    if (!Entitlements.instance.isPro) {
+      await showProDialog(context, t.proFeatureTitle, t.exportProBody);
+      return;
+    }
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ExportScreen(auth: widget.auth, repo: widget.repo),
+      ),
+    );
+  }
+
   /// Şifresiz Excel dosyası: uyarı + sorumluluk onayı + ana parola istenir.
   Future<void> _exportExcel() async {
     final t = AppLocalizations.of(context)!;
@@ -1012,6 +1028,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: _desc(t.importDesc),
           ),
         ),
+        InkWell(
+          onTap: _backupBusy ? null : _openExport,
+          child: _row(
+            icon: Icons.outbox_outlined,
+            title: t.exportTitle,
+            pro: true,
+            child: _desc(t.exportDesc),
+          ),
+        ),
         _row(
           icon: Icons.notifications_active_outlined,
           title: t.backupReminderTitle,
@@ -1057,6 +1082,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _aboutHeader(
         t,
         () => open(t.aboutReleaseNotes, [
+          AboutBlock(title: t.aboutVersionLine('1.3.0'), brief: t.rn130),
           AboutBlock(title: t.aboutVersionLine('1.2.0'), brief: t.rn120),
           AboutBlock(title: t.aboutVersionLine('1.1.0'), brief: t.rn110),
           AboutBlock(title: t.aboutVersionLine('1.0.3'), brief: t.rn103),

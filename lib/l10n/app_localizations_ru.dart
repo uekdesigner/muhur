@@ -1614,7 +1614,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Менеджер паролей Google, Samsung Pass, Bitwarden, Proton Pass, 1Password и другие — или список из ваших заметок.';
+      'Менеджер паролей Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass и другие — или список из ваших заметок.';
 
   @override
   String get importProBody =>
@@ -1644,7 +1644,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'Не удалось прочитать файл. Выберите файл CSV, текстовый файл или файл Samsung Pass (.spass).';
+      'Не удалось прочитать файл. Выберите файл CSV, текстовый файл, файл Samsung Pass (.spass) или KeePass (.kdbx).';
 
   @override
   String get importEmpty => 'В файле не найдено записей для импорта.';
@@ -1822,4 +1822,93 @@ class AppLocalizationsRu extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass не экспортирует полный номер карты. Первые 6 цифр: $first, последние 4 цифры: $last.';
   }
+
+  @override
+  String get exportTitle => 'Экспорт в другое приложение';
+
+  @override
+  String get exportDesc =>
+      'В зашифрованный файл KeePass (.kdbx) или в файл CSV.';
+
+  @override
+  String get exportProBody =>
+      'Экспорт записей в файл, который сможет открыть другой менеджер паролей, — функция Pro. Зашифрованная копия MÜHÜR и экспорт в Excel остаются бесплатными.';
+
+  @override
+  String get exportIntro =>
+      'Экспортируйте записи в файл, чтобы перенести их в другой менеджер паролей. Записи из корзины не включаются.';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) — зашифрован';
+
+  @override
+  String get exportKdbxDesc =>
+      'Рекомендуется. Открывается в KeePass, KeePassXC, KeePassDX и Strongbox. Сохраняются все поля и категории, а файл шифруется паролем, который вы зададите.';
+
+  @override
+  String get exportCsv => 'CSV — без шифрования';
+
+  @override
+  String get exportCsvDesc =>
+      'Его могут импортировать большинство приложений: менеджер паролей Google, Bitwarden, Proton Pass, 1Password и др. Файл не зашифрован; удалите его, когда закончите.';
+
+  @override
+  String get exportFilePassword => 'Пароль файла';
+
+  @override
+  String get exportFilePasswordAgain => 'Пароль файла (ещё раз)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'Этот пароль нужен, чтобы открыть файл. MÜHÜR его не хранит; если вы его забудете, файл не откроется.';
+
+  @override
+  String get exportCsvWarn =>
+      'Этот файл не будет зашифрован. Любой, кто его откроет, увидит все ваши пароли.';
+
+  @override
+  String get exportCsvAgree => 'Понимаю; за сохранность этого файла отвечаю я.';
+
+  @override
+  String get exportWorking => 'Подготовка файла…';
+
+  @override
+  String get exportSaved => 'Файл сохранён.';
+
+  @override
+  String get exportFailed => 'Не удалось создать файл.';
+
+  @override
+  String get exportEmpty => 'Нет записей для экспорта.';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: выберите файл .kdbx и введите пароль базы. Базы, которым нужен файл-ключ, не поддерживаются.';
+
+  @override
+  String get importKdbxTitle => 'База KeePass';
+
+  @override
+  String get importKdbxBody =>
+      'Файл зашифрован. Введите мастер-пароль базы KeePass. Файлы с надёжными настройками могут открываться до минуты.';
+
+  @override
+  String get importKdbxPassword => 'Пароль базы';
+
+  @override
+  String get importKdbxWrong => 'Неверный пароль, или базе нужен файл-ключ.';
+
+  @override
+  String get importKdbxFailed => 'Не удалось открыть этот файл KeePass.';
+
+  @override
+  String get importKdb1 =>
+      'Старый формат KeePass 1 (.kdb) не поддерживается. Сохраните файл в KeePass как .kdbx и попробуйте снова.';
+
+  @override
+  String get importOpening => 'Открытие файла… Это может занять время.';
+
+  @override
+  String get rn130 =>
+      '• Импорт (Pro): перенесите записи за один раз из менеджера паролей Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass и других или из списка в Заметках или WhatsApp. Сначала вы проверите записи.\n• Экспорт (Pro): сохраните записи в зашифрованный файл KeePass (.kdbx) или в CSV, который читают другие приложения.\n• Обе функции находятся в разделе Настройки → Резерв.';
 }

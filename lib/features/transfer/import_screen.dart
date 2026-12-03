@@ -14,6 +14,7 @@ import '../vault/vault_repository.dart';
 import 'csv_reader.dart';
 import 'import_parser.dart';
 import 'import_service.dart';
+import 'keepass.dart';
 import 'spass_reader.dart';
 import 'text_parser.dart';
 
@@ -44,6 +45,7 @@ class _ImportScreenState extends State<ImportScreen> {
   late final ImportService _service = ImportService(widget.repo);
   _Step _step = _Step.intro;
   bool _busy = false;
+  bool _opening = false;
   int _done = 0;
   int _total = 0;
 
@@ -90,6 +92,16 @@ class _ImportScreenState extends State<ImportScreen> {
     setState(() => _busy = true);
     try {
       final bytes = await file.readAsBytes();
+      if (Keepass.isKdb1(bytes)) {
+        if (mounted) _snack(t.importKdb1);
+        return;
+      }
+      final kdbx = Keepass.isKdbx(bytes);
+      if (kdbx || Keepass.isXml(bytes)) {
+        if (mounted) setState(() => _busy = false);
+        await _openKeepass(bytes, xml: !kdbx);
+        return;
+      }
       if (SpassReader.looksLike(bytes)) {
         if (mounted) setState(() => _busy = false);
         await _openSpass(bytes);
@@ -167,7 +179,11 @@ class _ImportScreenState extends State<ImportScreen> {
   Future<void> _openSpass(Uint8List bytes) async {
     final t = AppLocalizations.of(context)!;
     while (mounted) {
-      final pw = await _askSpassPassword(t);
+      final pw = await _askPassword(
+        title: t.importSpassTitle,
+        body: t.importSpassBody,
+        label: t.importSpassPassword,
+      );
       if (pw == null || !mounted) return;
       setState(() => _busy = true);
       try {
@@ -194,7 +210,54 @@ class _ImportScreenState extends State<ImportScreen> {
     }
   }
 
-  Future<String?> _askSpassPassword(AppLocalizations t) {
+  /// KeePass: KDBX için parola sorulur (XML şifresizdir). Açma uzun sürebilir.
+  Future<void> _openKeepass(Uint8List bytes, {required bool xml}) async {
+    final t = AppLocalizations.of(context)!;
+    while (mounted) {
+      var pw = '';
+      if (!xml) {
+        final v = await _askPassword(
+          title: t.importKdbxTitle,
+          body: t.importKdbxBody,
+          label: t.importKdbxPassword,
+        );
+        if (v == null || !mounted) return;
+        pw = v;
+      }
+      setState(() {
+        _busy = true;
+        _opening = true;
+      });
+      final r = await Keepass.read(bytes, pw, untitled: t.importUntitled);
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _opening = false;
+      });
+      switch (r.error) {
+        case KeepassError.none:
+          await _showReview(
+            r.items,
+            source: 'KeePass',
+            origin: xml ? _Origin.file : _Origin.encryptedFile,
+          );
+          return;
+        case KeepassError.wrongPassword:
+          _snack(t.importKdbxWrong);
+          if (xml) return;
+        case KeepassError.unreadable:
+          _snack(t.importKdbxFailed);
+          return;
+      }
+    }
+  }
+
+  Future<String?> _askPassword({
+    required String title,
+    required String body,
+    required String label,
+  }) {
+    final t = AppLocalizations.of(context)!;
     final c = TextEditingController();
     var show = false;
     return showDialog<String>(
@@ -202,12 +265,12 @@ class _ImportScreenState extends State<ImportScreen> {
       animationStyle: Motion.style,
       builder: (d) => StatefulBuilder(
         builder: (d, set) => ScrollDialog(
-          title: Text(t.importSpassTitle),
+          title: Text(title),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(t.importSpassBody),
+              Text(body),
               const SizedBox(height: 12),
               TextField(
                 controller: c,
@@ -216,7 +279,7 @@ class _ImportScreenState extends State<ImportScreen> {
                 enableSuggestions: false,
                 autocorrect: false,
                 decoration: InputDecoration(
-                  labelText: t.importSpassPassword,
+                  labelText: label,
                   suffixIcon: PasswordToggleButton(
                     shown: show,
                     onPressed: () => set(() => show = !show),
@@ -372,6 +435,10 @@ class _ImportScreenState extends State<ImportScreen> {
           label: Text(t.importPaste),
         ),
         if (_busy) ...[const SizedBox(height: 12), const LinearProgressIndicator()],
+        if (_opening) ...[
+          const SizedBox(height: 8),
+          Text(t.importOpening, style: _text, textAlign: TextAlign.center),
+        ],
         const SizedBox(height: 28),
         Text(
           t.importHowTitle,
@@ -382,6 +449,7 @@ class _ImportScreenState extends State<ImportScreen> {
         ),
         how(Icons.key_outlined, t.importHowGoogle),
         how(Icons.phone_android, t.importHowSamsung),
+        how(Icons.key, t.importHowKeepass),
         how(Icons.apps, t.importHowOther),
         how(Icons.table_chart_outlined, t.importHowExcel),
         how(Icons.notes, t.importHowText),

@@ -1583,7 +1583,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get importDesc =>
-      'Pengelola Sandi Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, dan lainnya, atau daftar dari catatan Anda.';
+      'Pengelola Sandi Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass, dan lainnya, atau daftar dari catatan Anda.';
 
   @override
   String get importProBody =>
@@ -1613,7 +1613,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get importBadFile =>
-      'File ini tidak dapat dibaca. Pilih file CSV, teks, atau Samsung Pass (.spass).';
+      'File ini tidak dapat dibaca. Pilih file CSV, teks, Samsung Pass (.spass), atau KeePass (.kdbx).';
 
   @override
   String get importEmpty => 'Tidak ditemukan entri untuk diimpor di file ini.';
@@ -1790,4 +1790,95 @@ class AppLocalizationsId extends AppLocalizations {
   String importSpassCardNote(String first, String last) {
     return 'Samsung Pass tidak mengekspor nomor kartu lengkap. 6 digit pertama: $first, 4 digit terakhir: $last.';
   }
+
+  @override
+  String get exportTitle => 'Ekspor ke aplikasi lain';
+
+  @override
+  String get exportDesc =>
+      'Sebagai file KeePass terenkripsi (.kdbx) atau file CSV.';
+
+  @override
+  String get exportProBody =>
+      'Mengekspor entri ke file yang bisa dibuka pengelola sandi lain adalah fitur Pro. Cadangan MÜHÜR terenkripsi dan ekspor Excel tetap gratis.';
+
+  @override
+  String get exportIntro =>
+      'Ekspor entri Anda ke file untuk memindahkannya ke pengelola sandi lain. Entri di tempat sampah tidak disertakan.';
+
+  @override
+  String get exportKdbx => 'KeePass (.kdbx) — terenkripsi';
+
+  @override
+  String get exportKdbxDesc =>
+      'Disarankan. Bisa dibuka di KeePass, KeePassXC, KeePassDX, dan Strongbox. Semua kolom dan kategori dipertahankan, dan file dienkripsi dengan sandi yang Anda tetapkan.';
+
+  @override
+  String get exportCsv => 'CSV — tidak terenkripsi';
+
+  @override
+  String get exportCsvDesc =>
+      'Sebagian besar aplikasi bisa mengimpornya, seperti Pengelola Sandi Google, Bitwarden, Proton Pass, dan 1Password. File tidak terenkripsi; hapus setelah selesai.';
+
+  @override
+  String get exportFilePassword => 'Sandi file';
+
+  @override
+  String get exportFilePasswordAgain => 'Sandi file (ulangi)';
+
+  @override
+  String get exportFilePasswordHint =>
+      'Sandi ini diperlukan untuk membuka file. MÜHÜR tidak menyimpannya; jika lupa, file tidak bisa dibuka.';
+
+  @override
+  String get exportCsvWarn =>
+      'File ini tidak akan terenkripsi. Siapa pun yang membukanya bisa melihat semua sandi Anda.';
+
+  @override
+  String get exportCsvAgree =>
+      'Saya mengerti; keamanan file ini tanggung jawab saya.';
+
+  @override
+  String get exportWorking => 'Menyiapkan file…';
+
+  @override
+  String get exportSaved => 'File disimpan.';
+
+  @override
+  String get exportFailed => 'File tidak dapat dibuat.';
+
+  @override
+  String get exportEmpty => 'Tidak ada entri untuk diekspor.';
+
+  @override
+  String get importHowKeepass =>
+      'KeePass / KeePassXC: pilih file .kdbx Anda dan masukkan sandi database. Database yang memerlukan file kunci tidak didukung.';
+
+  @override
+  String get importKdbxTitle => 'Database KeePass';
+
+  @override
+  String get importKdbxBody =>
+      'File ini terenkripsi. Masukkan sandi utama database KeePass. File yang dibuat dengan setelan kuat bisa memerlukan hingga satu menit untuk dibuka.';
+
+  @override
+  String get importKdbxPassword => 'Sandi database';
+
+  @override
+  String get importKdbxWrong =>
+      'Sandi salah, atau database memerlukan file kunci.';
+
+  @override
+  String get importKdbxFailed => 'File KeePass ini tidak dapat dibuka.';
+
+  @override
+  String get importKdb1 =>
+      'Format lama KeePass 1 (.kdb) tidak didukung. Simpan file sebagai .kdbx di KeePass, lalu coba lagi.';
+
+  @override
+  String get importOpening => 'Membuka file… Ini mungkin perlu waktu.';
+
+  @override
+  String get rn130 =>
+      '• Impor (Pro): pindahkan entri sekaligus dari Pengelola Sandi Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass, dan lainnya, atau dari daftar di Catatan atau WhatsApp. Anda meninjau entri terlebih dahulu.\n• Ekspor (Pro): simpan entri ke file KeePass terenkripsi (.kdbx) atau file CSV yang bisa dibaca aplikasi lain.\n• Keduanya ada di Pengaturan → Cadangan.';
 }
