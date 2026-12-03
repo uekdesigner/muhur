@@ -33,6 +33,7 @@ import '../vault/pro_dialog.dart';
 import '../pro/pro_screen.dart';
 import '../autofill/autofill_settings.dart';
 import '../recovery/trusted_screen.dart';
+import '../transfer/import_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -900,6 +901,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  /// Başka bir şifre yöneticisinden CSV ile içe aktarma (Pro).
+  Future<void> _openImport() async {
+    final t = AppLocalizations.of(context)!;
+    if (!Entitlements.instance.isPro) {
+      await showProDialog(context, t.proFeatureTitle, t.importProBody);
+      return;
+    }
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ImportScreen(auth: widget.auth, repo: widget.repo),
+      ),
+    );
+  }
+
   /// Şifresiz Excel dosyası: uyarı + sorumluluk onayı + ana parola istenir.
   Future<void> _exportExcel() async {
     final t = AppLocalizations.of(context)!;
@@ -985,6 +1001,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             icon: Icons.table_view_outlined,
             title: t.excelExport,
             child: _desc(t.excelExportDesc),
+          ),
+        ),
+        InkWell(
+          onTap: _backupBusy ? null : _openImport,
+          child: _row(
+            icon: Icons.move_to_inbox_outlined,
+            title: t.importTitle,
+            pro: true,
+            child: _desc(t.importDesc),
           ),
         ),
         _row(
