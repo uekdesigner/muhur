@@ -407,6 +407,10 @@
   "afEmpty": "Twój sejf nie ma jeszcze wpisów.",
   "afSettingTitle": "Autouzupełnianie",
   "afSettingHint": "Po włączeniu, gdy dotkniesz pola logowania w aplikacji lub przeglądarce, pojawi się podpowiedź „MÜHÜR”. Dotknij jej, odblokuj sejf i wybierz wpis; nazwa użytkownika i hasło zostaną wpisane.\n\nW Chrome włącz też: Chrome → Ustawienia → Usługi autouzupełniania → „Autouzupełnianie przy użyciu innej usługi”.",
+  "afSessionTitle": "Sesja autouzupełniania",
+  "afSessionHint": "Po odblokowaniu odciskiem palca, twarzą lub hasłem głównym MÜHÜR może przez wybrany czas uzupełniać dane ponownie bez pytania, a potem sam się blokuje. „Wył.” oznacza weryfikację za każdym razem. Im krócej, tym bezpieczniej: klucz jest tylko w pamięci i znika po upływie czasu.",
+  "afSessionOff": "Wył.",
+  "afSessionMin": "{minutes} min",
   "proFeatAutofill": "Autouzupełnianie",
   "proFeatAutofillDesc": "Logowanie jednym dotknięciem w aplikacjach i przeglądarce",
   "afSaveTitle": "Zapisz w MÜHÜR",
@@ -536,5 +540,6 @@
   "importKdbxFailed": "Nie udało się otworzyć tego pliku KeePass.",
   "importKdb1": "Stary format KeePass 1 (.kdb) nie jest obsługiwany. Zapisz plik w KeePass jako .kdbx i spróbuj ponownie.",
   "importOpening": "Otwieranie pliku… To może chwilę potrwać.",
-  "rn130": "• Import (Pro): przenieś wpisy za jednym razem z Menedżera haseł Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass i innych albo z listy w Notatkach lub WhatsAppie. Najpierw przejrzysz wpisy.\n• Eksport (Pro): zapisz wpisy w zaszyfrowanym pliku KeePass (.kdbx) albo w pliku CSV, który odczytają inne aplikacje.\n• Obie opcje znajdziesz w Ustawienia → Kopia."
+  "rn130": "• Import (Pro): przenieś wpisy za jednym razem z Menedżera haseł Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass i innych albo z listy w Notatkach lub WhatsAppie. Najpierw przejrzysz wpisy.\n• Eksport (Pro): zapisz wpisy w zaszyfrowanym pliku KeePass (.kdbx) albo w pliku CSV, który odczytają inne aplikacje.\n• Obie opcje znajdziesz w Ustawienia → Kopia.",
+  "rn140": "• Autouzupełnianie jest wygodniejsze: po dotknięciu pola logowania MÜHÜR otwiera się jako mała karta nad używaną aplikacją, więc nie musisz z niej wychodzić.\n• Odblokowanie biometryczne otwiera się samo, a gdy jest jedno wyraźne dopasowanie, login i hasło są wpisywane od razu.\n• Nowe ustawienie „Sesja autouzupełniania” (Ustawienia → Bezpieczeństwo): po odblokowaniu MÜHÜR może przez 30 s, 1 min lub 5 min uzupełniać ponownie bez pytania. Domyślnie: wyłączone."
 }

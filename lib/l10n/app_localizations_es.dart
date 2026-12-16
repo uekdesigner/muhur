@@ -1431,14 +1431,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Al activarlo, aparece la sugerencia «MÜHÜR» al tocar un campo de inicio de sesión en apps y en el navegador. Tócala, desbloquea la bóveda y elige la entrada; se rellenan el usuario y la contraseña.\n\nEn Chrome activa también: Chrome → Configuración → Servicios de autocompletar → «Autocompletar con otro servicio».';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'Sesión de autocompletado';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'Tras desbloquear con tu huella, tu rostro o la contraseña maestra, MÜHÜR puede volver a rellenar durante el tiempo elegido sin preguntar y después se bloquea solo. «Desactivado» pide verificación cada vez. Cuanto menos tiempo, más seguro: la clave solo se guarda en la memoria y se borra al terminar el tiempo.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'Desactivado';
 
   @override
   String afSessionMin(int minutes) {
@@ -1918,4 +1918,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rn130 =>
       '• Importar (Pro): pasa tus entradas de una vez desde el Gestor de contraseñas de Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass y otros, o desde una lista en Notas o WhatsApp. Primero revisas las entradas.\n• Exportar (Pro): guarda tus entradas en un archivo cifrado de KeePass (.kdbx) o en un CSV que otras apps puedan leer.\n• Ambas opciones están en Ajustes → Copia.';
+
+  @override
+  String get rn140 =>
+      '• Autocompletar es más cómodo: al tocar un campo de inicio de sesión, MÜHÜR se abre como una pequeña tarjeta sobre la app en la que estás, sin salir de ella.\n• El desbloqueo biométrico se abre solo y, si hay una única coincidencia clara, el usuario y la contraseña se rellenan al instante.\n• Nuevo ajuste «Sesión de autocompletado» (Ajustes → Seguridad): tras desbloquear, MÜHÜR puede rellenar de nuevo durante 30 s, 1 min o 5 min sin preguntar. Por defecto: desactivado.';
 }

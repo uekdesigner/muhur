@@ -407,6 +407,10 @@
   "afEmpty": "Brankas Anda belum berisi entri.",
   "afSettingTitle": "Isi otomatis",
   "afSettingHint": "Jika aktif, saran “MÜHÜR” muncul saat Anda mengetuk kolom masuk di aplikasi dan browser. Ketuk, buka brankas, lalu pilih entri; nama pengguna dan sandi akan terisi.\n\nDi Chrome aktifkan juga: Chrome → Setelan → Layanan isi otomatis → “Isi otomatis menggunakan layanan lain”.",
+  "afSessionTitle": "Sesi isi otomatis",
+  "afSessionHint": "Setelah membuka kunci dengan sidik jari, wajah, atau kata sandi utama, MÜHÜR dapat mengisi lagi selama waktu yang dipilih tanpa bertanya, lalu mengunci dirinya sendiri. “Mati” meminta verifikasi setiap kali. Makin singkat makin aman: kunci hanya disimpan di memori dan dihapus saat waktu habis.",
+  "afSessionOff": "Mati",
+  "afSessionMin": "{minutes} mnt",
   "proFeatAutofill": "Isi otomatis",
   "proFeatAutofillDesc": "Masuk sekali ketuk di aplikasi dan browser",
   "afSaveTitle": "Simpan ke MÜHÜR",
@@ -536,5 +540,6 @@
   "importKdbxFailed": "File KeePass ini tidak dapat dibuka.",
   "importKdb1": "Format lama KeePass 1 (.kdb) tidak didukung. Simpan file sebagai .kdbx di KeePass, lalu coba lagi.",
   "importOpening": "Membuka file… Ini mungkin perlu waktu.",
-  "rn130": "• Impor (Pro): pindahkan entri sekaligus dari Pengelola Sandi Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass, dan lainnya, atau dari daftar di Catatan atau WhatsApp. Anda meninjau entri terlebih dahulu.\n• Ekspor (Pro): simpan entri ke file KeePass terenkripsi (.kdbx) atau file CSV yang bisa dibaca aplikasi lain.\n• Keduanya ada di Pengaturan → Cadangan."
+  "rn130": "• Impor (Pro): pindahkan entri sekaligus dari Pengelola Sandi Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass, dan lainnya, atau dari daftar di Catatan atau WhatsApp. Anda meninjau entri terlebih dahulu.\n• Ekspor (Pro): simpan entri ke file KeePass terenkripsi (.kdbx) atau file CSV yang bisa dibaca aplikasi lain.\n• Keduanya ada di Pengaturan → Cadangan.",
+  "rn140": "• Isi otomatis lebih mulus: saat Anda mengetuk kolom masuk, MÜHÜR terbuka sebagai kartu kecil di atas aplikasi yang sedang dipakai, jadi Anda tidak perlu keluar dari aplikasi.\n• Buka kunci biometrik terbuka sendiri, dan jika hanya ada satu kecocokan yang jelas, nama pengguna dan kata sandi langsung terisi.\n• Pengaturan baru “Sesi isi otomatis” (Pengaturan → Keamanan): setelah membuka kunci, MÜHÜR dapat mengisi lagi selama 30 dtk, 1 mnt, atau 5 mnt tanpa bertanya. Bawaan: mati."
 }

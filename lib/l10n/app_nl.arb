@@ -407,6 +407,10 @@
   "afEmpty": "Je kluis heeft nog geen items.",
   "afSettingTitle": "Automatisch invullen",
   "afSettingHint": "Als dit aan staat, verschijnt de suggestie ‘MÜHÜR’ wanneer je op een inlogveld in een app of de browser tikt. Tik erop, ontgrendel de kluis en kies het item; gebruikersnaam en wachtwoord worden ingevuld.\n\nZet in Chrome ook aan: Chrome → Instellingen → Services voor automatisch invullen → ‘Automatisch invullen via een andere service’.",
+  "afSessionTitle": "Invulsessie",
+  "afSessionHint": "Na het ontgrendelen met vingerafdruk, gezicht of hoofdwachtwoord kan MÜHÜR gedurende de gekozen tijd zonder te vragen opnieuw invullen en vergrendelt daarna zichzelf. “Uit” vraagt elke keer om verificatie. Korter is veiliger: de sleutel staat alleen in het geheugen en wordt gewist als de tijd om is.",
+  "afSessionOff": "Uit",
+  "afSessionMin": "{minutes} min",
   "proFeatAutofill": "Automatisch invullen",
   "proFeatAutofillDesc": "Inloggen met één tik in apps en browser",
   "afSaveTitle": "Opslaan in MÜHÜR",
@@ -536,5 +540,6 @@
   "importKdbxFailed": "Dit KeePass-bestand kon niet worden geopend.",
   "importKdb1": "Het oude formaat KeePass 1 (.kdb) wordt niet ondersteund. Sla het bestand in KeePass op als .kdbx en probeer het opnieuw.",
   "importOpening": "Bestand wordt geopend… Dit kan even duren.",
-  "rn130": "• Importeren (Pro): zet je items in één keer over uit Google Wachtwoordmanager, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass en andere, of uit een lijst in Notities of WhatsApp. Je controleert de items eerst.\n• Exporteren (Pro): sla je items op in een versleuteld KeePass-bestand (.kdbx) of in een CSV-bestand dat andere apps kunnen lezen.\n• Je vindt beide onder Instellingen → Back-up."
+  "rn130": "• Importeren (Pro): zet je items in één keer over uit Google Wachtwoordmanager, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass en andere, of uit een lijst in Notities of WhatsApp. Je controleert de items eerst.\n• Exporteren (Pro): sla je items op in een versleuteld KeePass-bestand (.kdbx) of in een CSV-bestand dat andere apps kunnen lezen.\n• Je vindt beide onder Instellingen → Back-up.",
+  "rn140": "• Automatisch invullen is soepeler: tik je op een inlogveld, dan opent MÜHÜR als een kleine kaart boven de app waarin je zit, zodat je die niet verlaat.\n• Biometrisch ontgrendelen start vanzelf en bij één duidelijke overeenkomst worden gebruikersnaam en wachtwoord meteen ingevuld.\n• Nieuwe instelling “Invulsessie” (Instellingen → Beveiliging): na het ontgrendelen kan MÜHÜR 30 sec, 1 min of 5 min zonder te vragen opnieuw invullen. Standaard: uit."
 }

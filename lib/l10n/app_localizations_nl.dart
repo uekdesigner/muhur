@@ -1428,14 +1428,14 @@ class AppLocalizationsNl extends AppLocalizations {
       'Als dit aan staat, verschijnt de suggestie ‘MÜHÜR’ wanneer je op een inlogveld in een app of de browser tikt. Tik erop, ontgrendel de kluis en kies het item; gebruikersnaam en wachtwoord worden ingevuld.\n\nZet in Chrome ook aan: Chrome → Instellingen → Services voor automatisch invullen → ‘Automatisch invullen via een andere service’.';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'Invulsessie';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'Na het ontgrendelen met vingerafdruk, gezicht of hoofdwachtwoord kan MÜHÜR gedurende de gekozen tijd zonder te vragen opnieuw invullen en vergrendelt daarna zichzelf. “Uit” vraagt elke keer om verificatie. Korter is veiliger: de sleutel staat alleen in het geheugen en wordt gewist als de tijd om is.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'Uit';
 
   @override
   String afSessionMin(int minutes) {
@@ -1912,4 +1912,8 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get rn130 =>
       '• Importeren (Pro): zet je items in één keer over uit Google Wachtwoordmanager, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass en andere, of uit een lijst in Notities of WhatsApp. Je controleert de items eerst.\n• Exporteren (Pro): sla je items op in een versleuteld KeePass-bestand (.kdbx) of in een CSV-bestand dat andere apps kunnen lezen.\n• Je vindt beide onder Instellingen → Back-up.';
+
+  @override
+  String get rn140 =>
+      '• Automatisch invullen is soepeler: tik je op een inlogveld, dan opent MÜHÜR als een kleine kaart boven de app waarin je zit, zodat je die niet verlaat.\n• Biometrisch ontgrendelen start vanzelf en bij één duidelijke overeenkomst worden gebruikersnaam en wachtwoord meteen ingevuld.\n• Nieuwe instelling “Invulsessie” (Instellingen → Beveiliging): na het ontgrendelen kan MÜHÜR 30 sec, 1 min of 5 min zonder te vragen opnieuw invullen. Standaard: uit.';
 }

@@ -1892,4 +1892,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get rn130 =>
       '• İçe aktarma (Pro): Google Şifre Yöneticisi, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass ve diğerlerinden ya da Notlar, WhatsApp\'taki listenizden kayıtlarınızı tek seferde taşıyın. Kayıtlar önce size gösterilir.\n• Dışa aktarma (Pro): Kayıtlarınızı şifreli KeePass (.kdbx) dosyasına ya da diğer uygulamaların okuyabildiği CSV dosyasına kaydedin.\n• İkisi de Ayarlar → Yedek bölümünde.';
+
+  @override
+  String get rn140 =>
+      '• Otomatik doldurma artık daha rahat: giriş alanına dokununca MÜHÜR, bulunduğunuz uygulamanın üstünde küçük bir kart olarak açılır; uygulamadan ayrılmazsınız.\n• Biyometrik doğrulama kendiliğinden açılır; tek net eşleşme varsa kullanıcı adı ve şifre hemen doldurulur.\n• Yeni “Doldurma oturumu” ayarı (Ayarlar → Güvenlik): kilidi açtıktan sonra 30 sn, 1 dk veya 5 dk boyunca tekrar sormadan doldurur. Varsayılan: Kapalı.';
 }

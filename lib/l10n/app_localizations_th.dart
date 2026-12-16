@@ -1399,18 +1399,18 @@ class AppLocalizationsTh extends AppLocalizations {
       'เมื่อเปิดใช้ คำแนะนำ “MÜHÜR” จะปรากฏเมื่อคุณแตะช่องเข้าสู่ระบบในแอปและเบราว์เซอร์ แตะแล้วเปิดตู้เซฟและเลือกรายการ ชื่อผู้ใช้และรหัสผ่านจะถูกกรอกให้\n\nใน Chrome ให้เปิดเพิ่มเติม: Chrome → การตั้งค่า → บริการป้อนข้อความอัตโนมัติ → “ป้อนข้อความอัตโนมัติโดยใช้บริการอื่น”';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'เซสชันกรอกอัตโนมัติ';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'หลังปลดล็อกด้วยลายนิ้วมือ ใบหน้า หรือรหัสผ่านหลัก MÜHÜR จะกรอกซ้ำได้ตามเวลาที่เลือกโดยไม่ถามอีก แล้วล็อกตัวเอง การตั้งเป็น “ปิด” จะขอยืนยันทุกครั้ง ยิ่งเวลาสั้นยิ่งปลอดภัย: กุญแจเก็บไว้ในหน่วยความจำเท่านั้นและถูกลบเมื่อหมดเวลา';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'ปิด';
 
   @override
   String afSessionMin(int minutes) {
-    return '$minutes min';
+    return '$minutes นาที';
   }
 
   @override
@@ -1881,4 +1881,8 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get rn130 =>
       '• นำเข้า (Pro): ย้ายรายการทั้งหมดในครั้งเดียวจากเครื่องมือจัดการรหัสผ่านของ Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass และอื่นๆ หรือจากรายการในโน้ตหรือ WhatsApp คุณจะได้ตรวจรายการก่อน\n• ส่งออก (Pro): บันทึกรายการเป็นไฟล์ KeePass ที่เข้ารหัส (.kdbx) หรือไฟล์ CSV ที่แอปอื่นอ่านได้\n• ทั้งสองอยู่ใน การตั้งค่า → สำรอง';
+
+  @override
+  String get rn140 =>
+      '• กรอกอัตโนมัติสะดวกขึ้น: เมื่อแตะช่องเข้าสู่ระบบ MÜHÜR จะเปิดเป็นการ์ดเล็ก ๆ ทับแอปที่คุณใช้อยู่ โดยไม่ต้องออกจากแอปนั้น\n• การปลดล็อกด้วยชีวมิติจะเปิดขึ้นเอง และหากมีรายการที่ตรงกันเพียงรายการเดียว ชื่อผู้ใช้และรหัสผ่านจะถูกกรอกทันที\n• การตั้งค่าใหม่ “เซสชันกรอกอัตโนมัติ” (การตั้งค่า → ความปลอดภัย): หลังปลดล็อก MÜHÜR กรอกซ้ำได้ 30 วิ 1 นาที หรือ 5 นาทีโดยไม่ถามอีก ค่าเริ่มต้น: ปิด';
 }

@@ -1908,4 +1908,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rn130 =>
       '• Import (Pro): move your entries in one go from Google Password Manager, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass and others, or from a list in Notes or WhatsApp. You review the entries first.\n• Export (Pro): save your entries to an encrypted KeePass (.kdbx) file or a CSV file other apps can read.\n• You\'ll find both under Settings → Backup.';
+
+  @override
+  String get rn140 =>
+      '• Autofill is smoother: when you tap a sign-in field, MÜHÜR opens as a small card over the app you\'re in, so you no longer leave it.\n• Biometric unlock opens by itself, and when there is one clear match the username and password are filled in right away.\n• New “Autofill session” setting (Settings → Security): after you unlock, MÜHÜR can fill in again for 30 sec, 1 min or 5 min without asking. Off by default.';
 }

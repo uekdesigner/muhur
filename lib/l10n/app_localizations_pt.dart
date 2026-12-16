@@ -1430,14 +1430,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Quando ativado, a sugestão “MÜHÜR” aparece ao tocar em um campo de login em apps e no navegador. Toque nela, desbloqueie o cofre e escolha o registro; o usuário e a senha são preenchidos.\n\nNo Chrome ative também: Chrome → Configurações → Serviços de preenchimento automático → “Preencher automaticamente com outro serviço”.';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'Sessão de preenchimento';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'Depois de desbloquear com impressão digital, rosto ou senha mestra, o MÜHÜR pode preencher de novo durante o tempo escolhido sem perguntar e depois se bloqueia sozinho. “Desativado” pede verificação sempre. Quanto menor o tempo, mais seguro: a chave fica só na memória e é apagada quando o tempo acaba.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'Desativado';
 
   @override
   String afSessionMin(int minutes) {
@@ -1916,4 +1916,8 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get rn130 =>
       '• Importação (Pro): traga de uma vez seus itens do Gerenciador de senhas do Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass e outros, ou de uma lista no Notas ou WhatsApp. Você revisa os itens antes.\n• Exportação (Pro): salve seus itens em um arquivo criptografado do KeePass (.kdbx) ou em um CSV que outros apps conseguem ler.\n• Os dois ficam em Ajustes → Backup.';
+
+  @override
+  String get rn140 =>
+      '• O preenchimento automático ficou mais fluido: ao tocar em um campo de login, o MÜHÜR abre como um pequeno cartão sobre o app em que você está, sem tirar você dele.\n• O desbloqueio biométrico abre sozinho e, havendo uma única correspondência clara, usuário e senha são preenchidos na hora.\n• Nova configuração “Sessão de preenchimento” (Configurações → Segurança): depois de desbloquear, o MÜHÜR pode preencher de novo por 30 s, 1 min ou 5 min sem perguntar. Padrão: desativado.';
 }

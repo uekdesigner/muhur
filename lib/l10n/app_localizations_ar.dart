@@ -1437,18 +1437,18 @@ class AppLocalizationsAr extends AppLocalizations {
       'عند التفعيل يظهر اقتراح «MÜHÜR» عند النقر على حقل تسجيل الدخول في التطبيقات والمتصفح. انقر عليه وافتح خزنتك واختر السجل؛ فيُملأ اسم المستخدم وكلمة المرور.\n\nفي Chrome فعّل أيضًا: Chrome ← الإعدادات ← خدمات الملء التلقائي ← «الملء التلقائي باستخدام خدمة أخرى».';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'جلسة الملء التلقائي';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'بعد فتح القفل ببصمة الإصبع أو الوجه أو كلمة المرور الرئيسية، يمكن لـ MÜHÜR الملء مجددًا خلال المدة المختارة دون سؤال، ثم يقفل نفسه. «إيقاف» يطلب التحقق في كل مرة. كلما قصرت المدة كان ذلك أكثر أمانًا: يُحفظ المفتاح في الذاكرة فقط ويُمسح عند انتهاء الوقت.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'إيقاف';
 
   @override
   String afSessionMin(int minutes) {
-    return '$minutes min';
+    return '$minutes د';
   }
 
   @override
@@ -1917,4 +1917,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get rn130 =>
       '• الاستيراد (Pro): انقل عناصرك دفعة واحدة من مدير كلمات مرور Google وSamsung Pass وBitwarden وProton Pass و1Password وKeePass وغيرها، أو من قائمة في الملاحظات أو واتساب. تراجع العناصر أولًا.\n• التصدير (Pro): احفظ عناصرك في ملف KeePass مشفّر (‎.kdbx) أو في ملف CSV تقرؤه التطبيقات الأخرى.\n• تجد الميزتين في الإعدادات ← نسخ احتياطي.';
+
+  @override
+  String get rn140 =>
+      '• ملء تلقائي أسهل: عند الضغط على حقل تسجيل الدخول يظهر MÜHÜR كبطاقة صغيرة فوق التطبيق الذي أنت فيه، فلا تغادره.\n• يفتح التحقق الحيوي تلقائيًا، وعند وجود تطابق واحد واضح يتم ملء اسم المستخدم وكلمة المرور فورًا.\n• إعداد جديد «جلسة الملء التلقائي» (الإعدادات ← الأمان): بعد فتح القفل يمكن لـ MÜHÜR الملء مجددًا لمدة 30 ث أو دقيقة أو 5 دقائق دون سؤال. الافتراضي: إيقاف.';
 }

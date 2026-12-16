@@ -1431,14 +1431,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Se attiva, toccando un campo di accesso nelle app e nel browser compare il suggerimento «MÜHÜR». Toccalo, sblocca la cassaforte e scegli la voce: nome utente e password vengono inseriti.\n\nIn Chrome attiva anche: Chrome → Impostazioni → Servizi di compilazione automatica → «Compila automaticamente con un altro servizio».';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'Sessione di compilazione';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'Dopo lo sblocco con impronta, volto o password principale, MÜHÜR può compilare di nuovo per il tempo scelto senza chiedere e poi si blocca da solo. «Disattivata» chiede la verifica ogni volta. Più breve è, più è sicuro: la chiave resta solo in memoria e viene cancellata allo scadere del tempo.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'Disattivata';
 
   @override
   String afSessionMin(int minutes) {
@@ -1917,4 +1917,8 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get rn130 =>
       '• Importazione (Pro): trasferisci in un colpo solo le voci da Gestore delle password di Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass e altri, oppure da una lista in Note o WhatsApp. Prima controlli le voci.\n• Esportazione (Pro): salva le voci in un file KeePass crittografato (.kdbx) o in un file CSV leggibile da altre app.\n• Trovi entrambe in Impostazioni → Backup.';
+
+  @override
+  String get rn140 =>
+      '• La compilazione automatica è più comoda: toccando un campo di accesso, MÜHÜR si apre come una piccola scheda sopra l\'app in uso, senza farti uscire.\n• Lo sblocco biometrico si apre da solo e, se c\'è una sola corrispondenza chiara, nome utente e password vengono inseriti subito.\n• Nuova impostazione «Sessione di compilazione» (Impostazioni → Sicurezza): dopo lo sblocco, MÜHÜR può compilare di nuovo per 30 s, 1 min o 5 min senza chiedere. Predefinito: disattivata.';
 }

@@ -1425,14 +1425,14 @@ class AppLocalizationsSv extends AppLocalizations {
       'När det är på visas förslaget ”MÜHÜR” när du trycker på ett inloggningsfält i appar och webbläsaren. Tryck på det, lås upp valvet och välj posten; användarnamn och lösenord fylls i.\n\nI Chrome slår du även på: Chrome → Inställningar → Autofylltjänster → ”Autofyll med en annan tjänst”.';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'Autofyll-session';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'Efter upplåsning med fingeravtryck, ansikte eller huvudlösenord kan MÜHÜR fylla i igen under vald tid utan att fråga och låser sedan sig själv. ”Av” kräver verifiering varje gång. Kortare tid är säkrare: nyckeln finns bara i minnet och raderas när tiden är slut.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'Av';
 
   @override
   String afSessionMin(int minutes) {
@@ -1909,4 +1909,8 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get rn130 =>
       '• Import (Pro): flytta dina poster i ett svep från Googles lösenordshanterare, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass med flera, eller från en lista i Anteckningar eller WhatsApp. Du granskar posterna först.\n• Export (Pro): spara dina poster i en krypterad KeePass-fil (.kdbx) eller i en CSV-fil som andra appar kan läsa.\n• Båda finns under Inställningar → Backup.';
+
+  @override
+  String get rn140 =>
+      '• Autofyll är smidigare: när du trycker på ett inloggningsfält öppnas MÜHÜR som ett litet kort ovanpå appen du är i, så du lämnar den inte.\n• Biometrisk upplåsning öppnas av sig själv, och vid en enda tydlig träff fylls användarnamn och lösenord i direkt.\n• Ny inställning ”Autofyll-session” (Inställningar → Säkerhet): efter upplåsning kan MÜHÜR fylla i igen i 30 s, 1 min eller 5 min utan att fråga. Standard: av.';
 }

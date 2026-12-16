@@ -1409,18 +1409,18 @@ class AppLocalizationsVi extends AppLocalizations {
       'Khi bật, gợi ý “MÜHÜR” xuất hiện khi bạn chạm vào ô đăng nhập trong ứng dụng và trình duyệt. Chạm vào, mở két và chọn mục; tên người dùng và mật khẩu sẽ được điền.\n\nTrong Chrome hãy bật thêm: Chrome → Cài đặt → Dịch vụ tự động điền → “Tự động điền bằng dịch vụ khác”.';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'Phiên tự động điền';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'Sau khi mở khóa bằng vân tay, khuôn mặt hoặc mật khẩu chính, MÜHÜR có thể điền lại trong khoảng thời gian đã chọn mà không hỏi, rồi tự khóa. “Tắt” sẽ yêu cầu xác minh mỗi lần. Thời gian càng ngắn càng an toàn: khóa chỉ được giữ trong bộ nhớ và bị xóa khi hết thời gian.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'Tắt';
 
   @override
   String afSessionMin(int minutes) {
-    return '$minutes min';
+    return '$minutes phút';
   }
 
   @override
@@ -1892,4 +1892,8 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get rn130 =>
       '• Nhập (Pro): chuyển các mục một lần từ Trình quản lý mật khẩu của Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass và các ứng dụng khác, hoặc từ danh sách trong Ghi chú hay WhatsApp. Bạn xem lại các mục trước.\n• Xuất (Pro): lưu các mục vào tệp KeePass được mã hóa (.kdbx) hoặc tệp CSV mà ứng dụng khác đọc được.\n• Cả hai nằm trong Cài đặt → Sao lưu.';
+
+  @override
+  String get rn140 =>
+      '• Tự động điền mượt hơn: khi bạn chạm vào ô đăng nhập, MÜHÜR mở ra dưới dạng thẻ nhỏ phía trên ứng dụng đang dùng, bạn không phải rời khỏi ứng dụng.\n• Mở khóa sinh trắc học tự bật, và khi chỉ có một kết quả khớp rõ ràng, tên người dùng và mật khẩu được điền ngay.\n• Cài đặt mới “Phiên tự động điền” (Cài đặt → Bảo mật): sau khi mở khóa, MÜHÜR có thể điền lại trong 30 giây, 1 phút hoặc 5 phút mà không hỏi. Mặc định: tắt.';
 }

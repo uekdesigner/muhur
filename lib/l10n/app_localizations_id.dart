@@ -1412,18 +1412,18 @@ class AppLocalizationsId extends AppLocalizations {
       'Jika aktif, saran “MÜHÜR” muncul saat Anda mengetuk kolom masuk di aplikasi dan browser. Ketuk, buka brankas, lalu pilih entri; nama pengguna dan sandi akan terisi.\n\nDi Chrome aktifkan juga: Chrome → Setelan → Layanan isi otomatis → “Isi otomatis menggunakan layanan lain”.';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'Sesi isi otomatis';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'Setelah membuka kunci dengan sidik jari, wajah, atau kata sandi utama, MÜHÜR dapat mengisi lagi selama waktu yang dipilih tanpa bertanya, lalu mengunci dirinya sendiri. “Mati” meminta verifikasi setiap kali. Makin singkat makin aman: kunci hanya disimpan di memori dan dihapus saat waktu habis.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'Mati';
 
   @override
   String afSessionMin(int minutes) {
-    return '$minutes min';
+    return '$minutes mnt';
   }
 
   @override
@@ -1896,4 +1896,8 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get rn130 =>
       '• Impor (Pro): pindahkan entri sekaligus dari Pengelola Sandi Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass, dan lainnya, atau dari daftar di Catatan atau WhatsApp. Anda meninjau entri terlebih dahulu.\n• Ekspor (Pro): simpan entri ke file KeePass terenkripsi (.kdbx) atau file CSV yang bisa dibaca aplikasi lain.\n• Keduanya ada di Pengaturan → Cadangan.';
+
+  @override
+  String get rn140 =>
+      '• Isi otomatis lebih mulus: saat Anda mengetuk kolom masuk, MÜHÜR terbuka sebagai kartu kecil di atas aplikasi yang sedang dipakai, jadi Anda tidak perlu keluar dari aplikasi.\n• Buka kunci biometrik terbuka sendiri, dan jika hanya ada satu kecocokan yang jelas, nama pengguna dan kata sandi langsung terisi.\n• Pengaturan baru “Sesi isi otomatis” (Pengaturan → Keamanan): setelah membuka kunci, MÜHÜR dapat mengisi lagi selama 30 dtk, 1 mnt, atau 5 mnt tanpa bertanya. Bawaan: mati.';
 }

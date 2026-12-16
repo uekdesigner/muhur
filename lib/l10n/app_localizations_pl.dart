@@ -1439,14 +1439,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Po włączeniu, gdy dotkniesz pola logowania w aplikacji lub przeglądarce, pojawi się podpowiedź „MÜHÜR”. Dotknij jej, odblokuj sejf i wybierz wpis; nazwa użytkownika i hasło zostaną wpisane.\n\nW Chrome włącz też: Chrome → Ustawienia → Usługi autouzupełniania → „Autouzupełnianie przy użyciu innej usługi”.';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'Sesja autouzupełniania';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'Po odblokowaniu odciskiem palca, twarzą lub hasłem głównym MÜHÜR może przez wybrany czas uzupełniać dane ponownie bez pytania, a potem sam się blokuje. „Wył.” oznacza weryfikację za każdym razem. Im krócej, tym bezpieczniej: klucz jest tylko w pamięci i znika po upływie czasu.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'Wył.';
 
   @override
   String afSessionMin(int minutes) {
@@ -1923,4 +1923,8 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get rn130 =>
       '• Import (Pro): przenieś wpisy za jednym razem z Menedżera haseł Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass i innych albo z listy w Notatkach lub WhatsAppie. Najpierw przejrzysz wpisy.\n• Eksport (Pro): zapisz wpisy w zaszyfrowanym pliku KeePass (.kdbx) albo w pliku CSV, który odczytają inne aplikacje.\n• Obie opcje znajdziesz w Ustawienia → Kopia.';
+
+  @override
+  String get rn140 =>
+      '• Autouzupełnianie jest wygodniejsze: po dotknięciu pola logowania MÜHÜR otwiera się jako mała karta nad używaną aplikacją, więc nie musisz z niej wychodzić.\n• Odblokowanie biometryczne otwiera się samo, a gdy jest jedno wyraźne dopasowanie, login i hasło są wpisywane od razu.\n• Nowe ustawienie „Sesja autouzupełniania” (Ustawienia → Bezpieczeństwo): po odblokowaniu MÜHÜR może przez 30 s, 1 min lub 5 min uzupełniać ponownie bez pytania. Domyślnie: wyłączone.';
 }

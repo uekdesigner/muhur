@@ -1361,18 +1361,18 @@ class AppLocalizationsJa extends AppLocalizations {
       'オンにすると、アプリやブラウザのログイン欄をタップしたときに「MÜHÜR」の候補が表示されます。タップして金庫を開き、項目を選ぶとユーザー名とパスワードが入力されます。\n\nChrome では次もオンにしてください：Chrome → 設定 → 自動入力サービス →「別のサービスを使用して自動入力」。';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => '自動入力セッション';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      '指紋・顔・マスターパスワードで解除した後、選んだ時間のあいだは確認なしでもう一度入力でき、その後は自動でロックされます。「オフ」では毎回確認します。時間が短いほど安全です。鍵はメモリ上にのみ保持され、時間が過ぎると消去されます。';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'オフ';
 
   @override
   String afSessionMin(int minutes) {
-    return '$minutes min';
+    return '$minutes分';
   }
 
   @override
@@ -1833,4 +1833,8 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get rn130 =>
       '• インポート（Pro）：Google パスワード マネージャー、Samsung Pass、Bitwarden、Proton Pass、1Password、KeePass など、またはメモや WhatsApp のリストから項目をまとめて移せます。先に内容を確認できます。\n• エクスポート（Pro）：項目を暗号化された KeePass（.kdbx）ファイル、または他のアプリで読める CSV ファイルに保存できます。\n• どちらも 設定 → バックアップ にあります。';
+
+  @override
+  String get rn140 =>
+      '• 自動入力がより快適に：ログイン欄をタップすると、使用中のアプリの上に小さなカードとして MÜHÜR が開くので、アプリを離れずに済みます。\n• 生体認証が自動で開き、一致する項目が1つだけの場合はユーザー名とパスワードをすぐに入力します。\n• 新しい設定「自動入力セッション」（設定 → セキュリティ）：解除後、30秒・1分・5分のあいだは確認なしでもう一度入力できます。初期設定はオフです。';
 }

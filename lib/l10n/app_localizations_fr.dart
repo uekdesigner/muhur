@@ -1431,14 +1431,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une fois activé, la suggestion « MÜHÜR » apparaît lorsque vous touchez un champ de connexion dans une appli ou le navigateur. Touchez-la, déverrouillez le coffre et choisissez l\'entrée : l\'identifiant et le mot de passe sont remplis.\n\nDans Chrome, activez aussi : Chrome → Paramètres → Services de saisie automatique → « Saisie automatique avec un autre service ».';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'Session de remplissage';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'Après le déverrouillage par empreinte, visage ou mot de passe principal, MÜHÜR peut remplir à nouveau pendant la durée choisie sans redemander, puis se verrouille seul. « Désactivé » demande une vérification à chaque fois. Plus c\'est court, plus c\'est sûr : la clé reste uniquement en mémoire et est effacée à la fin du délai.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'Désactivé';
 
   @override
   String afSessionMin(int minutes) {
@@ -1921,4 +1921,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rn130 =>
       '• Importation (Pro) : transférez vos entrées en une fois depuis le Gestionnaire de mots de passe de Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass et d\'autres, ou depuis une liste dans Notes ou WhatsApp. Vous vérifiez d\'abord les entrées.\n• Exportation (Pro) : enregistrez vos entrées dans un fichier KeePass chiffré (.kdbx) ou un fichier CSV lisible par d\'autres applis.\n• Les deux se trouvent dans Réglages → Sauvegarde.';
+
+  @override
+  String get rn140 =>
+      '• Le remplissage automatique est plus fluide : en touchant un champ de connexion, MÜHÜR s\'ouvre en petite carte par-dessus l\'application où vous êtes, sans la quitter.\n• Le déverrouillage biométrique s\'ouvre tout seul et, s\'il n\'y a qu\'une seule correspondance claire, l\'identifiant et le mot de passe sont remplis aussitôt.\n• Nouveau réglage « Session de remplissage » (Réglages → Sécurité) : après le déverrouillage, MÜHÜR peut remplir à nouveau pendant 30 s, 1 min ou 5 min sans demander. Par défaut : désactivé.';
 }

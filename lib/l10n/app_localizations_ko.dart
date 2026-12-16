@@ -1367,18 +1367,18 @@ class AppLocalizationsKo extends AppLocalizations {
       '켜면 앱과 브라우저에서 로그인 칸을 탭할 때 “MÜHÜR” 제안이 나타납니다. 탭하고 금고를 연 뒤 항목을 고르면 사용자 이름과 비밀번호가 입력됩니다.\n\nChrome에서는 추가로: Chrome → 설정 → 자동 완성 서비스 → “다른 서비스로 자동 완성”을 켜세요.';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => '자동 완성 세션';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      '지문, 얼굴 또는 마스터 비밀번호로 잠금을 해제한 뒤 선택한 시간 동안은 묻지 않고 다시 채울 수 있으며, 이후 스스로 잠깁니다. “끔”은 매번 인증을 요구합니다. 시간이 짧을수록 안전합니다. 키는 메모리에만 보관되고 시간이 끝나면 삭제됩니다.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => '끔';
 
   @override
   String afSessionMin(int minutes) {
-    return '$minutes min';
+    return '$minutes분';
   }
 
   @override
@@ -1842,4 +1842,8 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get rn130 =>
       '• 가져오기(Pro): Google 비밀번호 관리자, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass 등에서, 또는 메모나 WhatsApp의 목록에서 항목을 한 번에 옮기세요. 항목을 먼저 확인할 수 있습니다.\n• 내보내기(Pro): 항목을 암호화된 KeePass(.kdbx) 파일이나 다른 앱이 읽을 수 있는 CSV 파일로 저장하세요.\n• 둘 다 설정 → 백업에 있습니다.';
+
+  @override
+  String get rn140 =>
+      '• 자동 완성이 더 편해졌어요: 로그인 입력란을 탭하면 사용 중인 앱 위에 MÜHÜR가 작은 카드로 열려 앱을 떠나지 않아도 됩니다.\n• 생체 인증이 자동으로 열리고, 일치하는 항목이 하나뿐이면 아이디와 비밀번호가 바로 채워집니다.\n• 새 설정 “자동 완성 세션”(설정 → 보안): 잠금 해제 후 30초, 1분 또는 5분 동안 묻지 않고 다시 채울 수 있습니다. 기본값은 끔입니다.';
 }

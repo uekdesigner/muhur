@@ -1443,18 +1443,18 @@ class AppLocalizationsRu extends AppLocalizations {
       'Если включено, при нажатии на поле входа в приложении или браузере появляется подсказка «MÜHÜR». Нажмите её, откройте хранилище и выберите запись — логин и пароль будут введены.\n\nВ Chrome также включите: Chrome → Настройки → Сервисы автозаполнения → «Автозаполнение с помощью другого сервиса».';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'Сессия автозаполнения';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'После разблокировки отпечатком, лицом или мастер-паролем MÜHÜR может заполнять снова в течение выбранного времени без вопросов, а затем блокируется сам. «Выкл.» требует подтверждения каждый раз. Чем короче время, тем безопаснее: ключ хранится только в памяти и стирается по истечении времени.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'Выкл.';
 
   @override
   String afSessionMin(int minutes) {
-    return '$minutes min';
+    return '$minutes мин';
   }
 
   @override
@@ -1926,4 +1926,8 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get rn130 =>
       '• Импорт (Pro): перенесите записи за один раз из менеджера паролей Google, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass и других или из списка в Заметках или WhatsApp. Сначала вы проверите записи.\n• Экспорт (Pro): сохраните записи в зашифрованный файл KeePass (.kdbx) или в CSV, который читают другие приложения.\n• Обе функции находятся в разделе Настройки → Резерв.';
+
+  @override
+  String get rn140 =>
+      '• Автозаполнение стало удобнее: при касании поля входа MÜHÜR открывается небольшой карточкой поверх текущего приложения, и выходить из него не нужно.\n• Биометрическая разблокировка открывается сама, а при одном точном совпадении логин и пароль подставляются сразу.\n• Новая настройка «Сессия автозаполнения» (Настройки → Безопасность): после разблокировки MÜHÜR может заполнять снова 30 с, 1 мин или 5 мин без вопросов. По умолчанию: выкл.';
 }

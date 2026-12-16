@@ -1420,18 +1420,18 @@ class AppLocalizationsHi extends AppLocalizations {
       'चालू करने पर ऐप्स और ब्राउज़र में लॉगिन फ़ील्ड पर टैप करते ही “MÜHÜR” सुझाव दिखता है। उस पर टैप करें, तिजोरी खोलें और एंट्री चुनें; यूज़रनेम और पासवर्ड भर जाते हैं।\n\nChrome में यह भी चालू करें: Chrome → सेटिंग → ऑटोफ़िल सेवाएँ → “किसी दूसरी सेवा से ऑटोफ़िल करें”।';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'ऑटोफ़िल सेशन';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'फ़िंगरप्रिंट, चेहरे या मास्टर पासवर्ड से अनलॉक करने के बाद चुने गए समय तक MÜHÜR बिना पूछे दोबारा भर सकता है, फिर खुद को लॉक कर लेता है। “बंद” होने पर हर बार सत्यापन माँगा जाता है। समय जितना कम, उतना सुरक्षित: कुंजी केवल मेमोरी में रहती है और समय पूरा होते ही मिटा दी जाती है।';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'बंद';
 
   @override
   String afSessionMin(int minutes) {
-    return '$minutes min';
+    return '$minutes मि.';
   }
 
   @override
@@ -1903,4 +1903,8 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get rn130 =>
       '• इंपोर्ट (Pro): Google पासवर्ड मैनेजर, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass और दूसरे ऐप से, या नोट्स/WhatsApp की सूची से अपनी एंट्री एक बार में लाएँ। पहले आप एंट्री देखते हैं।\n• एक्सपोर्ट (Pro): अपनी एंट्री एन्क्रिप्टेड KeePass (.kdbx) फ़ाइल में या ऐसी CSV फ़ाइल में सेव करें जिसे दूसरे ऐप पढ़ सकें।\n• दोनों सेटिंग → बैकअप में मिलेंगे।';
+
+  @override
+  String get rn140 =>
+      '• ऑटोफ़िल अब ज़्यादा आसान: साइन-इन फ़ील्ड पर टैप करने पर MÜHÜR आपके चालू ऐप के ऊपर एक छोटे कार्ड के रूप में खुलता है, आपको ऐप छोड़ना नहीं पड़ता।\n• बायोमेट्रिक अनलॉक अपने-आप खुलता है, और एक स्पष्ट मिलान होने पर यूज़रनेम व पासवर्ड तुरंत भर जाते हैं।\n• नई सेटिंग “ऑटोफ़िल सेशन” (सेटिंग्स → सुरक्षा): अनलॉक के बाद MÜHÜR 30 से., 1 मि. या 5 मि. तक बिना पूछे दोबारा भर सकता है। डिफ़ॉल्ट: बंद।';
 }

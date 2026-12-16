@@ -1433,18 +1433,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wenn aktiv, erscheint beim Tippen auf ein Anmeldefeld in Apps und im Browser der Vorschlag „MÜHÜR“. Tippen Sie darauf, entsperren Sie den Tresor und wählen Sie den Eintrag; Benutzername und Passwort werden eingetragen.\n\nIn Chrome zusätzlich: Chrome → Einstellungen → Autofill-Dienste → „Mit einem anderen Dienst automatisch ausfüllen“ aktivieren.';
 
   @override
-  String get afSessionTitle => 'Autofill session';
+  String get afSessionTitle => 'Autofill-Sitzung';
 
   @override
   String get afSessionHint =>
-      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+      'Nach dem Entsperren per Fingerabdruck, Gesicht oder Master-Passwort kann MÜHÜR für die gewählte Zeit ohne Nachfrage erneut ausfüllen und sperrt sich danach selbst. „Aus“ fragt jedes Mal. Kürzer ist sicherer: Der Schlüssel liegt nur im Arbeitsspeicher und wird nach Ablauf gelöscht.';
 
   @override
-  String get afSessionOff => 'Off';
+  String get afSessionOff => 'Aus';
 
   @override
   String afSessionMin(int minutes) {
-    return '$minutes min';
+    return '$minutes Min.';
   }
 
   @override
@@ -1922,4 +1922,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get rn130 =>
       '• Import (Pro): Übernimm deine Einträge in einem Schritt aus Google Passwortmanager, Samsung Pass, Bitwarden, Proton Pass, 1Password, KeePass und anderen oder aus einer Liste in Notizen oder WhatsApp. Du prüfst die Einträge zuerst.\n• Export (Pro): Speichere deine Einträge in einer verschlüsselten KeePass-Datei (.kdbx) oder einer CSV-Datei, die andere Apps lesen können.\n• Beides findest du unter Einstellungen → Backup.';
+
+  @override
+  String get rn140 =>
+      '• Autofill ist komfortabler: Tippst du auf ein Anmeldefeld, öffnet sich MÜHÜR als kleine Karte über der aktuellen App – du verlässt sie nicht mehr.\n• Die biometrische Entsperrung startet von selbst, und bei genau einem eindeutigen Treffer werden Benutzername und Passwort sofort eingetragen.\n• Neue Einstellung „Autofill-Sitzung“ (Einstellungen → Sicherheit): Nach dem Entsperren kann MÜHÜR 30 Sek., 1 Min. oder 5 Min. lang ohne Nachfrage erneut ausfüllen. Standard: Aus.';
 }
