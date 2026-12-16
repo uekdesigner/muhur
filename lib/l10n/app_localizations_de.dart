@@ -1433,6 +1433,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wenn aktiv, erscheint beim Tippen auf ein Anmeldefeld in Apps und im Browser der Vorschlag „MÜHÜR“. Tippen Sie darauf, entsperren Sie den Tresor und wählen Sie den Eintrag; Benutzername und Passwort werden eingetragen.\n\nIn Chrome zusätzlich: Chrome → Einstellungen → Autofill-Dienste → „Mit einem anderen Dienst automatisch ausfüllen“ aktivieren.';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => 'Autofill';
 
   @override

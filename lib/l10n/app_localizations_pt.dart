@@ -1430,6 +1430,21 @@ class AppLocalizationsPt extends AppLocalizations {
       'Quando ativado, a sugestão “MÜHÜR” aparece ao tocar em um campo de login em apps e no navegador. Toque nela, desbloqueie o cofre e escolha o registro; o usuário e a senha são preenchidos.\n\nNo Chrome ative também: Chrome → Configurações → Serviços de preenchimento automático → “Preencher automaticamente com outro serviço”.';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => 'Preenchimento automático';
 
   @override

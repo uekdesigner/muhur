@@ -2572,6 +2572,30 @@ abstract class AppLocalizations {
   /// **'When on, a “MÜHÜR” suggestion appears when you tap a sign-in field in apps and the browser. Tap it, unlock your vault and pick the entry; the username and password are filled in.\n\nIn Chrome also turn on: Chrome → Settings → Autofill services → “Autofill using another service”.'**
   String get afSettingHint;
 
+  /// No description provided for @afSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Autofill session'**
+  String get afSessionTitle;
+
+  /// No description provided for @afSessionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.'**
+  String get afSessionHint;
+
+  /// No description provided for @afSessionOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get afSessionOff;
+
+  /// No description provided for @afSessionMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String afSessionMin(int minutes);
+
   /// No description provided for @proFeatAutofill.
   ///
   /// In en, this message translates to:

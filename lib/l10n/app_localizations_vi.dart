@@ -1409,6 +1409,21 @@ class AppLocalizationsVi extends AppLocalizations {
       'Khi bật, gợi ý “MÜHÜR” xuất hiện khi bạn chạm vào ô đăng nhập trong ứng dụng và trình duyệt. Chạm vào, mở két và chọn mục; tên người dùng và mật khẩu sẽ được điền.\n\nTrong Chrome hãy bật thêm: Chrome → Cài đặt → Dịch vụ tự động điền → “Tự động điền bằng dịch vụ khác”.';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => 'Tự động điền';
 
   @override

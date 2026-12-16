@@ -1425,6 +1425,21 @@ class AppLocalizationsSv extends AppLocalizations {
       'När det är på visas förslaget ”MÜHÜR” när du trycker på ett inloggningsfält i appar och webbläsaren. Tryck på det, lås upp valvet och välj posten; användarnamn och lösenord fylls i.\n\nI Chrome slår du även på: Chrome → Inställningar → Autofylltjänster → ”Autofyll med en annan tjänst”.';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => 'Autofyll';
 
   @override

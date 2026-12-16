@@ -324,6 +324,12 @@ class AuthService {
     _dek = key;
   }
 
+  /// Otomatik doldurma oturumu: anahtar baytları (yalnızca bellekte tutulur).
+  Future<List<int>> sessionKeyBytes() => dek.extractBytes();
+
+  /// Otomatik doldurma oturumu: bellekteki anahtarla kasayı yeniden açar.
+  Future<void> resumeWithKey(SecretKey key) => _openWith(key);
+
   // ---- Biyometrik ----
 
   /// Telefonda biyometri donanımı var mı? (Ayarlar satırı bunu kullanır.)

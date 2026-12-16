@@ -1367,6 +1367,21 @@ class AppLocalizationsKo extends AppLocalizations {
       '켜면 앱과 브라우저에서 로그인 칸을 탭할 때 “MÜHÜR” 제안이 나타납니다. 탭하고 금고를 연 뒤 항목을 고르면 사용자 이름과 비밀번호가 입력됩니다.\n\nChrome에서는 추가로: Chrome → 설정 → 자동 완성 서비스 → “다른 서비스로 자동 완성”을 켜세요.';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => '자동 완성';
 
   @override

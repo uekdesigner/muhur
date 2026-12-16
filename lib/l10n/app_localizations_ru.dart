@@ -1443,6 +1443,21 @@ class AppLocalizationsRu extends AppLocalizations {
       'Если включено, при нажатии на поле входа в приложении или браузере появляется подсказка «MÜHÜR». Нажмите её, откройте хранилище и выберите запись — логин и пароль будут введены.\n\nВ Chrome также включите: Chrome → Настройки → Сервисы автозаполнения → «Автозаполнение с помощью другого сервиса».';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => 'Автозаполнение';
 
   @override

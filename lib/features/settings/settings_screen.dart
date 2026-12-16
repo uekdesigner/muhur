@@ -54,6 +54,7 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   bool _bioAvailable = false;
   bool _afSupported = false;
+  int _afSession = 0;
   bool _afEnabled = false;
   bool _bioEnabled = false;
   int _autoLock = AppSettings.instance.autoLockSeconds;
@@ -215,6 +216,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  String _afSessionLabel(AppLocalizations t, int s) => s == 0
+      ? t.afSessionOff
+      : s < 60
+      ? t.secondsShort(s)
+      : t.afSessionMin(s ~/ 60);
+
   String _secLabel(AppLocalizations t, int s) =>
       s == 0 ? t.immediately : t.secondsShort(s);
 
@@ -347,10 +354,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _loadAutofill() async {
     final s = await AutofillSettings.status();
+    final secs = await AutofillSettings.sessionSeconds();
     if (!mounted) return;
     setState(() {
       _afSupported = s.supported;
       _afEnabled = s.enabled;
+      _afSession = secs;
     });
   }
 
@@ -594,6 +603,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _helpButton(t, t.afSettingTitle, t.afSettingHint),
                 _switch(_afEnabled, (v) => _setAutofill(v, t)),
               ],
+            ),
+          ),
+        if (_afSupported && _afEnabled)
+          _row(
+            icon: Icons.timer_outlined,
+            title: t.afSessionTitle,
+            trailing: _helpButton(t, t.afSessionTitle, t.afSessionHint),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Wrap(
+                spacing: 8,
+                children: [
+                  for (final s in const [0, 30, 60, 300])
+                    ChoiceChip(
+                      label: Text(_afSessionLabel(t, s)),
+                      selected: _afSession == s,
+                      showCheckmark: false,
+                      backgroundColor: Colors.transparent,
+                      selectedColor: MuhurColors.bronze.withValues(alpha: 0.55),
+                      labelStyle: TextStyle(color: MuhurColors.cream),
+                      side: BorderSide(
+                        color: MuhurColors.bronze.withValues(alpha: 0.6),
+                      ),
+                      onSelected: (_) async {
+                        setState(() => _afSession = s);
+                        await AutofillSettings.setSessionSeconds(s);
+                      },
+                    ),
+                ],
+              ),
             ),
           ),
         Material(

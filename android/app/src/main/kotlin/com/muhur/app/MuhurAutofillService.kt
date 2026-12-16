@@ -64,6 +64,12 @@ class MuhurAutofillService : AutofillService() {
             putParcelableArrayListExtra(AutofillActivity.EXTRA_PASS_IDS, p.passIds)
             putExtra(AutofillActivity.EXTRA_PACKAGE, target)
             putExtra(AutofillActivity.EXTRA_DOMAIN, p.webDomain)
+            putExtra("background_mode", "transparent")
+            putExtra(
+                AutofillActivity.EXTRA_SESSION_SECS,
+                getSharedPreferences("muhur_af", android.content.Context.MODE_PRIVATE)
+                    .getInt("session_secs", 0)
+            )
         }
         val sender = PendingIntent.getActivity(this, ++requestCode, intent, mutableFlags())
             .intentSender
@@ -108,6 +114,7 @@ class MuhurAutofillService : AutofillService() {
             putExtra(AutofillActivity.EXTRA_MODE, AutofillActivity.MODE_SAVE)
             putExtra(AutofillActivity.EXTRA_PACKAGE, target)
             putExtra(AutofillActivity.EXTRA_DOMAIN, p.webDomain)
+            putExtra("background_mode", "transparent")
             putExtra(AutofillActivity.EXTRA_SAVE_USER, p.userValue)
             putExtra(AutofillActivity.EXTRA_SAVE_PASS, pass)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

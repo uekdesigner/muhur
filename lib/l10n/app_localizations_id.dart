@@ -1412,6 +1412,21 @@ class AppLocalizationsId extends AppLocalizations {
       'Jika aktif, saran “MÜHÜR” muncul saat Anda mengetuk kolom masuk di aplikasi dan browser. Ketuk, buka brankas, lalu pilih entri; nama pengguna dan sandi akan terisi.\n\nDi Chrome aktifkan juga: Chrome → Setelan → Layanan isi otomatis → “Isi otomatis menggunakan layanan lain”.';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => 'Isi otomatis';
 
   @override

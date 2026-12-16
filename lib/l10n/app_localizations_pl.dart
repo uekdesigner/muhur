@@ -1439,6 +1439,21 @@ class AppLocalizationsPl extends AppLocalizations {
       'Po włączeniu, gdy dotkniesz pola logowania w aplikacji lub przeglądarce, pojawi się podpowiedź „MÜHÜR”. Dotknij jej, odblokuj sejf i wybierz wpis; nazwa użytkownika i hasło zostaną wpisane.\n\nW Chrome włącz też: Chrome → Ustawienia → Usługi autouzupełniania → „Autouzupełnianie przy użyciu innej usługi”.';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => 'Autouzupełnianie';
 
   @override

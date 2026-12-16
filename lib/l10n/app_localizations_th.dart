@@ -1399,6 +1399,21 @@ class AppLocalizationsTh extends AppLocalizations {
       'เมื่อเปิดใช้ คำแนะนำ “MÜHÜR” จะปรากฏเมื่อคุณแตะช่องเข้าสู่ระบบในแอปและเบราว์เซอร์ แตะแล้วเปิดตู้เซฟและเลือกรายการ ชื่อผู้ใช้และรหัสผ่านจะถูกกรอกให้\n\nใน Chrome ให้เปิดเพิ่มเติม: Chrome → การตั้งค่า → บริการป้อนข้อความอัตโนมัติ → “ป้อนข้อความอัตโนมัติโดยใช้บริการอื่น”';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => 'กรอกอัตโนมัติ';
 
   @override

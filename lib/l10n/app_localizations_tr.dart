@@ -1411,6 +1411,21 @@ class AppLocalizationsTr extends AppLocalizations {
       'Açınca uygulamalarda ve tarayıcıda giriş alanına dokunduğunuzda “MÜHÜR” önerisi çıkar. Dokunun, kasanızı açın ve kaydı seçin; kullanıcı adı ve şifre yerine yazılır.\n\nChrome\'da ayrıca: Chrome → Ayarlar → Otomatik doldurma hizmetleri → “Başka bir hizmet kullanarak otomatik doldur” seçeneğini açın.';
 
   @override
+  String get afSessionTitle => 'Doldurma oturumu';
+
+  @override
+  String get afSessionHint =>
+      'Parmak izi, yüz ya da ana parola ile kilidi açtıktan sonra seçilen süre boyunca MÜHÜR tekrar sormadan doldurabilir, süre dolunca kendini kilitler. “Kapalı” her seferinde doğrulama ister. Süre kısaldıkça daha güvenlidir: anahtar yalnızca bellekte tutulur ve süre dolunca silinir.';
+
+  @override
+  String get afSessionOff => 'Kapalı';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
   String get proFeatAutofill => 'Otomatik doldurma';
 
   @override

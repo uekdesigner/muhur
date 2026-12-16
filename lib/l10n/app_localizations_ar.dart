@@ -1437,6 +1437,21 @@ class AppLocalizationsAr extends AppLocalizations {
       'عند التفعيل يظهر اقتراح «MÜHÜR» عند النقر على حقل تسجيل الدخول في التطبيقات والمتصفح. انقر عليه وافتح خزنتك واختر السجل؛ فيُملأ اسم المستخدم وكلمة المرور.\n\nفي Chrome فعّل أيضًا: Chrome ← الإعدادات ← خدمات الملء التلقائي ← «الملء التلقائي باستخدام خدمة أخرى».';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => 'الملء التلقائي';
 
   @override

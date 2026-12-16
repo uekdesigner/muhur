@@ -55,6 +55,7 @@ class AutofillActivity : MainActivity() {
                                 "package" to pkg,
                                 "domain" to intent.getStringExtra(EXTRA_DOMAIN),
                                 "appLabel" to appLabel(pkg),
+                                "sessionSeconds" to intent.getIntExtra(EXTRA_SESSION_SECS, 0),
                                 "username" to intent.getStringExtra(EXTRA_SAVE_USER),
                                 "password" to intent.getStringExtra(EXTRA_SAVE_PASS),
                             )
@@ -67,6 +68,17 @@ class AutofillActivity : MainActivity() {
                             call.argument<String>("password"),
                             call.argument<String>("toast"),
                         )
+                    }
+                    "sessionStart" -> {
+                        val bytes = call.argument<ByteArray>("key")
+                        val secs = call.argument<Int>("seconds") ?: 0
+                        if (bytes != null) AutofillSession.start(bytes, secs)
+                        result.success(null)
+                    }
+                    "sessionGet" -> result.success(AutofillSession.get())
+                    "sessionClear" -> {
+                        AutofillSession.clear()
+                        result.success(null)
                     }
                     "cancel" -> {
                         result.success(null)
@@ -130,5 +142,6 @@ class AutofillActivity : MainActivity() {
         const val EXTRA_DOMAIN = "muhur.domain"
         const val EXTRA_SAVE_USER = "muhur.saveUser"
         const val EXTRA_SAVE_PASS = "muhur.savePass"
+        const val EXTRA_SESSION_SECS = "muhur.sessionSecs"
     }
 }

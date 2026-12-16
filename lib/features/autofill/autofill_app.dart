@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:cryptography/cryptography.dart' show SecretKey;
 
 import '../../core/constants/app_theme.dart';
 import '../../core/crypto/crypto_service.dart';
@@ -82,6 +83,7 @@ class _AutofillFlowState extends State<_AutofillFlow> {
   String? _savePass;
   bool? _exists;
   bool _unlocked = false;
+  int _sessionSecs = 0;
 
   @override
   void initState() {
@@ -95,6 +97,17 @@ class _AutofillFlowState extends State<_AutofillFlow> {
       req = await _channel.invokeMapMethod<String, Object?>('request') ?? req;
     } catch (_) {}
     final exists = await _auth.vaultExists();
+    // Doldurma oturumu: süre dolmadıysa kilit açma adımı atlanır.
+    final secs = (req['sessionSeconds'] as int?) ?? 0;
+    final fill = (req['mode'] as String? ?? 'fill') == 'fill';
+    var resumed = false;
+    if (secs > 0 && fill && exists && Entitlements.instance.isPro) {
+      resumed = await _resumeSession();
+    } else if (secs == 0) {
+      try {
+        await _channel.invokeMethod('sessionClear');
+      } catch (_) {}
+    }
     if (!mounted) return;
     setState(() {
       _mode = req['mode'] as String? ?? 'fill';
@@ -104,17 +117,75 @@ class _AutofillFlowState extends State<_AutofillFlow> {
       _saveUser = req['username'] as String?;
       _savePass = req['password'] as String?;
       _exists = exists;
+      _sessionSecs = fill ? secs : 0;
+      _unlocked = resumed;
     });
+  }
+
+  Future<bool> _resumeSession() async {
+    try {
+      final bytes = await _channel.invokeMethod<Uint8List>('sessionGet');
+      if (bytes == null) return false;
+      await _auth.resumeWithKey(SecretKey(bytes));
+      return true;
+    } catch (_) {
+      try {
+        await _channel.invokeMethod('sessionClear');
+      } catch (_) {}
+      return false;
+    }
+  }
+
+  Future<void> _startSession() async {
+    if (_sessionSecs <= 0) return;
+    try {
+      final bytes = Uint8List.fromList(await _auth.sessionKeyBytes());
+      await _channel.invokeMethod('sessionStart', {
+        'key': bytes,
+        'seconds': _sessionSecs,
+      });
+    } catch (_) {}
   }
 
   @override
   Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    return Stack(
+      children: [
+        // Soluk arka plan: dokununca doldurma iptal olur.
+        Positioned.fill(
+          child: GestureDetector(
+            onTap: _cancel,
+            child: const ColoredBox(color: Color(0x73000000)),
+          ),
+        ),
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: SizedBox(
+            height: h * 0.62,
+            child: ClipRRect(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(20),
+              ),
+              child: _content(context),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _content(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     if (_exists == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!_exists!) {
-      return _Message(icon: Icons.lock_outline, title: t.appName, body: t.afNoVault);
+      return _Message(
+        icon: Icons.lock_outline,
+        title: t.appName,
+        body: t.afNoVault,
+      );
     }
     if (!Entitlements.instance.isPro) {
       return _Message(
@@ -126,7 +197,11 @@ class _AutofillFlowState extends State<_AutofillFlow> {
     if (!_unlocked) {
       return UnlockScreen(
         auth: _auth,
-        onDone: () => setState(() => _unlocked = true),
+        onDone: () async {
+          await _startSession();
+          if (mounted) setState(() => _unlocked = true);
+        },
+        autoBiometric: true,
       );
     }
     final pass = _savePass;
@@ -209,7 +284,10 @@ class _Picker extends StatefulWidget {
 }
 
 class _PickerState extends State<_Picker> {
-  late final VaultRepository _repo = VaultRepository(widget.auth, CryptoService());
+  late final VaultRepository _repo = VaultRepository(
+    widget.auth,
+    CryptoService(),
+  );
   final _q = TextEditingController();
   List<VaultEntry> _all = [];
   List<VaultEntry> _matches = [];
@@ -248,11 +326,24 @@ class _PickerState extends State<_Picker> {
     ]..removeWhere((x) => x.$2 == 0);
     scored.sort((a, b) => b.$2.compareTo(a.$2));
     if (!mounted) return;
+    // Tek ve güçlü eşleşme (ya da bu hedef için daha önce seçilmiş kayıt)
+    // varsa liste göstermeden doğrudan doldurulur.
+    final first = scored.isEmpty ? null : scored.first;
+    final auto =
+        first != null &&
+        (first.$2 >= 1000 || (scored.length == 1 && first.$2 >= 70));
     setState(() {
       _all = all;
       _matches = [for (final x in scored) x.$1];
-      _loading = false;
+      _loading = auto;
     });
+    if (auto && first != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        await _pick(first.$1);
+        // Doldurma yapılamadıysa (ör. kayıtta giriş bilgisi yok) liste açılır.
+        if (mounted) setState(() => _loading = false);
+      });
+    }
   }
 
   Future<void> _pick(VaultEntry e) async {
@@ -265,7 +356,8 @@ class _PickerState extends State<_Picker> {
     if (login.username == null && login.password == null) {
       if (!mounted) return;
       setState(() => _busy = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.afNoLogin)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(t.afNoLogin)));
       return;
     }
     await AutofillLinks.remember(_target, id);
@@ -400,7 +492,10 @@ class _SaveScreen extends StatefulWidget {
 }
 
 class _SaveScreenState extends State<_SaveScreen> {
-  late final VaultRepository _repo = VaultRepository(widget.auth, CryptoService());
+  late final VaultRepository _repo = VaultRepository(
+    widget.auth,
+    CryptoService(),
+  );
   late final _title = TextEditingController(text: _defaultTitle());
   late final _user = TextEditingController(text: widget.username ?? '');
   List<Category> _cats = [];
@@ -447,7 +542,8 @@ class _SaveScreenState extends State<_SaveScreen> {
     for (final e in all) {
       final id = e.id;
       if (id == null) continue;
-      final related = id == linked ||
+      final related =
+          id == linked ||
           matchScore(e, domain: widget.domain, package: pkg) >= 50;
       if (!related) continue;
       final fields = await _repo.fields(id);
@@ -487,7 +583,8 @@ class _SaveScreenState extends State<_SaveScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _busy = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.afSaveFailed)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(t.afSaveFailed)));
     }
   }
 
@@ -522,12 +619,19 @@ class _SaveScreenState extends State<_SaveScreen> {
           categoryId: cat.id,
           title: title.isNotEmpty
               ? title
-              : (widget.domain ?? widget.appLabel ?? widget.package ?? t.appName),
+              : (widget.domain ??
+                    widget.appLabel ??
+                    widget.package ??
+                    t.appName),
           domain: widget.domain,
         ),
         [
           if (user.isNotEmpty)
-            FieldData(key: keys.$1, label: labelOf(keys.$1, t.fieldUsername), value: user),
+            FieldData(
+              key: keys.$1,
+              label: labelOf(keys.$1, t.fieldUsername),
+              value: user,
+            ),
           FieldData(
             key: keys.$2,
             label: labelOf(keys.$2, t.fieldPassword),
@@ -573,7 +677,10 @@ class _SaveScreenState extends State<_SaveScreen> {
               children: [
                 if (_busy) const LinearProgressIndicator(),
                 if (existing != null && _same) ...[
-                  _note(Icons.check_circle_outline, t.afSaveSame(existing.title)),
+                  _note(
+                    Icons.check_circle_outline,
+                    t.afSaveSame(existing.title),
+                  ),
                   const SizedBox(height: 16),
                   FilledButton.icon(
                     onPressed: _cancel,
@@ -629,12 +736,16 @@ class _SaveScreenState extends State<_SaveScreen> {
                     decoration: InputDecoration(
                       labelText: t.fieldPassword,
                       suffixIcon: IconButton(
-                        icon: Icon(_show ? Icons.visibility_off : Icons.visibility),
+                        icon: Icon(
+                          _show ? Icons.visibility_off : Icons.visibility,
+                        ),
                         onPressed: () => setState(() => _show = !_show),
                       ),
                     ),
                     child: Text(
-                      _show ? widget.password : '•' * widget.password.length.clamp(6, 16).toInt(),
+                      _show
+                          ? widget.password
+                          : '•' * widget.password.length.clamp(6, 16).toInt(),
                       style: TextStyle(color: MuhurColors.cream),
                     ),
                   ),
@@ -656,7 +767,10 @@ class _SaveScreenState extends State<_SaveScreen> {
       Icon(icon, color: MuhurColors.bronzeLight),
       const SizedBox(width: 12),
       Expanded(
-        child: Text(text, style: TextStyle(color: MuhurColors.cream, height: 1.4)),
+        child: Text(
+          text,
+          style: TextStyle(color: MuhurColors.cream, height: 1.4),
+        ),
       ),
     ],
   );

@@ -1428,6 +1428,21 @@ class AppLocalizationsNl extends AppLocalizations {
       'Als dit aan staat, verschijnt de suggestie ‘MÜHÜR’ wanneer je op een inlogveld in een app of de browser tikt. Tik erop, ontgrendel de kluis en kies het item; gebruikersnaam en wachtwoord worden ingevuld.\n\nZet in Chrome ook aan: Chrome → Instellingen → Services voor automatisch invullen → ‘Automatisch invullen via een andere service’.';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => 'Automatisch invullen';
 
   @override

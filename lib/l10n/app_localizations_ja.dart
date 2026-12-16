@@ -1361,6 +1361,21 @@ class AppLocalizationsJa extends AppLocalizations {
       'オンにすると、アプリやブラウザのログイン欄をタップしたときに「MÜHÜR」の候補が表示されます。タップして金庫を開き、項目を選ぶとユーザー名とパスワードが入力されます。\n\nChrome では次もオンにしてください：Chrome → 設定 → 自動入力サービス →「別のサービスを使用して自動入力」。';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => '自動入力';
 
   @override

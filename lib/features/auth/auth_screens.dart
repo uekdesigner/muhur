@@ -242,9 +242,17 @@ class _SetupScreenState extends State<SetupScreen> {
 // Kilit açma (ana giriş ekranı)
 // ---------------------------------------------------------------------------
 class UnlockScreen extends StatefulWidget {
-  const UnlockScreen({super.key, required this.auth, required this.onDone});
+  const UnlockScreen({
+    super.key,
+    required this.auth,
+    required this.onDone,
+    this.autoBiometric = false,
+  });
   final AuthService auth;
   final VoidCallback onDone;
+
+  /// Otomatik doldurma: ekran açılınca biyometrik sorgu kendiliğinden başlar.
+  final bool autoBiometric;
   @override
   State<UnlockScreen> createState() => _UnlockScreenState();
 }
@@ -284,8 +292,9 @@ class _UnlockScreenState extends State<UnlockScreen> {
       _bioEnabled = enabled;
       _bioGraceDays = enabled ? ent.biometricGraceDaysLeft : null;
     });
-    // Biyometrik sorgu artık otomatik açılmaz; kullanıcı parmak izi
-    // butonuna dokununca başlar.
+    // Normal girişte biyometrik sorgu butona dokununca başlar; otomatik
+    // doldurmada kendiliğinden açılır.
+    if (enabled && widget.autoBiometric) _bio();
   }
 
   Future<void> _bio() async {

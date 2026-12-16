@@ -1420,6 +1420,21 @@ class AppLocalizationsHi extends AppLocalizations {
       'चालू करने पर ऐप्स और ब्राउज़र में लॉगिन फ़ील्ड पर टैप करते ही “MÜHÜR” सुझाव दिखता है। उस पर टैप करें, तिजोरी खोलें और एंट्री चुनें; यूज़रनेम और पासवर्ड भर जाते हैं।\n\nChrome में यह भी चालू करें: Chrome → सेटिंग → ऑटोफ़िल सेवाएँ → “किसी दूसरी सेवा से ऑटोफ़िल करें”।';
 
   @override
+  String get afSessionTitle => 'Autofill session';
+
+  @override
+  String get afSessionHint =>
+      'After you unlock with your fingerprint, face or master password, MÜHÜR can fill in again for the chosen time without asking, then locks itself. “Off” asks every time. A shorter time is safer: the key is kept only in memory and wiped when the time is up.';
+
+  @override
+  String get afSessionOff => 'Off';
+
+  @override
+  String afSessionMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
   String get proFeatAutofill => 'ऑटोफ़िल';
 
   @override

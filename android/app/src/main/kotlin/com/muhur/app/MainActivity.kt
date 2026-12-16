@@ -165,6 +165,17 @@ open class MainActivity : FlutterFragmentActivity() {
                             )
                         }
                     }
+                    "getSession" -> result.success(
+                        getSharedPreferences("muhur_af", Context.MODE_PRIVATE)
+                            .getInt("session_secs", 0)
+                    )
+                    "setSession" -> {
+                        val s = (call.arguments as? Int) ?: 0
+                        val ok = if (s == 30 || s == 60 || s == 300) s else 0
+                        getSharedPreferences("muhur_af", Context.MODE_PRIVATE)
+                            .edit().putInt("session_secs", ok).apply()
+                        result.success(null)
+                    }
                     "disable" -> {
                         if (Build.VERSION.SDK_INT >= 26) {
                             getSystemService(android.view.autofill.AutofillManager::class.java)

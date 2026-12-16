@@ -38,4 +38,19 @@ class AutofillSettings {
       return false;
     }
   }
+
+  /// Doldurma oturumu süresi (sn). 0: kapalı.
+  static Future<int> sessionSeconds() async {
+    try {
+      return await _ch.invokeMethod<int>('getSession') ?? 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  static Future<void> setSessionSeconds(int seconds) async {
+    try {
+      await _ch.invokeMethod<void>('setSession', seconds);
+    } catch (_) {}
+  }
 }
