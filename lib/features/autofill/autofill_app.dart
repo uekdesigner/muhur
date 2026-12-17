@@ -326,12 +326,10 @@ class _PickerState extends State<_Picker> {
     ]..removeWhere((x) => x.$2 == 0);
     scored.sort((a, b) => b.$2.compareTo(a.$2));
     if (!mounted) return;
-    // Tek ve güçlü eşleşme (ya da bu hedef için daha önce seçilmiş kayıt)
-    // varsa liste göstermeden doğrudan doldurulur.
+    // Yalnızca tek ve güçlü bir eşleşme varsa liste göstermeden doldurulur.
+    // Birden fazla hesap varsa liste açılır; daha önce seçilen kayıt en üstte durur.
     final first = scored.isEmpty ? null : scored.first;
-    final auto =
-        first != null &&
-        (first.$2 >= 1000 || (scored.length == 1 && first.$2 >= 70));
+    final auto = first != null && scored.length == 1 && first.$2 >= 70;
     setState(() {
       _all = all;
       _matches = [for (final x in scored) x.$1];
