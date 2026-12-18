@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -311,7 +309,9 @@ class _ImportScreenState extends State<ImportScreen> {
     final d = await Clipboard.getData(Clipboard.kTextPlain);
     final v = d?.text ?? '';
     if (v.isEmpty || !mounted) return;
-    setState(() => _paste.text = _paste.text.isEmpty ? v : '${_paste.text}\n$v');
+    setState(
+      () => _paste.text = _paste.text.isEmpty ? v : '${_paste.text}\n$v',
+    );
   }
 
   Future<void> _fromPaste() async {
@@ -322,9 +322,8 @@ class _ImportScreenState extends State<ImportScreen> {
     );
   }
 
-  int get _selectedCount => _items
-      .where((i) => i.selected && i.status != ImportStatus.same)
-      .length;
+  int get _selectedCount =>
+      _items.where((i) => i.selected && i.status != ImportStatus.same).length;
 
   Future<void> _commit() async {
     final t = AppLocalizations.of(context)!;
@@ -359,7 +358,9 @@ class _ImportScreenState extends State<ImportScreen> {
       animationStyle: Motion.style,
       builder: (c) => ScrollDialog(
         title: Text(t.importDoneTitle),
-        content: Text('${t.importDoneBody(r.added, r.updated, r.skipped)}$warn'),
+        content: Text(
+          '${t.importDoneBody(r.added, r.updated, r.skipped)}$warn',
+        ),
         actions: [
           RoundIconButton(
             icon: Icons.check,
@@ -386,14 +387,12 @@ class _ImportScreenState extends State<ImportScreen> {
       canPop: !_busy,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(
-            switch (_step) {
-              _Step.intro => t.importTitle,
-              _Step.paste => t.importPasteTitle,
-              _Step.mapping => t.importMapTitle,
-              _Step.review => t.importReviewTitle,
-            },
-          ),
+          title: Text(switch (_step) {
+            _Step.intro => t.importTitle,
+            _Step.paste => t.importPasteTitle,
+            _Step.mapping => t.importMapTitle,
+            _Step.review => t.importReviewTitle,
+          }),
         ),
         body: body,
         bottomNavigationBar: _step == _Step.review ? _bottom(t) : null,
@@ -419,7 +418,11 @@ class _ImportScreenState extends State<ImportScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Icon(Icons.move_to_inbox_outlined, size: 56, color: MuhurColors.bronzeLight),
+        Icon(
+          Icons.move_to_inbox_outlined,
+          size: 56,
+          color: MuhurColors.bronzeLight,
+        ),
         const SizedBox(height: 16),
         Text(t.importIntro, style: _text),
         const SizedBox(height: 20),
@@ -434,7 +437,10 @@ class _ImportScreenState extends State<ImportScreen> {
           icon: const Icon(Icons.content_paste),
           label: Text(t.importPaste),
         ),
-        if (_busy) ...[const SizedBox(height: 12), const LinearProgressIndicator()],
+        if (_busy) ...[
+          const SizedBox(height: 12),
+          const LinearProgressIndicator(),
+        ],
         if (_opening) ...[
           const SizedBox(height: 8),
           Text(t.importOpening, style: _text, textAlign: TextAlign.center),
@@ -488,13 +494,18 @@ class _ImportScreenState extends State<ImportScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: FilledButton(
-              onPressed: _busy || _paste.text.trim().isEmpty ? null : _fromPaste,
+              onPressed: _busy || _paste.text.trim().isEmpty
+                  ? null
+                  : _fromPaste,
               child: Text(t.importNext),
             ),
           ),
         ],
       ),
-      if (_busy) ...[const SizedBox(height: 12), const LinearProgressIndicator()],
+      if (_busy) ...[
+        const SizedBox(height: 12),
+        const LinearProgressIndicator(),
+      ],
     ],
   );
 
@@ -510,7 +521,9 @@ class _ImportScreenState extends State<ImportScreen> {
 
   Widget _mappingView(AppLocalizations t) {
     final width = _width;
-    final header = _hasHeader && _rows.isNotEmpty ? _rows.first : const <String>[];
+    final header = _hasHeader && _rows.isNotEmpty
+        ? _rows.first
+        : const <String>[];
     final sampleAt = _hasHeader ? 1 : 0;
     final sample = _rows.length > sampleAt ? _rows[sampleAt] : const <String>[];
     final ok = isUsable(_map);
@@ -544,7 +557,8 @@ class _ImportScreenState extends State<ImportScreen> {
             ),
             trailing: DropdownButton<ImportColumn>(
               value: _map[i],
-              onChanged: (v) => setState(() => _map[i] = v ?? ImportColumn.ignore),
+              onChanged: (v) =>
+                  setState(() => _map[i] = v ?? ImportColumn.ignore),
               items: [
                 for (final c in manualColumns)
                   DropdownMenuItem(value: c, child: Text(_colName(t, c))),
@@ -638,7 +652,10 @@ class _ImportScreenState extends State<ImportScreen> {
   Widget _tile(AppLocalizations t, ImportItem it, bool selectable) {
     final sub = [
       if ((it.username ?? '').isNotEmpty) it.username!,
-      if (it.domain != null) it.domain! else if (it.package != null) it.package!,
+      if (it.domain != null)
+        it.domain!
+      else if (it.package != null)
+        it.package!,
     ].join(' · ');
     Category? cat;
     for (final c in _cats) {

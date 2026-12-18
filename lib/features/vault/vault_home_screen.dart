@@ -13,6 +13,7 @@ import 'backup_reminder_banner.dart';
 import 'category_globe.dart';
 import 'entry_detail_screen.dart';
 import 'entry_edit_screen.dart';
+import 'entry_subtitle.dart';
 import 'health_dialog.dart';
 import 'stats_panel.dart';
 import 'trash_screen.dart';
@@ -369,9 +370,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> {
                                 color: MuhurColors.bronzeLight,
                               ),
                               title: Text(e.title),
-                              subtitle: e.domain == null
-                                  ? null
-                                  : Text(e.domain!),
+                              subtitle: EntrySubtitle(entry: e, repo: _repo),
                               trailing: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [

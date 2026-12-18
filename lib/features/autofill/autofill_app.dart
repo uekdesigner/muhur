@@ -15,6 +15,7 @@ import '../../core/widgets/tablet_frame.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_screens.dart';
 import '../auth/auth_service.dart';
+import '../vault/entry_subtitle.dart';
 import '../vault/field_catalog.dart';
 import '../vault/vault_models.dart';
 import '../vault/vault_repository.dart';
@@ -149,7 +150,15 @@ class _AutofillFlowState extends State<_AutofillFlow> {
 
   @override
   Widget build(BuildContext context) {
-    final h = MediaQuery.of(context).size.height;
+    final mq = MediaQuery.of(context);
+    // Klavye açılınca pencere klavyenin üstüne kayar, üzerine binmez.
+    final inset = mq.viewInsets.bottom;
+    final room = mq.size.height - inset - mq.padding.top - 12;
+    // Ana parola sorulurken küçük bir pencere; açılınca kayıt listesi.
+    final asking = _exists == true && Entitlements.instance.isPro && !_unlocked;
+    final want = asking ? 260.0 : mq.size.height * 0.62;
+    var height = want < room ? want : room;
+    if (height < 160) height = 160;
     return Stack(
       children: [
         // Soluk arka plan: dokununca doldurma iptal olur.
@@ -159,15 +168,25 @@ class _AutofillFlowState extends State<_AutofillFlow> {
             child: const ColoredBox(color: Color(0x73000000)),
           ),
         ),
-        Align(
-          alignment: Alignment.bottomCenter,
-          child: SizedBox(
-            height: h * 0.62,
-            child: ClipRRect(
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(20),
+        AnimatedPadding(
+          duration: const Duration(milliseconds: 160),
+          curve: Curves.easeOut,
+          padding: EdgeInsets.only(bottom: inset),
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: SizedBox(
+              height: height,
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(20),
+                ),
+                // Klavye payı yukarıda verildi; içteki ekranlar ayrıca küçülmesin.
+                child: MediaQuery.removeViewInsets(
+                  context: context,
+                  removeBottom: true,
+                  child: _content(context),
+                ),
               ),
-              child: _content(context),
             ),
           ),
         ),
@@ -202,6 +221,7 @@ class _AutofillFlowState extends State<_AutofillFlow> {
           if (mounted) setState(() => _unlocked = true);
         },
         autoBiometric: true,
+        compact: true,
       );
     }
     final pass = _savePass;
@@ -335,9 +355,10 @@ class _PickerState extends State<_Picker> {
       _matches = [for (final x in scored) x.$1];
       _loading = auto;
     });
-    if (auto && first != null) {
+    final pick = auto ? first : null;
+    if (pick != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
-        await _pick(first.$1);
+        await _pick(pick.$1);
         // Doldurma yapılamadıysa (ör. kayıtta giriş bilgisi yok) liste açılır.
         if (mounted) setState(() => _loading = false);
       });
@@ -461,7 +482,7 @@ class _PickerState extends State<_Picker> {
   Widget _tile(VaultEntry e) => ListTile(
     leading: Icon(Icons.vpn_key_outlined, color: MuhurColors.bronzeLight),
     title: Text(e.title, style: TextStyle(color: MuhurColors.cream)),
-    subtitle: e.domain == null ? null : Text(e.domain!),
+    subtitle: EntrySubtitle(entry: e, repo: _repo),
     onTap: _busy ? null : () => _pick(e),
   );
 }

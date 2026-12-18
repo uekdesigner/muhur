@@ -247,18 +247,24 @@ class UnlockScreen extends StatefulWidget {
     required this.auth,
     required this.onDone,
     this.autoBiometric = false,
+    this.compact = false,
   });
   final AuthService auth;
   final VoidCallback onDone;
 
   /// Otomatik doldurma: ekran açılınca biyometrik sorgu kendiliğinden başlar.
   final bool autoBiometric;
+
+  /// Otomatik doldurma penceresi için kısa giriş: dil düğmesi, bilgi ve
+  /// "Parolamı unuttum" yok; giriş, şifre alanındaki ok düğmesiyle yapılır.
+  final bool compact;
   @override
   State<UnlockScreen> createState() => _UnlockScreenState();
 }
 
 class _UnlockScreenState extends State<UnlockScreen> {
   final _pw = TextEditingController();
+  final _focus = FocusNode();
   bool _show = false;
   bool _busy = false;
   bool _bioEnabled = false;
@@ -276,6 +282,7 @@ class _UnlockScreenState extends State<UnlockScreen> {
   @override
   void dispose() {
     _pw.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -294,7 +301,11 @@ class _UnlockScreenState extends State<UnlockScreen> {
     });
     // Normal girişte biyometrik sorgu butona dokununca başlar; otomatik
     // doldurmada kendiliğinden açılır.
-    if (enabled && widget.autoBiometric) _bio();
+    if (enabled && widget.autoBiometric) await _bio();
+    // Kısa girişte parmak izi yoksa ya da vazgeçildiyse klavye hemen açılır.
+    if (widget.compact && mounted && !widget.auth.isUnlocked) {
+      _focus.requestFocus();
+    }
   }
 
   Future<void> _bio() async {
@@ -412,10 +423,112 @@ class _UnlockScreenState extends State<UnlockScreen> {
     );
   }
 
+  /// Otomatik doldurma penceresindeki kısa giriş (yedekten geri yükleme
+  /// penceresi gibi): mühür, şifre alanı (göster / gir oku), parmak izi.
+  Widget _compactView(AppLocalizations t, ThemeData theme) => Scaffold(
+    body: MuhurBackground(
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const MuhurSeal(size: 72),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _pw,
+                        focusNode: _focus,
+                        obscureText: !_show,
+                        enableSuggestions: false,
+                        autocorrect: false,
+                        textInputAction: TextInputAction.go,
+                        onChanged: (_) => setState(() {}),
+                        onSubmitted: (_) {
+                          if (_canSubmit) _submit();
+                        },
+                        decoration: InputDecoration(
+                          labelText: t.masterPassword,
+                          suffixIcon: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                tooltip: _show ? t.hideValue : t.showValue,
+                                icon: Icon(
+                                  _show
+                                      ? Icons.visibility_off
+                                      : Icons.visibility,
+                                ),
+                                onPressed: () => setState(() => _show = !_show),
+                              ),
+                              IconButton(
+                                tooltip: t.login,
+                                onPressed: _canSubmit ? _submit : null,
+                                icon: _busy
+                                    ? const SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
+                                      )
+                                    : Icon(
+                                        Icons.arrow_forward,
+                                        color: _canSubmit
+                                            ? MuhurColors.bronzeLight
+                                            : null,
+                                      ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (_bioEnabled) ...[
+                      const SizedBox(width: 10),
+                      IconButton.outlined(
+                        onPressed: _busy ? null : _bio,
+                        icon: const Icon(Icons.fingerprint),
+                      ),
+                    ],
+                  ],
+                ),
+                if (_error != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    _error!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: theme.colorScheme.error),
+                  ),
+                ],
+                if (_bioGraceDays != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    t.bioGraceWarn(t.daysCount(_bioGraceDays!)),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.amber.shade200,
+                      fontSize: 12,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    if (widget.compact) return _compactView(t, theme);
     return Scaffold(
       body: MuhurBackground(
         showLanguageButton: true,

@@ -2,7 +2,7 @@ name: muhurpm
 description: "Muhur - password manager."
 publish_to: 'none'
 
-version: 1.4.0+13
+version: 1.4.0+14
 
 environment:
   sdk: ^3.13.4

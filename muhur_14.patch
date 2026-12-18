@@ -1,0 +1,348 @@
+diff --git a/lib/features/auth/auth_screens.dart b/lib/features/auth/auth_screens.dart
+index 6c0c42c..1dd6337 100644
+--- a/lib/features/auth/auth_screens.dart
++++ b/lib/features/auth/auth_screens.dart
+@@ -247,18 +247,24 @@ class UnlockScreen extends StatefulWidget {
+     required this.auth,
+     required this.onDone,
+     this.autoBiometric = false,
++    this.compact = false,
+   });
+   final AuthService auth;
+   final VoidCallback onDone;
+ 
+   /// Otomatik doldurma: ekran açılınca biyometrik sorgu kendiliğinden başlar.
+   final bool autoBiometric;
++
++  /// Otomatik doldurma penceresi için kısa giriş: dil düğmesi, bilgi ve
++  /// "Parolamı unuttum" yok; giriş, şifre alanındaki ok düğmesiyle yapılır.
++  final bool compact;
+   @override
+   State<UnlockScreen> createState() => _UnlockScreenState();
+ }
+ 
+ class _UnlockScreenState extends State<UnlockScreen> {
+   final _pw = TextEditingController();
++  final _focus = FocusNode();
+   bool _show = false;
+   bool _busy = false;
+   bool _bioEnabled = false;
+@@ -276,6 +282,7 @@ class _UnlockScreenState extends State<UnlockScreen> {
+   @override
+   void dispose() {
+     _pw.dispose();
++    _focus.dispose();
+     super.dispose();
+   }
+ 
+@@ -294,7 +301,11 @@ class _UnlockScreenState extends State<UnlockScreen> {
+     });
+     // Normal girişte biyometrik sorgu butona dokununca başlar; otomatik
+     // doldurmada kendiliğinden açılır.
+-    if (enabled && widget.autoBiometric) _bio();
++    if (enabled && widget.autoBiometric) await _bio();
++    // Kısa girişte parmak izi yoksa ya da vazgeçildiyse klavye hemen açılır.
++    if (widget.compact && mounted && !widget.auth.isUnlocked) {
++      _focus.requestFocus();
++    }
+   }
+ 
+   Future<void> _bio() async {
+@@ -413,9 +424,110 @@ class _UnlockScreenState extends State<UnlockScreen> {
+   }
+ 
+   @override
++  /// Otomatik doldurma penceresindeki kısa giriş (yedekten geri yükleme
++  /// penceresi gibi): mühür, şifre alanı (göster / gir oku), parmak izi.
++  Widget _compactView(AppLocalizations t, ThemeData theme) => Scaffold(
++    body: MuhurBackground(
++      child: Center(
++        child: SingleChildScrollView(
++          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
++          child: ConstrainedBox(
++            constraints: const BoxConstraints(maxWidth: 420),
++            child: Column(
++              mainAxisSize: MainAxisSize.min,
++              children: [
++                const MuhurSeal(size: 72),
++                const SizedBox(height: 16),
++                Row(
++                  children: [
++                    Expanded(
++                      child: TextField(
++                        controller: _pw,
++                        focusNode: _focus,
++                        obscureText: !_show,
++                        enableSuggestions: false,
++                        autocorrect: false,
++                        textInputAction: TextInputAction.go,
++                        onChanged: (_) => setState(() {}),
++                        onSubmitted: (_) {
++                          if (_canSubmit) _submit();
++                        },
++                        decoration: InputDecoration(
++                          labelText: t.masterPassword,
++                          suffixIcon: Row(
++                            mainAxisSize: MainAxisSize.min,
++                            children: [
++                              IconButton(
++                                tooltip: _show ? t.hideValue : t.showValue,
++                                icon: Icon(
++                                  _show ? Icons.visibility_off : Icons.visibility,
++                                ),
++                                onPressed: () => setState(() => _show = !_show),
++                              ),
++                              IconButton(
++                                tooltip: t.login,
++                                onPressed: _canSubmit ? _submit : null,
++                                icon: _busy
++                                    ? const SizedBox(
++                                        width: 20,
++                                        height: 20,
++                                        child: CircularProgressIndicator(
++                                          strokeWidth: 2,
++                                        ),
++                                      )
++                                    : Icon(
++                                        Icons.arrow_forward,
++                                        color: _canSubmit
++                                            ? MuhurColors.bronzeLight
++                                            : null,
++                                      ),
++                              ),
++                            ],
++                          ),
++                        ),
++                      ),
++                    ),
++                    if (_bioEnabled) ...[
++                      const SizedBox(width: 10),
++                      IconButton.outlined(
++                        onPressed: _busy ? null : _bio,
++                        icon: const Icon(Icons.fingerprint),
++                      ),
++                    ],
++                  ],
++                ),
++                if (_error != null) ...[
++                  const SizedBox(height: 10),
++                  Text(
++                    _error!,
++                    textAlign: TextAlign.center,
++                    style: TextStyle(color: theme.colorScheme.error),
++                  ),
++                ],
++                if (_bioGraceDays != null) ...[
++                  const SizedBox(height: 10),
++                  Text(
++                    t.bioGraceWarn(t.daysCount(_bioGraceDays!)),
++                    textAlign: TextAlign.center,
++                    style: TextStyle(
++                      color: Colors.amber.shade200,
++                      fontSize: 12,
++                      height: 1.35,
++                    ),
++                  ),
++                ],
++              ],
++            ),
++          ),
++        ),
++      ),
++    ),
++  );
++
+   Widget build(BuildContext context) {
+     final t = AppLocalizations.of(context)!;
+     final theme = Theme.of(context);
++    if (widget.compact) return _compactView(t, theme);
+     return Scaffold(
+       body: MuhurBackground(
+         showLanguageButton: true,
+diff --git a/lib/features/autofill/autofill_app.dart b/lib/features/autofill/autofill_app.dart
+index e979ead..c5a2a66 100644
+--- a/lib/features/autofill/autofill_app.dart
++++ b/lib/features/autofill/autofill_app.dart
+@@ -15,6 +15,7 @@ import '../../core/widgets/tablet_frame.dart';
+ import '../../l10n/app_localizations.dart';
+ import '../auth/auth_screens.dart';
+ import '../auth/auth_service.dart';
++import '../vault/entry_subtitle.dart';
+ import '../vault/field_catalog.dart';
+ import '../vault/vault_models.dart';
+ import '../vault/vault_repository.dart';
+@@ -149,7 +150,16 @@ class _AutofillFlowState extends State<_AutofillFlow> {
+ 
+   @override
+   Widget build(BuildContext context) {
+-    final h = MediaQuery.of(context).size.height;
++    final mq = MediaQuery.of(context);
++    // Klavye açılınca pencere klavyenin üstüne kayar, üzerine binmez.
++    final inset = mq.viewInsets.bottom;
++    final room = mq.size.height - inset - mq.padding.top - 12;
++    // Ana parola sorulurken küçük bir pencere; açılınca kayıt listesi.
++    final asking =
++        _exists == true && Entitlements.instance.isPro && !_unlocked;
++    final want = asking ? 260.0 : mq.size.height * 0.62;
++    var height = want < room ? want : room;
++    if (height < 160) height = 160;
+     return Stack(
+       children: [
+         // Soluk arka plan: dokununca doldurma iptal olur.
+@@ -159,15 +169,25 @@ class _AutofillFlowState extends State<_AutofillFlow> {
+             child: const ColoredBox(color: Color(0x73000000)),
+           ),
+         ),
+-        Align(
+-          alignment: Alignment.bottomCenter,
+-          child: SizedBox(
+-            height: h * 0.62,
+-            child: ClipRRect(
+-              borderRadius: const BorderRadius.vertical(
+-                top: Radius.circular(20),
++        AnimatedPadding(
++          duration: const Duration(milliseconds: 160),
++          curve: Curves.easeOut,
++          padding: EdgeInsets.only(bottom: inset),
++          child: Align(
++            alignment: Alignment.bottomCenter,
++            child: SizedBox(
++              height: height,
++              child: ClipRRect(
++                borderRadius: const BorderRadius.vertical(
++                  top: Radius.circular(20),
++                ),
++                // Klavye payı yukarıda verildi; içteki ekranlar ayrıca küçülmesin.
++                child: MediaQuery.removeViewInsets(
++                  context: context,
++                  removeBottom: true,
++                  child: _content(context),
++                ),
+               ),
+-              child: _content(context),
+             ),
+           ),
+         ),
+@@ -202,6 +222,7 @@ class _AutofillFlowState extends State<_AutofillFlow> {
+           if (mounted) setState(() => _unlocked = true);
+         },
+         autoBiometric: true,
++        compact: true,
+       );
+     }
+     final pass = _savePass;
+@@ -461,7 +482,7 @@ class _PickerState extends State<_Picker> {
+   Widget _tile(VaultEntry e) => ListTile(
+     leading: Icon(Icons.vpn_key_outlined, color: MuhurColors.bronzeLight),
+     title: Text(e.title, style: TextStyle(color: MuhurColors.cream)),
+-    subtitle: e.domain == null ? null : Text(e.domain!),
++    subtitle: EntrySubtitle(entry: e, repo: _repo),
+     onTap: _busy ? null : () => _pick(e),
+   );
+ }
+diff --git a/lib/features/vault/entry_subtitle.dart b/lib/features/vault/entry_subtitle.dart
+new file mode 100644
+index 0000000..4e67b9d
+--- /dev/null
++++ b/lib/features/vault/entry_subtitle.dart
+@@ -0,0 +1,64 @@
++import 'package:flutter/material.dart';
++
++import '../autofill/autofill_match.dart' show loginOf;
++import 'vault_models.dart';
++import 'vault_repository.dart';
++
++/// Kayıt listelerinde başlığın altındaki satır: kullanıcı adı · alan adı.
++///
++/// Kullanıcı adı şifreli alanlardan okunur. Bu yüzden önce yalnızca alan adı
++/// görünür, kullanıcı adı çözülünce eklenir. Her kayıt nesnesi için bir kez
++/// çözülür; liste yeniden yüklenince (kayıt düzenlenince) yeniden okunur.
++class EntrySubtitle extends StatefulWidget {
++  const EntrySubtitle({super.key, required this.entry, required this.repo});
++
++  final VaultEntry entry;
++  final VaultRepository repo;
++
++  @override
++  State<EntrySubtitle> createState() => _EntrySubtitleState();
++}
++
++class _EntrySubtitleState extends State<EntrySubtitle> {
++  static final _cache = Expando<String>('entryUsername');
++  String? _user;
++
++  @override
++  void initState() {
++    super.initState();
++    _read();
++  }
++
++  @override
++  void didUpdateWidget(EntrySubtitle old) {
++    super.didUpdateWidget(old);
++    if (!identical(old.entry, widget.entry)) _read();
++  }
++
++  void _read() {
++    final e = widget.entry;
++    _user = _cache[e];
++    if (_user != null || e.id == null) return;
++    widget.repo.fields(e.id!).then((f) {
++      final u = (loginOf(f).username ?? '').trim();
++      _cache[e] = u;
++      if (mounted && identical(widget.entry, e)) setState(() => _user = u);
++    }).catchError((Object _) {});
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final e = widget.entry;
++    final user = _user ?? '';
++    final parts = [
++      if (user.isNotEmpty && user != e.title) user,
++      if (e.domain != null && e.domain!.isNotEmpty && e.domain != user) e.domain!,
++    ];
++    if (parts.isEmpty) return const SizedBox.shrink();
++    return Text(
++      parts.join(' · '),
++      maxLines: 1,
++      overflow: TextOverflow.ellipsis,
++    );
++  }
++}
+diff --git a/lib/features/vault/vault_home_screen.dart b/lib/features/vault/vault_home_screen.dart
+index 87edbdc..02558cc 100644
+--- a/lib/features/vault/vault_home_screen.dart
++++ b/lib/features/vault/vault_home_screen.dart
+@@ -13,6 +13,7 @@ import 'backup_reminder_banner.dart';
+ import 'category_globe.dart';
+ import 'entry_detail_screen.dart';
+ import 'entry_edit_screen.dart';
++import 'entry_subtitle.dart';
+ import 'health_dialog.dart';
+ import 'stats_panel.dart';
+ import 'trash_screen.dart';
+@@ -369,9 +370,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> {
+                                 color: MuhurColors.bronzeLight,
+                               ),
+                               title: Text(e.title),
+-                              subtitle: e.domain == null
+-                                  ? null
+-                                  : Text(e.domain!),
++                              subtitle: EntrySubtitle(entry: e, repo: _repo),
+                               trailing: Row(
+                                 mainAxisSize: MainAxisSize.min,
+                                 children: [
+diff --git a/pubspec.yaml b/pubspec.yaml
+index 65755cd..f9222a5 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -2,7 +2,7 @@ name: muhurpm
+ description: "Muhur - password manager."
+ publish_to: 'none'
+ 
+-version: 1.4.0+13
++version: 1.4.0+14
+ 
+ environment:
+   sdk: ^3.13.4
